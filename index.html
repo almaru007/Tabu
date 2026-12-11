@@ -1,0 +1,3123 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Taboo! Party Word Game</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (DARK DEFAULT + CRISP LIGHT MODE)
+       ===================================================================== */
+    :root {
+      --bg-page: #F1F5F9;
+      --bg-radial-1: rgba(244, 63, 94, 0.08);
+      --bg-radial-2: rgba(139, 92, 246, 0.07);
+      --surface-card: #FFFFFF;
+      --surface-stack: #E2E8F0;
+      --surface-pill: #F8FAFC;
+      --surface-control: #FFFFFF;
+      --surface-hover: #F1F5F9;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-card: 0 18px 38px -10px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --radius-card: 24px;
+      --radius-control: 14px;
+      --radius-pill: 15px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html.dark {
+      --bg-page: #090D16;
+      --bg-radial-1: rgba(244, 63, 94, 0.15);
+      --bg-radial-2: rgba(139, 92, 246, 0.13);
+      --surface-card: #131B2E;
+      --surface-stack: #0E1525;
+      --surface-pill: #1A243B;
+      --surface-control: #131B2E;
+      --surface-hover: #1E293B;
+      --border-subtle: #1E293B;
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --shadow-card: 0 22px 46px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       2. GLOBAL RESET & BASE LAYOUT
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 50% 0%, var(--bg-radial-1), transparent 52%),
+        radial-gradient(circle at 88% 96%, var(--bg-radial-2), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #F43F5E;
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       3. CATEGORY GRADIENTS & ACCENT CLASSES
+       ===================================================================== */
+    .grad-all { background: linear-gradient(135deg, #F43F5E 0%, #DB2777 52%, #7E22CE 100%); }
+    .grad-everyday { background: linear-gradient(135deg, #F59E0B 0%, #EA580C 52%, #E11D48 100%); }
+    .grad-popculture { background: linear-gradient(135deg, #C026D3 0%, #9333EA 52%, #4F46E5 100%); }
+    .grad-food { background: linear-gradient(135deg, #10B981 0%, #0D9488 52%, #0284C7 100%); }
+    .grad-travel { background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #4338CA 100%); }
+    .grad-science { background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 52%, #312E81 100%); }
+    .grad-hard { background: linear-gradient(135deg, #6D28D9 0%, #581C87 52%, #9F1239 100%); }
+
+    .accent-everyday { background: rgba(245, 158, 11, 0.14); color: #F59E0B; border-color: rgba(245, 158, 11, 0.28); }
+    .accent-popculture { background: rgba(192, 38, 211, 0.14); color: #D946EF; border-color: rgba(192, 38, 211, 0.28); }
+    .accent-food { background: rgba(16, 185, 129, 0.14); color: #10B981; border-color: rgba(16, 185, 129, 0.28); }
+    .accent-travel { background: rgba(14, 165, 233, 0.14); color: #38BDF8; border-color: rgba(14, 165, 233, 0.28); }
+    .accent-science { background: rgba(6, 182, 212, 0.14); color: #22D3EE; border-color: rgba(6, 182, 212, 0.28); }
+    .accent-hard { background: rgba(139, 92, 246, 0.14); color: #A78BFA; border-color: rgba(139, 92, 246, 0.28); }
+
+    /* =====================================================================
+       4. VIEW 1: HOME SCREEN (RESPONSIVE CATEGORY PICKER)
+       ===================================================================== */
+    #home-screen {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    @media (min-width: 860px) {
+      #home-screen {
+        padding: 28px 24px;
+        justify-content: center;
+        gap: 26px;
+      }
+    }
+
+    .home-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #F43F5E, #9333EA);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      box-shadow: 0 10px 24px -6px rgba(244, 63, 94, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active-lang {
+      background: #F43F5E;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
+    }
+
+    .seg-btn.active-dur {
+      background: var(--text-primary);
+      color: var(--bg-page);
+    }
+
+    .seg-btn.infinity-btn {
+      font-size: 1.02rem;
+      line-height: 1;
+      padding: 5px 12px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-control);
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .hero-prompt {
+      margin-bottom: 16px;
+    }
+
+    .hero-prompt h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-prompt p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Category Grid: 1 col mobile (<560px) -> 2 col tablet -> 3 col desktop (>=860px) */
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    /* Featured All Categories Card spans all columns */
+    .cat-card-featured {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 20px 22px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+      box-shadow: 0 16px 34px -10px rgba(244, 63, 94, 0.42);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .cat-card-featured:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -10px rgba(244, 63, 94, 0.52);
+    }
+
+    .cat-card-featured:active {
+      transform: scale(0.99);
+    }
+
+    .cat-featured-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .cat-featured-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+
+    .cat-featured-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      line-height: 1.25;
+    }
+
+    .cat-featured-sub {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .cat-featured-cta {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 520px) {
+      .cat-card-featured {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+      .cat-featured-cta {
+        align-self: stretch;
+        text-align: center;
+      }
+    }
+
+    /* Standard Category Card */
+    .cat-card {
+      border-radius: 20px;
+      padding: 18px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.25);
+    }
+
+    .cat-card:active {
+      transform: scale(0.985);
+    }
+
+    .cat-card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .cat-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cat-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .cat-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .cat-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .home-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       5. VIEW 2: GAME SCREEN (LOCKED 100dvh MOBILE-FIRST ARENA)
+       ===================================================================== */
+    #game-screen {
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: max(8px, env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      #game-screen {
+        padding: 14px 18px 16px;
+      }
+    }
+
+    .game-header {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Single-Row Top Bar: Never wraps or clips the countdown timer on narrow phones */
+    .game-topbar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .back-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Collapse "Categories" text below 400px so all top pills fit effortlessly */
+    @media (max-width: 400px) {
+      .back-btn {
+        padding: 7px 8px;
+      }
+      #game-back-label {
+        display: none;
+      }
+    }
+
+    /* Unclippable Timer Pill (Timed & Infinity Modes) */
+    .timer-pill {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      white-space: nowrap;
+      min-width: max-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 6px;
+      border-radius: 12px;
+      background: #161F36;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Amber warning state <= 10s */
+    .timer-pill.warning {
+      background: #B45309;
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    /* Pulsing red urgent state <= 5s */
+    .timer-pill.urgent {
+      background: #E11D48;
+      border-color: rgba(255, 255, 255, 0.45);
+      animation: timerUrgentPulse 0.65s infinite ease-in-out;
+    }
+
+    @keyframes timerUrgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .timer-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2.5px;
+      background: #34D399;
+      transition: width 0.3s linear, background-color 0.25s ease;
+    }
+
+    .timer-pill.warning .timer-progress {
+      background: #FDE047;
+    }
+
+    .timer-pill.urgent .timer-progress {
+      background: #FFFFFF;
+    }
+
+    .timer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .timer-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .timer-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .infinity-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: #34D399;
+    }
+
+    .timer-reset {
+      padding: 4px;
+      border-radius: 8px;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .timer-reset:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Right Game Controls (Score + Compact Lang + Sound) */
+    .game-right-controls {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .score-pill {
+      position: relative;
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .score-value {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .score-value.positive { color: #10B981; }
+    .score-value.negative { color: #F43F5E; }
+
+    /* Floating +1 / -1 Score Popup Over Card */
+    .card-score-float {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.8rem;
+      pointer-events: none;
+      z-index: 45;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      animation: floatCardDelta 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatCardDelta {
+      0% { opacity: 1; transform: translate(-50%, -35%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -115%) scale(1.2); }
+    }
+
+    .compact-lang-pill {
+      padding: 3px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .compact-lang-pill .seg-btn {
+      padding: 4px 6px;
+      font-size: 0.64rem;
+      border-radius: 8px;
+    }
+
+    .compact-icon-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    /* Toast Banner */
+    .toast-slot {
+      height: 20px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast-badge {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.68rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .toast-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       6. CENTER PLAY ARENA: [SKIP RAIL] — [CARD STACK] — [GOT IT RAIL]
+       ===================================================================== */
+    .arena {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    @media (min-width: 640px) {
+      .arena {
+        gap: 12px;
+        padding: 8px 0;
+      }
+    }
+
+    /* Slim Flanking Touch Rails (44px mobile -> 64px desktop) */
+    .side-rail {
+      width: 44px;
+      flex-shrink: 0;
+      height: 100%;
+      max-height: 580px;
+      align-self: center;
+      margin-bottom: 10px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 2px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .side-rail {
+        width: 64px;
+        border-radius: 20px;
+        gap: 8px;
+      }
+    }
+
+    .side-rail:active {
+      transform: scale(0.95);
+    }
+
+    .rail-skip {
+      background: var(--surface-card);
+      border: 2px solid rgba(244, 63, 94, 0.36);
+      color: #F43F5E;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rail-skip:hover {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.7);
+    }
+
+    .rail-got-it {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      border: 2px solid #10B981;
+      color: #FFFFFF;
+      box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.4);
+    }
+
+    .rail-got-it:hover {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      border-color: #059669;
+    }
+
+    .rail-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .rail-circle {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .rail-skip .rail-circle {
+      background: rgba(244, 63, 94, 0.15);
+    }
+
+    .rail-got-it .rail-circle {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .rail-label {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.54rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .rail-label {
+        font-size: 0.7rem;
+      }
+    }
+
+    .rail-points {
+      font-size: 0.6rem;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Center Card Stack Container */
+    .card-stack {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      max-width: 440px;
+      height: 100%;
+      max-height: 580px;
+      align-self: center;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    /* Realistic Layered Depth Cards Behind Active Card */
+    .card-stack::before,
+    .card-stack::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-radius: var(--radius-card);
+      background: var(--surface-stack);
+      border: 1px solid var(--border-subtle);
+      pointer-events: none;
+    }
+
+    .card-stack::before {
+      top: 6px;
+      bottom: 4px;
+      transform: scaleX(0.955);
+      z-index: 1;
+    }
+
+    .card-stack::after {
+      top: 12px;
+      bottom: 0;
+      transform: scaleX(0.91);
+      opacity: 0.65;
+      z-index: 0;
+    }
+
+    /* Active Taboo Card */
+    .taboo-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+    }
+
+    /* Interactive Drag Swipe Stamp Overlay */
+    .swipe-stamp {
+      position: absolute;
+      top: 18px;
+      z-index: 30;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 3px solid currentColor;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .swipe-stamp-gotit {
+      left: 16px;
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.16);
+      transform: rotate(-10deg);
+    }
+
+    .swipe-stamp-skip {
+      right: 16px;
+      color: #F43F5E;
+      background: rgba(244, 63, 94, 0.16);
+      transform: rotate(10deg);
+    }
+
+    /* Card Header Banner */
+    .card-header {
+      padding: 14px 14px 16px;
+      text-align: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .card-header {
+        padding: 18px 20px 20px;
+      }
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 0;
+    }
+
+    .card-cat-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-counter-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.66rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Target Word: Single-line guaranteed, dynamically autofitted via JS */
+    .target-word-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+    }
+
+    .target-word {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      hyphens: none;
+    }
+
+    /* Card Body: Forbidden Words */
+    .card-body {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-card);
+    }
+
+    @media (min-width: 640px) {
+      .card-body {
+        padding: 16px 20px 18px;
+      }
+    }
+
+    .forbidden-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .forbidden-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .forbidden-title {
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #F43F5E;
+      white-space: nowrap;
+    }
+
+    .forbidden-list {
+      list-style: none;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 6px;
+    }
+
+    .forbidden-pill {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .forbidden-pill {
+        padding: 11px 14px;
+      }
+    }
+
+    .forbidden-word-text {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      text-align: center;
+      white-space: nowrap;
+      hyphens: none;
+    }
+
+    /* Card Entrance & Exit Animations */
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardFlyRight {
+      100% {
+        opacity: 0;
+        transform: translateX(130px) rotate(11deg);
+      }
+    }
+
+    @keyframes cardFlyLeft {
+      100% {
+        opacity: 0;
+        transform: translateX(-130px) rotate(-11deg);
+      }
+    }
+
+    .anim-enter {
+      animation: cardEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-fly-right {
+      animation: cardFlyRight 0.18s ease-in forwards;
+    }
+
+    .anim-fly-left {
+      animation: cardFlyLeft 0.18s ease-in forwards;
+    }
+
+    /* Game Footer */
+    .game-footer {
+      width: 100%;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .game-footer p {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .hint-skip { color: #F43F5E; font-weight: 700; }
+    .hint-gotit { color: #10B981; font-weight: 700; }
+
+    /* =====================================================================
+       7. TIME'S UP ROUND SUMMARY MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 17, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 28px;
+      padding: 26px 22px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      margin: 0 auto 14px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .modal-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      padding: 10px 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-box-gotit {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+      color: #10B981;
+    }
+
+    .stat-box-skip {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.25);
+      color: #F43F5E;
+    }
+
+    .stat-box-net {
+      background: var(--surface-pill);
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .stat-box-net .stat-label {
+      color: var(--text-secondary);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-primary-modal {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #F43F5E, #9333EA);
+      box-shadow: 0 10px 22px -6px rgba(244, 63, 94, 0.45);
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary-modal:hover {
+      opacity: 0.95;
+    }
+
+    .btn-primary-modal:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary-modal {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary-modal:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-secondary-modal:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       VIEW 1: HOME SCREEN (CATEGORY PICKER)
+       ===================================================================== -->
+  <div id="home-screen">
+    <div>
+      <!-- Top Bar -->
+      <header class="home-header">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">T!</div>
+          <div>
+            <h1 class="brand-title">TABOO!</h1>
+            <p id="home-subtitle-count" class="brand-subtitle">148 Party Word Cards</p>
+          </div>
+        </div>
+
+        <div class="controls-cluster">
+          <!-- Duration Selector (60s | 90s | ∞) -->
+          <div class="segmented-pill" role="group" aria-label="Round Duration">
+            <button type="button" data-duration="60" class="seg-btn duration-pill active-dur">60s</button>
+            <button type="button" data-duration="90" class="seg-btn duration-pill">90s</button>
+            <button
+              type="button"
+              data-duration="0"
+              class="seg-btn duration-pill infinity-btn"
+              title="Unlimited Time"
+              aria-label="Unlimited Time"
+            >∞</button>
+          </div>
+
+          <!-- Language Toggle (EN | NO) -->
+          <div class="segmented-pill" role="group" aria-label="Language Selector">
+            <button type="button" data-lang="en" class="seg-btn lang-pill active-lang">EN</button>
+            <button type="button" data-lang="no" class="seg-btn lang-pill">NO</button>
+          </div>
+
+          <!-- Audio Toggle -->
+          <button
+            id="home-sound-btn"
+            type="button"
+            class="icon-btn"
+            title="Toggle Sound Effects"
+            aria-label="Toggle Sound Effects"
+          >
+            <span class="sound-icon-display">🔊</span>
+          </button>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button
+            id="home-theme-btn"
+            type="button"
+            class="icon-btn"
+            title="Toggle Dark / Light Mode"
+            aria-label="Toggle Theme"
+          >
+            <span class="theme-icon-display">☀️</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Prompt -->
+      <div class="hero-prompt">
+        <h2 id="home-hero-title">Choose a Deck to Play</h2>
+        <p id="home-hero-desc">Describe the bold word without saying any of the 5 forbidden clues.</p>
+      </div>
+
+      <!-- Category Cards Grid -->
+      <div id="category-grid" class="category-grid"></div>
+    </div>
+
+    <footer id="home-footer-text" class="home-footer">
+      Tap any category to shuffle &amp; start immediately
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: GAME SCREEN (LOCKED 100dvh ARENA)
+       ===================================================================== -->
+  <div id="game-screen" class="hidden">
+    <!-- Compact Single-Row Top Bar -->
+    <header class="game-header">
+      <div class="game-topbar">
+        <!-- Back to Categories -->
+        <button id="back-to-home-btn" type="button" class="back-btn" aria-label="Back to Categories">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="game-back-label">Categories</span>
+        </button>
+
+        <!-- Unclipped Timer / Infinity Pill -->
+        <div id="timer-container" class="timer-pill">
+          <div id="timer-progress-bar" class="timer-progress" style="width: 100%;"></div>
+
+          <button
+            id="timer-toggle-btn"
+            type="button"
+            class="timer-toggle"
+            title="Start or Pause Timer (Space)"
+            aria-label="Start or Pause Timer"
+          >
+            <span id="timer-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#34D399">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span id="timer-display" class="timer-text">01:00</span>
+          </button>
+
+          <span id="infinity-display" class="infinity-badge hidden" aria-label="Unlimited Time">∞</span>
+
+          <button
+            id="timer-reset-btn"
+            type="button"
+            class="timer-reset"
+            title="Reset"
+            aria-label="Reset"
+          >
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Score + Compact Language Switch + Sound -->
+        <div class="game-right-controls">
+          <div id="score-pill" class="score-pill" title="Net Score (Got It - Skipped)">
+            <span id="game-score-label" class="score-label">Score</span>
+            <span id="score-display" class="score-value">0</span>
+          </div>
+
+          <div class="segmented-pill compact-lang-pill" role="group" aria-label="Language Selector">
+            <button type="button" data-lang="en" class="seg-btn lang-pill active-lang">EN</button>
+            <button type="button" data-lang="no" class="seg-btn lang-pill">NO</button>
+          </div>
+
+          <button
+            id="game-sound-btn"
+            type="button"
+            class="icon-btn compact-icon-btn"
+            title="Toggle Sound Effects"
+            aria-label="Toggle Sound Effects"
+          >
+            <span class="sound-icon-display">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fixed-height Toast Slot -->
+      <div class="toast-slot">
+        <div id="toast-message" class="toast-badge">
+          <span id="toast-text">Deck shuffled!</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Play Arena -->
+    <main class="arena">
+      <!-- LEFT RAIL: SKIP (-1) -->
+      <button
+        id="btn-skip"
+        type="button"
+        class="side-rail rail-skip"
+        aria-label="Skip card (-1 point)"
+      >
+        <span class="rail-circle">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </span>
+        <span id="btn-skip-label" class="rail-label">Skip</span>
+        <span class="rail-points">-1</span>
+      </button>
+
+      <!-- CENTER: ACTIVE TABOO CARD STACK -->
+      <div class="card-stack">
+        <article id="taboo-card" class="taboo-card" aria-live="polite">
+          <!-- Interactive Drag Stamps -->
+          <div id="stamp-gotit" class="swipe-stamp swipe-stamp-gotit">GOT IT</div>
+          <div id="stamp-skip" class="swipe-stamp swipe-stamp-skip">SKIP</div>
+
+          <!-- Card Header -->
+          <div id="card-header" class="card-header grad-everyday">
+            <div class="card-meta-row">
+              <span class="card-cat-badge">
+                <span id="card-category-icon">✨</span>
+                <span id="card-category-name" class="card-cat-name">Everyday</span>
+              </span>
+              <span id="deck-progress-label" class="card-counter-badge">1 / 25</span>
+            </div>
+            <div id="target-word-box" class="target-word-box">
+              <h2 id="target-word" class="target-word">ESPRESSO</h2>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            <div class="forbidden-divider">
+              <span class="forbidden-line"></span>
+              <span id="forbidden-header-label" class="forbidden-title">Forbidden Words</span>
+              <span class="forbidden-line"></span>
+            </div>
+
+            <ul id="forbidden-list" class="forbidden-list"></ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT RAIL: GOT IT (+1) -->
+      <button
+        id="btn-got-it"
+        type="button"
+        class="side-rail rail-got-it"
+        aria-label="Got It (+1 point)"
+      >
+        <span class="rail-circle">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <span id="btn-got-it-label" class="rail-label">Got It</span>
+        <span class="rail-points">+1</span>
+      </button>
+    </main>
+
+    <!-- Bottom Gesture Hint -->
+    <footer class="game-footer">
+      <p id="game-footer-hint">
+        Tap side buttons or swipe card <span class="hint-skip">← Skip</span> / <span class="hint-gotit">Got It →</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       ROUND OVER / TIME'S UP MODAL
+       ===================================================================== -->
+  <div id="times-up-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">⏰</div>
+      <h3 id="modal-title" class="modal-title">Time Is Up!</h3>
+      <p id="modal-subtitle" class="modal-subtitle">Round complete! Ready for the next turn?</p>
+
+      <div class="modal-stats-grid">
+        <div class="stat-box stat-box-gotit">
+          <span id="modal-got-it-label" class="stat-label">Got It</span>
+          <span id="modal-correct-value" class="stat-num">0</span>
+        </div>
+        <div class="stat-box stat-box-skip">
+          <span id="modal-skipped-label" class="stat-label">Skipped</span>
+          <span id="modal-skipped-value" class="stat-num">0</span>
+        </div>
+        <div class="stat-box stat-box-net">
+          <span id="modal-net-label" class="stat-label">Score</span>
+          <span id="modal-score-value" class="stat-num">0</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-play-again-btn" type="button" class="btn-primary-modal">
+          Play Again (Same Category)
+        </button>
+        <button id="modal-change-cat-btn" type="button" class="btn-secondary-modal">
+          Change Category
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. LOCALIZATION STRINGS (EN / NO)
+     * =========================================================================
+     */
+    const UI_STRINGS = {
+      en: {
+        subtitleCount: "148 Party Word Cards",
+        heroTitle: "Choose a Deck to Play",
+        heroDesc: "Describe the bold word without saying any of the 5 forbidden clues.",
+        footerHint: "Tap any category to shuffle & start immediately",
+        playAllBadge: (count) => `Play All ${count} Cards →`,
+        categoriesBtn: "Categories",
+        scoreLabel: "Score",
+        skipBtn: "Skip",
+        gotItBtn: "Got It",
+        stampSkip: "SKIP",
+        stampGotIt: "GOT IT",
+        forbiddenHeader: "Forbidden Words",
+        gameFooterHint: 'Tap side buttons or swipe card <span class="hint-skip">← Skip</span> / <span class="hint-gotit">Got It →</span>',
+        deckReshuffled: "Deck complete! Freshly reshuffled 🔀",
+        langSwitchedToast: "Switched to English 🇬🇧",
+        scoreResetToast: "Score reset to 0",
+        timesUpTitle: "Time Is Up!",
+        timesUpSubtitle: "Round complete! Ready for the next turn?",
+        modalGotIt: "Got It",
+        modalSkipped: "Skipped",
+        modalNet: "Score",
+        playAgainBtn: "Play Again (Same Category)",
+        changeCatBtn: "Change Category"
+      },
+      no: {
+        subtitleCount: "348 norske festkort",
+        heroTitle: "Velg en kortstokk",
+        heroDesc: "Forklar det uthevede ordet uten å si noen av de 5 forbudte ordene.",
+        footerHint: "Trykk på en kategori for å stokke og starte med en gang",
+        playAllBadge: (count) => `Spill alle ${count} kort →`,
+        categoriesBtn: "Kategorier",
+        scoreLabel: "Poeng",
+        skipBtn: "Hopp over",
+        gotItBtn: "Riktig",
+        stampSkip: "HOPP OVER",
+        stampGotIt: "RIKTIG",
+        forbiddenHeader: "Forbudte ord",
+        gameFooterHint: 'Trykk på sideknappene eller sveip <span class="hint-skip">← Hopp over</span> / <span class="hint-gotit">Riktig →</span>',
+        deckReshuffled: "Kortstokken er ferdig! Stokket på nytt 🔀",
+        langSwitchedToast: "Byttet til norsk 🇳🇴",
+        scoreResetToast: "Poengsum nullstilt",
+        timesUpTitle: "Tiden er ute!",
+        timesUpSubtitle: "Runden er ferdig! Klar for neste tur?",
+        modalGotIt: "Riktig",
+        modalSkipped: "Hoppet over",
+        modalNet: "Poengsum",
+        playAgainBtn: "Spill igjen (samme kategori)",
+        changeCatBtn: "Bytt kategori"
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. CATEGORIES METADATA
+     * =========================================================================
+     */
+    const CATEGORIES = [
+      {
+        id: "all",
+        name: { en: "All Categories", no: "Alle kategorier" },
+        subtitle: {
+          en: "Ultimate party shuffle across every topic",
+          no: "Ultimat festblanding med kort fra alle temaer"
+        },
+        icon: "✨",
+        gradClass: "grad-all",
+        accentClass: "",
+        featured: true
+      },
+      {
+        id: "everyday",
+        name: { en: "Everyday & Objects", no: "Hverdag & Ting" },
+        subtitle: {
+          en: "Household items, tools & daily life",
+          no: "Gjenstander i hjemmet, verktøy og hverdagsliv"
+        },
+        icon: "🏠",
+        gradClass: "grad-everyday",
+        accentClass: "accent-everyday"
+      },
+      {
+        id: "popculture",
+        name: { en: "Pop Culture & Movies", no: "Popkultur & Film" },
+        subtitle: {
+          en: "Cinema, TV tropes, music & viral trends",
+          no: "Kino, TV-serier, musikk og virale trender"
+        },
+        icon: "🎬",
+        gradClass: "grad-popculture",
+        accentClass: "accent-popculture"
+      },
+      {
+        id: "food",
+        name: { en: "Food & Drink", no: "Mat & Drikke" },
+        subtitle: {
+          en: "Dishes, pastries, coffee & global flavors",
+          no: "Matretter, bakverk, kaffe og smaker fra hele verden"
+        },
+        icon: "🍕",
+        gradClass: "grad-food",
+        accentClass: "accent-food"
+      },
+      {
+        id: "travel",
+        name: { en: "Travel & Places", no: "Reise & Steder" },
+        subtitle: {
+          en: "Landmarks, flights, nature & adventures",
+          no: "Landemerker, flyreiser, natur og eventyr"
+        },
+        icon: "✈️",
+        gradClass: "grad-travel",
+        accentClass: "accent-travel"
+      },
+      {
+        id: "science",
+        name: { en: "Science & Tech", no: "Vitenskap & Teknologi" },
+        subtitle: {
+          en: "Space, gadgets, physics & biology",
+          no: "Verdensrommet, duppeditter, fysikk og biologi"
+        },
+        icon: "🚀",
+        gradClass: "grad-science",
+        accentClass: "accent-science"
+      },
+      {
+        id: "hard",
+        name: { en: "Hard / Abstract", no: "Vanskelig & Abstrakt" },
+        subtitle: {
+          en: "Tricky emotions, idioms & big ideas",
+          no: "Vriene følelser, uttrykk og store konsepter"
+        },
+        icon: "🧠",
+        gradClass: "grad-hard",
+        accentClass: "accent-hard"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. 396 CURATED TABOO CARDS (148 ENGLISH + 248 IDIOMATIC NORWEGIAN)
+     * =========================================================================
+     */
+    const TABOO_CARDS_BY_LANG = {
+      en: [
+        // 1. EVERYDAY & OBJECTS (25 Cards)
+        { category: "everyday", word: "Umbrella", taboo: ["Rain", "Wet", "Open", "Hold", "Weather"] },
+        { category: "everyday", word: "Hammock", taboo: ["Sleep", "Swing", "Trees", "Relax", "Net"] },
+        { category: "everyday", word: "Escalator", taboo: ["Stairs", "Move", "Mall", "Up", "Step"] },
+        { category: "everyday", word: "Alarm Clock", taboo: ["Wake", "Morning", "Ring", "Time", "Bed"] },
+        { category: "everyday", word: "Scissors", taboo: ["Cut", "Paper", "Sharp", "Blades", "Pair"] },
+        { category: "everyday", word: "Toothbrush", taboo: ["Teeth", "Paste", "Clean", "Mouth", "Bristles"] },
+        { category: "everyday", word: "Backpack", taboo: ["School", "Bag", "Shoulders", "Books", "Carry"] },
+        { category: "everyday", word: "Mirror", taboo: ["Reflection", "Glass", "Look", "See", "Yourself"] },
+        { category: "everyday", word: "Candle", taboo: ["Wax", "Flame", "Light", "Wick", "Birthday"] },
+        { category: "everyday", word: "Stapler", taboo: ["Paper", "Metal", "Fasten", "Office", "Clip"] },
+        { category: "everyday", word: "Sunglasses", taboo: ["Sun", "Eyes", "Dark", "Wear", "Summer"] },
+        { category: "everyday", word: "Vacuum Cleaner", taboo: ["Floor", "Carpet", "Suck", "Dirt", "Clean"] },
+        { category: "everyday", word: "Zipper", taboo: ["Jacket", "Pants", "Close", "Teeth", "Pull"] },
+        { category: "everyday", word: "Thermos", taboo: ["Hot", "Cold", "Coffee", "Bottle", "Drink"] },
+        { category: "everyday", word: "Paperclip", taboo: ["Metal", "Hold", "Sheets", "Bend", "Office"] },
+        { category: "everyday", word: "Treadmill", taboo: ["Run", "Walk", "Gym", "Exercise", "Machine"] },
+        { category: "everyday", word: "Highlighter", taboo: ["Yellow", "Marker", "Neon", "Text", "Study"] },
+        { category: "everyday", word: "Blender", taboo: ["Mix", "Smoothie", "Kitchen", "Blades", "Spin"] },
+        { category: "everyday", word: "Keychain", taboo: ["Door", "Car", "Ring", "Pocket", "Lock"] },
+        { category: "everyday", word: "Lawnmower", taboo: ["Grass", "Cut", "Yard", "Green", "Push"] },
+        { category: "everyday", word: "Chandelier", taboo: ["Ceiling", "Lights", "Crystal", "Hang", "Fancy"] },
+        { category: "everyday", word: "Corkscrew", taboo: ["Wine", "Bottle", "Open", "Twist", "Pull"] },
+        { category: "everyday", word: "Doormat", taboo: ["Welcome", "Shoes", "Wipe", "Front", "Entrance"] },
+        { category: "everyday", word: "Hourglass", taboo: ["Sand", "Time", "Flip", "Glass", "Minutes"] },
+        { category: "everyday", word: "Tape Measure", taboo: ["Inches", "Length", "Ruler", "Build", "Size"] },
+
+        // 2. POP CULTURE & MOVIES (25 Cards)
+        { category: "popculture", word: "Vampire", taboo: ["Blood", "Dracula", "Bite", "Garlic", "Night"] },
+        { category: "popculture", word: "Lightsaber", taboo: ["Star Wars", "Jedi", "Sword", "Laser", "Darth Vader"] },
+        { category: "popculture", word: "Karaoke", taboo: ["Sing", "Microphone", "Lyrics", "Bar", "Music"] },
+        { category: "popculture", word: "Paparazzi", taboo: ["Celebrity", "Camera", "Photos", "Famous", "Follow"] },
+        { category: "popculture", word: "Cliffhanger", taboo: ["Ending", "Episode", "Suspense", "Season", "Wait"] },
+        { category: "popculture", word: "Sitcom", taboo: ["Comedy", "TV", "Show", "Laugh", "Friends"] },
+        { category: "popculture", word: "Red Carpet", taboo: ["Oscars", "Walk", "Famous", "Dress", "Premiere"] },
+        { category: "popculture", word: "Blockbuster", taboo: ["Movie", "Hit", "Theater", "Summer", "Ticket"] },
+        { category: "popculture", word: "Plot Twist", taboo: ["Surprise", "Story", "Ending", "Unexpected", "Movie"] },
+        { category: "popculture", word: "Cosplay", taboo: ["Costume", "Dress", "Character", "Comic", "Anime"] },
+        { category: "popculture", word: "Soundtrack", taboo: ["Music", "Songs", "Movie", "Listen", "Album"] },
+        { category: "popculture", word: "Spoiler", taboo: ["Reveal", "Ending", "Ruin", "Secret", "Watch"] },
+        { category: "popculture", word: "Binge-Watch", taboo: ["Netflix", "Episodes", "Show", "Marathon", "TV"] },
+        { category: "popculture", word: "Cameo", taboo: ["Brief", "Appearance", "Celebrity", "Scene", "Director"] },
+        { category: "popculture", word: "Autograph", taboo: ["Sign", "Name", "Famous", "Pen", "Fan"] },
+        { category: "popculture", word: "Trailer", taboo: ["Preview", "Coming Soon", "Movie", "Clip", "Advertise"] },
+        { category: "popculture", word: "Stunt Double", taboo: ["Actor", "Danger", "Action", "Replace", "Jump"] },
+        { category: "popculture", word: "Podcast", taboo: ["Audio", "Listen", "Episode", "Host", "Spotify"] },
+        { category: "popculture", word: "Meme", taboo: ["Funny", "Internet", "Viral", "Picture", "Share"] },
+        { category: "popculture", word: "Prequel", taboo: ["Before", "Sequel", "Story", "Origin", "First"] },
+        { category: "popculture", word: "Green Screen", taboo: ["Effects", "Background", "CGI", "Film", "Studio"] },
+        { category: "popculture", word: "Encore", taboo: ["Concert", "Again", "Clap", "Stage", "Song"] },
+        { category: "popculture", word: "Reality TV", taboo: ["Unscripted", "Drama", "Contestants", "Cameras", "Show"] },
+        { category: "popculture", word: "Fan Fiction", taboo: ["Write", "Story", "Characters", "Online", "Amateur"] },
+        { category: "popculture", word: "Box Office", taboo: ["Tickets", "Money", "Sales", "Theater", "Weekend"] },
+
+        // 3. FOOD & DRINK (25 Cards)
+        { category: "food", word: "Espresso", taboo: ["Coffee", "Shot", "Caffeine", "Machine", "Italian"] },
+        { category: "food", word: "Baguette", taboo: ["Bread", "French", "Long", "Bakery", "Loaf"] },
+        { category: "food", word: "Guacamole", taboo: ["Avocado", "Dip", "Chips", "Mexican", "Green"] },
+        { category: "food", word: "Sushi", taboo: ["Fish", "Rice", "Raw", "Japanese", "Roll"] },
+        { category: "food", word: "Pancake", taboo: ["Breakfast", "Syrup", "Flip", "Flat", "Butter"] },
+        { category: "food", word: "Popcorn", taboo: ["Movie", "Butter", "Kernel", "Corn", "Bowl"] },
+        { category: "food", word: "Cinnamon", taboo: ["Spice", "Roll", "Brown", "Sugar", "Apple"] },
+        { category: "food", word: "Croissant", taboo: ["French", "Pastry", "Flaky", "Butter", "Breakfast"] },
+        { category: "food", word: "Smoothie", taboo: ["Fruit", "Blender", "Drink", "Cold", "Healthy"] },
+        { category: "food", word: "Lasagna", taboo: ["Pasta", "Layers", "Cheese", "Italian", "Bake"] },
+        { category: "food", word: "Tiramisu", taboo: ["Dessert", "Italian", "Coffee", "Cake", "Mascarpone"] },
+        { category: "food", word: "Sourdough", taboo: ["Bread", "Starter", "Crust", "Bake", "Tangy"] },
+        { category: "food", word: "Matcha", taboo: ["Green", "Tea", "Japanese", "Powder", "Latte"] },
+        { category: "food", word: "Hummus", taboo: ["Chickpeas", "Dip", "Pita", "Tahini", "Middle East"] },
+        { category: "food", word: "Churro", taboo: ["Fried", "Dough", "Cinnamon", "Sugar", "Spanish"] },
+        { category: "food", word: "Fondue", taboo: ["Cheese", "Chocolate", "Melt", "Dip", "Pot"] },
+        { category: "food", word: "Artichoke", taboo: ["Vegetable", "Leaves", "Heart", "Dip", "Green"] },
+        { category: "food", word: "Kombucha", taboo: ["Fermented", "Tea", "Drink", "Fizzy", "Probiotic"] },
+        { category: "food", word: "Dumpling", taboo: ["Dough", "Filling", "Steam", "Chinese", "Pork"] },
+        { category: "food", word: "Waffle", taboo: ["Breakfast", "Iron", "Squares", "Syrup", "Batter"] },
+        { category: "food", word: "Pesto", taboo: ["Basil", "Green", "Pasta", "Pine Nuts", "Sauce"] },
+        { category: "food", word: "Ramen", taboo: ["Noodles", "Soup", "Broth", "Japanese", "Bowl"] },
+        { category: "food", word: "Pretzel", taboo: ["Salt", "Twist", "Dough", "Bake", "Mustard"] },
+        { category: "food", word: "Cappuccino", taboo: ["Coffee", "Foam", "Milk", "Espresso", "Italian"] },
+        { category: "food", word: "Pistachio", taboo: ["Green", "Nut", "Shell", "Ice Cream", "Crack"] },
+
+        // 4. TRAVEL & PLACES (25 Cards)
+        { category: "travel", word: "Passport", taboo: ["Travel", "Country", "Airport", "ID", "Stamp"] },
+        { category: "travel", word: "Sauna", taboo: ["Hot", "Steam", "Sweat", "Wood", "Finland"] },
+        { category: "travel", word: "Gondola", taboo: ["Venice", "Boat", "Canal", "Row", "Italy"] },
+        { category: "travel", word: "Jet Lag", taboo: ["Flight", "Time Zone", "Tired", "Sleep", "Airplane"] },
+        { category: "travel", word: "Souvenir", taboo: ["Gift", "Trip", "Buy", "Remember", "Vacation"] },
+        { category: "travel", word: "Igloo", taboo: ["Ice", "Snow", "House", "Cold", "Arctic"] },
+        { category: "travel", word: "Lighthouse", taboo: ["Ocean", "Ship", "Beam", "Coast", "Tower"] },
+        { category: "travel", word: "Layover", taboo: ["Airport", "Flight", "Wait", "Connect", "Plane"] },
+        { category: "travel", word: "Hostel", taboo: ["Cheap", "Sleep", "Backpacker", "Hotel", "Room"] },
+        { category: "travel", word: "Safari", taboo: ["Africa", "Animals", "Lion", "Jeep", "Wild"] },
+        { category: "travel", word: "Fjord", taboo: ["Norway", "Water", "Cliffs", "Mountain", "Sea"] },
+        { category: "travel", word: "Compass", taboo: ["North", "Direction", "Map", "Needle", "Lost"] },
+        { category: "travel", word: "Oasis", taboo: ["Desert", "Water", "Palm", "Sand", "Camels"] },
+        { category: "travel", word: "Glacier", taboo: ["Ice", "Slow", "Mountain", "Melt", "Frozen"] },
+        { category: "travel", word: "Archipelago", taboo: ["Islands", "Group", "Chain", "Ocean", "Sea"] },
+        { category: "travel", word: "Customs", taboo: ["Border", "Declare", "Airport", "Bag", "Officer"] },
+        { category: "travel", word: "Cathedral", taboo: ["Church", "Big", "Stained Glass", "Worship", "Gothic"] },
+        { category: "travel", word: "Boardwalk", taboo: ["Beach", "Wood", "Walk", "Ocean", "Shops"] },
+        { category: "travel", word: "Itinerary", taboo: ["Schedule", "Plan", "Trip", "Dates", "Places"] },
+        { category: "travel", word: "Peninsula", taboo: ["Land", "Water", "Three", "Florida", "Surrounded"] },
+        { category: "travel", word: "Duty-Free", taboo: ["Airport", "Tax", "Shop", "Perfume", "International"] },
+        { category: "travel", word: "Geyser", taboo: ["Hot", "Water", "Erupt", "Yellowstone", "Steam"] },
+        { category: "travel", word: "Bazaar", taboo: ["Market", "Stalls", "Buy", "Haggle", "Street"] },
+        { category: "travel", word: "Cabin", taboo: ["Woods", "Log", "Rustic", "Lake", "Stay"] },
+        { category: "travel", word: "Hammam", taboo: ["Bath", "Steam", "Turkish", "Wash", "Spa"] },
+
+        // 5. SCIENCE & TECH (24 Cards)
+        { category: "science", word: "Algorithm", taboo: ["Code", "Computer", "Math", "Data", "Steps"] },
+        { category: "science", word: "Submarine", taboo: ["Underwater", "Ocean", "Boat", "Navy", "Periscope"] },
+        { category: "science", word: "Eclipse", taboo: ["Sun", "Moon", "Shadow", "Dark", "Sky"] },
+        { category: "science", word: "Chameleon", taboo: ["Lizard", "Color", "Camouflage", "Change", "Reptile"] },
+        { category: "science", word: "Gravity", taboo: ["Fall", "Earth", "Newton", "Float", "Space"] },
+        { category: "science", word: "Firewall", taboo: ["Security", "Computer", "Block", "Network", "Hacker"] },
+        { category: "science", word: "Photosynthesis", taboo: ["Plant", "Sun", "Light", "Green", "Leaves"] },
+        { category: "science", word: "Black Hole", taboo: ["Space", "Gravity", "Light", "Star", "Pull"] },
+        { category: "science", word: "Bluetooth", taboo: ["Wireless", "Connect", "Phone", "Headphones", "Pair"] },
+        { category: "science", word: "Microscope", taboo: ["Small", "Zoom", "Lab", "Cells", "Lens"] },
+        { category: "science", word: "Asteroid", taboo: ["Space", "Rock", "Dinosaurs", "Orbit", "Meteor"] },
+        { category: "science", word: "Battery", taboo: ["Charge", "Power", "Phone", "Dead", "Energy"] },
+        { category: "science", word: "Encryption", taboo: ["Secret", "Password", "Code", "Lock", "Data"] },
+        { category: "science", word: "Satellite", taboo: ["Orbit", "Space", "Signal", "GPS", "Earth"] },
+        { category: "science", word: "DNA", taboo: ["Genes", "Helix", "Biology", "Inherit", "Cell"] },
+        { category: "science", word: "Hologram", taboo: ["3D", "Projection", "Laser", "Image", "Light"] },
+        { category: "science", word: "Friction", taboo: ["Rub", "Heat", "Surface", "Resistance", "Slow"] },
+        { category: "science", word: "Quantum", taboo: ["Physics", "Atom", "Particle", "Computer", "Small"] },
+        { category: "science", word: "Pixel", taboo: ["Screen", "Dot", "Image", "Resolution", "Tiny"] },
+        { category: "science", word: "Pendulum", taboo: ["Swing", "Clock", "Back", "Forth", "Weight"] },
+        { category: "science", word: "Magnet", taboo: ["Attract", "Metal", "North", "South", "Fridge"] },
+        { category: "science", word: "Bandwidth", taboo: ["Internet", "Speed", "Data", "Wi-Fi", "Stream"] },
+        { category: "science", word: "Telescope", taboo: ["Stars", "Space", "Look", "Far", "Lens"] },
+        { category: "science", word: "Tsunami", taboo: ["Wave", "Ocean", "Earthquake", "Flood", "Giant"] },
+
+        // 6. HARD & ABSTRACT (24 Cards)
+        { category: "hard", word: "Nostalgia", taboo: ["Past", "Memory", "Miss", "Childhood", "Old"] },
+        { category: "hard", word: "Deja Vu", taboo: ["Before", "Repeat", "Feeling", "Again", "Memory"] },
+        { category: "hard", word: "Procrastinate", taboo: ["Delay", "Later", "Lazy", "Work", "Wait"] },
+        { category: "hard", word: "Sarcasm", taboo: ["Joke", "Tone", "Irony", "Mean", "Literal"] },
+        { category: "hard", word: "Alibi", taboo: ["Crime", "Excuse", "Innocent", "Prove", "Where"] },
+        { category: "hard", word: "Empathy", taboo: ["Feel", "Shoes", "Understand", "Care", "Sympathy"] },
+        { category: "hard", word: "Irony", taboo: ["Opposite", "Expect", "Funny", "Sarcasm", "Coincidence"] },
+        { category: "hard", word: "Dilemma", taboo: ["Choice", "Problem", "Two", "Hard", "Decision"] },
+        { category: "hard", word: "Paradox", taboo: ["Contradiction", "Time", "Impossible", "Logic", "True"] },
+        { category: "hard", word: "Charisma", taboo: ["Charm", "Leader", "Like", "Personality", "Attract"] },
+        { category: "hard", word: "Epiphany", taboo: ["Idea", "Sudden", "Realize", "Lightbulb", "Moment"] },
+        { category: "hard", word: "Placebo", taboo: ["Pill", "Fake", "Medicine", "Effect", "Sugar"] },
+        { category: "hard", word: "Ambiguous", taboo: ["Unclear", "Vague", "Meaning", "Confusing", "Double"] },
+        { category: "hard", word: "Serendipity", taboo: ["Luck", "Accident", "Happy", "Chance", "Find"] },
+        { category: "hard", word: "Hypocrite", taboo: ["Preach", "Practice", "Fake", "Say", "Double Standard"] },
+        { category: "hard", word: "Scapegoat", taboo: ["Blame", "Fault", "Punish", "Innocent", "Excuse"] },
+        { category: "hard", word: "Momentum", taboo: ["Speed", "Moving", "Forward", "Stop", "Force"] },
+        { category: "hard", word: "Compromise", taboo: ["Agree", "Middle", "Meet", "Both", "Give"] },
+        { category: "hard", word: "Conspiracy", taboo: ["Secret", "Theory", "Plot", "Cover-up", "Group"] },
+        { category: "hard", word: "Euphoria", taboo: ["Happy", "Joy", "Extreme", "Feeling", "High"] },
+        { category: "hard", word: "Cliche", taboo: ["Overused", "Phrase", "Predictable", "Boring", "Saying"] },
+        { category: "hard", word: "Anonymity", taboo: ["Name", "Unknown", "Secret", "Identity", "Hide"] },
+        { category: "hard", word: "Intuition", taboo: ["Gut", "Feeling", "Instinct", "Know", "Sense"] },
+        { category: "hard", word: "Sabotage", taboo: ["Ruin", "Destroy", "Secretly", "Plan", "Wreck"] }
+      ],
+      no: [
+        // 1. HVERDAG & TING (42 Kort)
+        { category: "everyday", word: "Paraply", taboo: ["Regn", "Våt", "Åpne", "Vær", "Holde"] },
+        { category: "everyday", word: "Hengekøye", taboo: ["Sove", "Trær", "Slappe av", "Nett", "Gynge"] },
+        { category: "everyday", word: "Rulletrapp", taboo: ["Trapp", "Kjøpesenter", "Bevege", "Opp", "Trinn"] },
+        { category: "everyday", word: "Vekkerklokke", taboo: ["Våkne", "Morgen", "Ringe", "Tid", "Seng"] },
+        { category: "everyday", word: "Saks", taboo: ["Klippe", "Papir", "Skarp", "Blader", "Håndtak"] },
+        { category: "everyday", word: "Tannbørste", taboo: ["Tenner", "Tannkrem", "Pusse", "Munn", "Bust"] },
+        { category: "everyday", word: "Ryggsekk", taboo: ["Skole", "Tur", "Skuldre", "Bøker", "Bære"] },
+        { category: "everyday", word: "Speil", taboo: ["Speilbilde", "Glass", "Se", "Deg selv", "Bad"] },
+        { category: "everyday", word: "Stearinlys", taboo: ["Voks", "Flamme", "Veke", "Tenne", "Mørkt"] },
+        { category: "everyday", word: "Stiftemaskin", taboo: ["Papir", "Kontor", "Metall", "Feste", "Ark"] },
+        { category: "everyday", word: "Solbriller", taboo: ["Sol", "Øyne", "Mørke", "Sommer", "Ansikt"] },
+        { category: "everyday", word: "Støvsuger", taboo: ["Gulv", "Teppe", "Smuss", "Rengjøre", "Slange"] },
+        { category: "everyday", word: "Glidelås", taboo: ["Jakke", "Bukse", "Lukke", "Dra", "Tenner"] },
+        { category: "everyday", word: "Termos", taboo: ["Varm", "Kaffe", "Tur", "Flaske", "Drikke"] },
+        { category: "everyday", word: "Binders", taboo: ["Metall", "Papir", "Ark", "Kontor", "Bøye"] },
+        { category: "everyday", word: "Tredemølle", taboo: ["Løpe", "Gå", "Treningssenter", "Trening", "Maskin"] },
+        { category: "everyday", word: "Merkepenn", taboo: ["Gul", "Tusj", "Neon", "Tekst", "Studere"] },
+        { category: "everyday", word: "Ostehøvel", taboo: ["Brunost", "Skiver", "Norsk", "Kjøkken", "Skjære"] },
+        { category: "everyday", word: "Nøkkelring", taboo: ["Dør", "Bil", "Lomme", "Lås", "Knippe"] },
+        { category: "everyday", word: "Gressklipper", taboo: ["Gress", "Plen", "Hage", "Grønn", "Skyve"] },
+        { category: "everyday", word: "Lysekrone", taboo: ["Tak", "Lys", "Krystall", "Henge", "Fin"] },
+        { category: "everyday", word: "Korketrekker", taboo: ["Vin", "Flaske", "Åpne", "Skru", "Kork"] },
+        { category: "everyday", word: "Dørmatte", taboo: ["Velkommen", "Sko", "Tørke", "Inngang", "Gulv"] },
+        { category: "everyday", word: "Timeglass", taboo: ["Sand", "Tid", "Snu", "Glass", "Minutter"] },
+        { category: "everyday", word: "Målebånd", taboo: ["Centimeter", "Lengde", "Linjal", "Bygge", "Størrelse"] },
+        { category: "everyday", word: "Vaskemaskin", taboo: ["Klær", "Skittentøy", "Såpe", "Sentrifuge", "Vaske"] },
+        { category: "everyday", word: "Strykejern", taboo: ["Skjorte", "Rynker", "Varm", "Glatt", "Damp"] },
+        { category: "everyday", word: "Lommelykt", taboo: ["Mørke", "Batteri", "Lysstråle", "Natt", "Skinn"] },
+        { category: "everyday", word: "Brødrister", taboo: ["Brød", "Skiver", "Varm", "Frokost", "Sprø"] },
+        { category: "everyday", word: "Klesklype", taboo: ["Tørkesnor", "Henge", "Klesvask", "Klemme", "Tre"] },
+        { category: "everyday", word: "Skohorn", taboo: ["Hæl", "Ta på", "Sko", "Bøye", "Inngang"] },
+        { category: "everyday", word: "Vannkoker", taboo: ["Vann", "Te", "Koke", "Strøm", "Kjøkken"] },
+        { category: "everyday", word: "Skiftenøkkel", taboo: ["Verktøy", "Skrue", "Mutter", "Stramme", "Metall"] },
+        { category: "everyday", word: "Oppvaskbørste", taboo: ["Tallerkener", "Kjøkken", "Såpe", "Vaske", "Kopp"] },
+        { category: "everyday", word: "Hårføner", taboo: ["Hår", "Tørke", "Varm", "Luft", "Dusj"] },
+        { category: "everyday", word: "Bokhylle", taboo: ["Bøker", "Vegg", "Stue", "Plassere", "Tre"] },
+        { category: "everyday", word: "Sovepose", taboo: ["Telt", "Sove", "Tur", "Varm", "Glidelås"] },
+        { category: "everyday", word: "Refleksvest", taboo: ["Mørke", "Synlig", "Gul", "Trafikk", "Gå"] },
+        { category: "everyday", word: "Snøskuffe", taboo: ["Snø", "Vinter", "Måke", "Innkjørsel", "Kald"] },
+        { category: "everyday", word: "Isbitbrett", taboo: ["Fryser", "Vann", "Kald", "Drikke", "Terninger"] },
+        { category: "everyday", word: "Sykkelpumpe", taboo: ["Dekk", "Luft", "Sykkel", "Flat", "Ventil"] },
+        { category: "everyday", word: "Negleklipper", taboo: ["Negler", "Fingre", "Tær", "Klippe", "Metall"] },
+        { category: "everyday", word: "Skjøteledning", taboo: ["Strøm", "Stikkontakt", "Kabel", "Lang", "Plugge"] },
+        { category: "everyday", word: "Postkasse", taboo: ["Brev", "Avis", "Postmann", "Nøkkel", "Pakke"] },
+        { category: "everyday", word: "Brannslukker", taboo: ["Brann", "Skum", "Rød", "Slukke", "Nødsituasjon"] },
+        { category: "everyday", word: "Lommebok", taboo: ["Penger", "Kort", "Kontanter", "Lomme", "Legitimasjon"] },
+        { category: "everyday", word: "Støvsugerpose", taboo: ["Støv", "Full", "Bytte", "Papir", "Rengjøre"] },
+        { category: "everyday", word: "Skohylle", taboo: ["Gang", "Sko", "Støvler", "Orden", "Inngang"] },
+        { category: "everyday", word: "Kjøleskap", taboo: ["Mat", "Kald", "Melk", "Kjøkken", "Dør"] },
+        { category: "everyday", word: "Strykebrett", taboo: ["Klær", "Skjorte", "Stå", "Brett", "Glatt"] },
+        { category: "everyday", word: "Vaskeklut", taboo: ["Tørke", "Bord", "Våt", "Kjøkken", "Såpe"] },
+        { category: "everyday", word: "Oppvaskmaskin", taboo: ["Tallerkener", "Bestikk", "Tablett", "Vaske", "Kjøkken"] },
+        { category: "everyday", word: "Kaffetrakter", taboo: ["Kaffe", "Filter", "Kanne", "Morgen", "Brygge"] },
+        { category: "everyday", word: "Mikrobølgeovn", taboo: ["Varme", "Mat", "Rask", "Tallerkener", "Kjøkken"] },
+        { category: "everyday", word: "Søppelbøtte", taboo: ["Avfall", "Pose", "Kaste", "Lokk", "Kjøkken"] },
+        { category: "everyday", word: "Kleshenger", taboo: ["Skap", "Jakke", "Skjorte", "Henge", "Plast"] },
+        { category: "everyday", word: "Dørhåndtak", taboo: ["Åpne", "Lukke", "Dør", "Trykke", "Lås"] },
+        { category: "everyday", word: "Gardintrapp", taboo: ["Klatre", "Høy", "Maleri", "Trinn", "Tak"] },
+        { category: "everyday", word: "Vannkanne", taboo: ["Blomster", "Planter", "Vanne", "Hage", "Tut"] },
+
+        // 2. POPKULTUR & FILM (59 Kort)
+        { category: "popculture", word: "Vampyr", taboo: ["Blod", "Dracula", "Bite", "Hvitløk", "Natt"] },
+        { category: "popculture", word: "Lyssabel", taboo: ["Star Wars", "Jedi", "Sverd", "Laser", "Darth Vader"] },
+        { category: "popculture", word: "Karaoke", taboo: ["Synge", "Mikrofon", "Tekst", "Bar", "Musikk"] },
+        { category: "popculture", word: "Paparazzi", taboo: ["Kjendis", "Kamera", "Bilder", "Berømt", "Følge"] },
+        { category: "popculture", word: "Cliffhanger", taboo: ["Slutt", "Episode", "Spenning", "Sesong", "Vente"] },
+        { category: "popculture", word: "Sitcom", taboo: ["Komedie", "TV", "Serie", "Latter", "Friends"] },
+        { category: "popculture", word: "Rød løper", taboo: ["Oscar", "Gå", "Kjendis", "Kjole", "Premiere"] },
+        { category: "popculture", word: "Kassasuksess", taboo: ["Film", "Kino", "Billetter", "Sommer", "Hit"] },
+        { category: "popculture", word: "Plottvri", taboo: ["Overraskelse", "Historie", "Slutt", "Uventet", "Film"] },
+        { category: "popculture", word: "Cosplay", taboo: ["Kostyme", "Kle seg ut", "Karakter", "Tegneserie", "Anime"] },
+        { category: "popculture", word: "Filmmusikk", taboo: ["Sanger", "Lytte", "Kino", "Album", "Komponist"] },
+        { category: "popculture", word: "Spoiler", taboo: ["Avsløre", "Slutt", "Ødelegge", "Hemmelighet", "Se"] },
+        { category: "popculture", word: "Seriemaraton", taboo: ["Netflix", "Episoder", "TV", "Se", "Helg"] },
+        { category: "popculture", word: "Gjesteopptreden", taboo: ["Kort", "Kjendis", "Scene", "Film", "Regissør"] },
+        { category: "popculture", word: "Autograf", taboo: ["Signatur", "Navn", "Berømt", "Penn", "Fan"] },
+        { category: "popculture", word: "Filmtrailer", taboo: ["Forhåndsvisning", "Kommer snart", "Kino", "Klipp", "Reklame"] },
+        { category: "popculture", word: "Stuntmann", taboo: ["Skuespiller", "Fare", "Action", "Erstatte", "Hoppe"] },
+        { category: "popculture", word: "Podkast", taboo: ["Lyd", "Lytte", "Episode", "Programleder", "Spotify"] },
+        { category: "popculture", word: "Meme", taboo: ["Morsom", "Internett", "Viral", "Bilde", "Dele"] },
+        { category: "popculture", word: "Forløper", taboo: ["Før", "Oppfølger", "Historie", "Opprinnelse", "Første"] },
+        { category: "popculture", word: "Greenscreen", taboo: ["Effekter", "Bakgrunn", "CGI", "Film", "Studio"] },
+        { category: "popculture", word: "Ekstranummer", taboo: ["Konsert", "Igjen", "Klappe", "Scene", "Sang"] },
+        { category: "popculture", word: "Reality-TV", taboo: ["Umanuset", "Drama", "Deltakere", "Kamera", "Program"] },
+        { category: "popculture", word: "Fanfiction", taboo: ["Skrive", "Historie", "Karakterer", "Nett", "Amatør"] },
+        { category: "popculture", word: "Billettluken", taboo: ["Kino", "Penger", "Salg", "Premiere", "Helg"] },
+        { category: "popculture", word: "Eurovision", taboo: ["Melodi Grand Prix", "Sang", "Europa", "Poeng", "Konkurranse"] },
+        { category: "popculture", word: "Influenser", taboo: ["Sosiale medier", "Følgere", "Instagram", "Reklame", "TikTok"] },
+        { category: "popculture", word: "Tegnefilm", taboo: ["Animasjon", "Disney", "Barn", "Tegne", "Kino"] },
+        { category: "popculture", word: "Skrekkfilm", taboo: ["Skummel", "Redd", "Monster", "Kino", "Skrike"] },
+        { category: "popculture", word: "Musikal", taboo: ["Synge", "Danse", "Teater", "Scene", "Broadway"] },
+        { category: "popculture", word: "Regissør", taboo: ["Film", "Kamera", "Action", "Styre", "Manus"] },
+        { category: "popculture", word: "Manus", taboo: ["Tekst", "Replikker", "Skuespiller", "Skrive", "Film"] },
+        { category: "popculture", word: "Dokumentar", taboo: ["Virkelighet", "Fakta", "Film", "Historie", "Intervju"] },
+        { category: "popculture", word: "Festivalpass", taboo: ["Konsert", "Armbånd", "Sommer", "Musikk", "Inngang"] },
+        { category: "popculture", word: "Boyband", taboo: ["Gutter", "Synge", "Danse", "Pop", "Gruppe"] },
+        { category: "popculture", word: "Standup", taboo: ["Komiker", "Vits", "Scene", "Mikrofon", "Le"] },
+        { category: "popculture", word: "Quizmaster", taboo: ["Spørsmål", "Svar", "Lag", "Pub", "Konkurranse"] },
+        { category: "popculture", word: "Superhelt", taboo: ["Kappe", "Krefter", "Redde", "Marvel", "Batman"] },
+        { category: "popculture", word: "Undertekster", taboo: ["Lese", "Skjerm", "Språk", "Oversette", "Film"] },
+        { category: "popculture", word: "Kultfilm", taboo: ["Fans", "Spesiell", "Klassiker", "Kino", "Smal"] },
+        { category: "popculture", word: "Vinylplate", taboo: ["Musikk", "Platespiller", "Retro", "Lyd", "Album"] },
+        { category: "popculture", word: "Audition", taboo: ["Prøvespille", "Rolle", "Skuespiller", "Synge", "Jury"] },
+        { category: "popculture", word: "Stumfilm", taboo: ["Lyd", "Svart-hvitt", "Charlie Chaplin", "Gammel", "Tekstplakat"] },
+        { category: "popculture", word: "Spinoff", taboo: ["Serie", "Karakter", "Avlegger", "Sidehistorie", "TV"] },
+        { category: "popculture", word: "Filmanmeldelse", taboo: ["Terningkast", "Kritiker", "Avis", "Mening", "Kino"] },
+        { category: "popculture", word: "Bestselger", taboo: ["Bok", "Populær", "Toppliste", "Forfatter", "Lese"] },
+        { category: "popculture", word: "Kinoplakat", taboo: ["Vegg", "Reklame", "Film", "Bilde", "Tittel"] },
+        { category: "popculture", word: "Superskurk", taboo: ["Ond", "Motstander", "Helt", "Plan", "Fiende"] },
+        { category: "popculture", word: "Hovedrolle", taboo: ["Stjerne", "Skuespiller", "Viktigst", "Film", "Karakter"] },
+        { category: "popculture", word: "Fanklubb", taboo: ["Tilhengere", "Medlem", "Idol", "Gruppe", "Beundrer"] },
+        { category: "popculture", word: "Rulletekst", taboo: ["Slutt", "Navn", "Kino", "Skjerm", "Musikk"] },
+        { category: "popculture", word: "Strømmetjeneste", taboo: ["Netflix", "Abonnement", "Internett", "Serie", "Se"] },
+        { category: "popculture", word: "Hitlåt", taboo: ["Radio", "Populær", "Sang", "Toppliste", "Musikk"] },
+        { category: "popculture", word: "Premierefest", taboo: ["Lansering", "Kjendiser", "Kino", "Feire", "Champagne"] },
+        { category: "popculture", word: "Tegneseriehelt", taboo: ["Donald Duck", "Blad", "Ruter", "Snakkeboble", "Superkraft"] },
+        { category: "popculture", word: "Dataspill", taboo: ["PlayStation", "Konsoll", "Kontroller", "Skjerm", "Spille"] },
+        { category: "popculture", word: "Radioprogram", taboo: ["Lytte", "Programleder", "NRK", "Kanal", "Lyd"] },
+        { category: "popculture", word: "Talkshow", taboo: ["Intervju", "Gjester", "Sofa", "Programleder", "TV"] },
+        { category: "popculture", word: "Oscar-utdeling", taboo: ["Statuett", "Hollywood", "Pris", "Film", "Galla"] },
+
+        // 3. MAT & DRIKKE (59 Kort)
+        { category: "food", word: "Espresso", taboo: ["Kaffe", "Shot", "Koffein", "Maskin", "Italiensk"] },
+        { category: "food", word: "Baguett", taboo: ["Brød", "Fransk", "Lang", "Bakeri", "Loff"] },
+        { category: "food", word: "Guacamole", taboo: ["Avokado", "Dipp", "Nachos", "Meksikansk", "Grønn"] },
+        { category: "food", word: "Sushi", taboo: ["Fisk", "Ris", "Rå", "Japansk", "Rull"] },
+        { category: "food", word: "Pannekake", taboo: ["Frokost", "Sirup", "Snu", "Flat", "Blåbær"] },
+        { category: "food", word: "Popkorn", taboo: ["Kino", "Smør", "Mais", "Skål", "Salt"] },
+        { category: "food", word: "Kanelbolle", taboo: ["Krydder", "Gjærbakst", "Sukker", "Bakeri", "Snurr"] },
+        { category: "food", word: "Croissant", taboo: ["Fransk", "Bakverk", "Smør", "Frokost", "Halvmåne"] },
+        { category: "food", word: "Smoothie", taboo: ["Frukt", "Bær", "Blender", "Drikke", "Kald"] },
+        { category: "food", word: "Lasagne", taboo: ["Pasta", "Lag", "Ost", "Italiensk", "Ovn"] },
+        { category: "food", word: "Tiramisu", taboo: ["Dessert", "Italiensk", "Kaffe", "Kake", "Mascarpone"] },
+        { category: "food", word: "Surdeigsbrød", taboo: ["Brød", "Starter", "Skorpe", "Bake", "Syrlig"] },
+        { category: "food", word: "Matcha", taboo: ["Grønn", "Te", "Japansk", "Pulver", "Latte"] },
+        { category: "food", word: "Hummus", taboo: ["Kikerter", "Dipp", "Pita", "Tahini", "Midtøsten"] },
+        { category: "food", word: "Fårikål", taboo: ["Lam", "Kål", "Pepper", "Høst", "Norsk"] },
+        { category: "food", word: "Fondue", taboo: ["Ost", "Sjokolade", "Smelte", "Dyppe", "Gryte"] },
+        { category: "food", word: "Artisjokk", taboo: ["Grønnsak", "Blader", "Hjerte", "Dipp", "Grønn"] },
+        { category: "food", word: "Kombucha", taboo: ["Fermentert", "Te", "Drikke", "Bobler", "Syrlig"] },
+        { category: "food", word: "Dumpling", taboo: ["Deig", "Fyll", "Dampe", "Kinesisk", "Svin"] },
+        { category: "food", word: "Vaffel", taboo: ["Jern", "Hjerter", "Syltetøy", "Rømme", "Røre"] },
+        { category: "food", word: "Pesto", taboo: ["Basilikum", "Grønn", "Pasta", "Pinjekjerner", "Saus"] },
+        { category: "food", word: "Ramen", taboo: ["Nudler", "Suppe", "Kraft", "Japansk", "Bolle"] },
+        { category: "food", word: "Kringle", taboo: ["Salt", "Bakverk", "Deig", "Knyte", "Sennep"] },
+        { category: "food", word: "Cappuccino", taboo: ["Kaffe", "Skum", "Melk", "Espresso", "Italiensk"] },
+        { category: "food", word: "Pistasjnøtt", taboo: ["Grønn", "Nøtt", "Skall", "Iskrem", "Knekke"] },
+        { category: "food", word: "Brunost", taboo: ["Geitost", "Norsk", "Brødskive", "Søt", "Ostehøvel"] },
+        { category: "food", word: "Kjøttkaker", taboo: ["Brun saus", "Poteter", "Tyttebær", "Middag", "Kjøttdeig"] },
+        { category: "food", word: "Pinnekjøtt", taboo: ["Jul", "Lam", "Dampe", "Kålrotstappe", "Salt"] },
+        { category: "food", word: "Koldtbord", taboo: ["Buffet", "Mat", "Selskap", "Pålegg", "Velge"] },
+        { category: "food", word: "Tacoskjell", taboo: ["Fredag", "Mais", "Sprø", "Kjøttdeig", "Salsa"] },
+        { category: "food", word: "Blåbærsyltetøy", taboo: ["Bær", "Skog", "Brødskive", "Glass", "Søt"] },
+        { category: "food", word: "Rømmegrøt", taboo: ["Hvit", "Sukker", "Kanel", "Smørøye", "17. mai"] },
+        { category: "food", word: "Fiskeboller", taboo: ["Hvit saus", "Karri", "Poteter", "Middag", "Fisk"] },
+        { category: "food", word: "Kransekake", taboo: ["Ringer", "Mandel", "17. mai", "Bryllup", "Tårn"] },
+        { category: "food", word: "Knekkebrød", taboo: ["Sprø", "Frokost", "Pålegg", "Rug", "Tynn"] },
+        { category: "food", word: "Eplekake", taboo: ["Eple", "Kanel", "Iskrem", "Bake", "Ovn"] },
+        { category: "food", word: "Rekesmørbrød", taboo: ["Reker", "Majones", "Sitron", "Loff", "Dill"] },
+        { category: "food", word: "Kakao", taboo: ["Varm", "Sjokolade", "Melk", "Krem", "Skitur"] },
+        { category: "food", word: "Pepperkake", taboo: ["Jul", "Bake", "Krydder", "Hus", "Kjevle"] },
+        { category: "food", word: "Smultring", taboo: ["Hull", "Frityr", "Jul", "Deig", "Kardemomme"] },
+        { category: "food", word: "Marsipan", taboo: ["Mandler", "Sukker", "Påske", "Gris", "Kake"] },
+        { category: "food", word: "Lapskaus", taboo: ["Gryte", "Poteter", "Gulrot", "Kjøtt", "Middag"] },
+        { category: "food", word: "Smalahove", taboo: ["Sau", "Hode", "Vestlandet", "Tradisjon", "Voss"] },
+        { category: "food", word: "Skolebrød", taboo: ["Vaniljekrem", "Kokos", "Melis", "Bolle", "Bakeri"] },
+        { category: "food", word: "Hvetebolle", taboo: ["Gjærbakst", "Kardemomme", "Rosiner", "Søt", "Bakeri"] },
+        { category: "food", word: "Gløgg", taboo: ["Jul", "Varm", "Krydder", "Mandler", "Rosiner"] },
+        { category: "food", word: "Akevitt", taboo: ["Brennevin", "Karve", "Jul", "Potet", "Dram"] },
+        { category: "food", word: "Julebrus", taboo: ["Rød", "Brun", "Desember", "Flaske", "Søt"] },
+        { category: "food", word: "Leverpostei", taboo: ["Pålegg", "Brødskive", "Gul boks", "Sylteagurk", "Barn"] },
+        { category: "food", word: "Makrell i tomat", taboo: ["Fisk", "Pålegg", "Rød saus", "Hermetikk", "Brødskive"] },
+        { category: "food", word: "Bløtkake", taboo: ["Krem", "Jordbær", "Bursdag", "Sukkerbrød", "17. mai"] },
+        { category: "food", word: "Skillingsbolle", taboo: ["Bergen", "Kanel", "Sukker", "Bakeri", "Snurr"] },
+        { category: "food", word: "Komle", taboo: ["Potet", "Vestlandet", "Torsdag", "Salt kjøtt", "Raspeball"] },
+        { category: "food", word: "Lutefisk", taboo: ["Jul", "Torsk", "Bacon", "Ertestuing", "Gelé"] },
+        { category: "food", word: "Rakfisk", taboo: ["Ørret", "Gjæret", "Lukt", "Lefse", "Rømme"] },
+        { category: "food", word: "Kvæfjordkake", taboo: ["Verdens beste", "Marengs", "Vaniljekrem", "Mandler", "Kake"] },
+        { category: "food", word: "Kvikk Lunsj", taboo: ["Sjokolade", "Skitur", "Påske", "Fire striper", "Tursjokolade"] },
+        { category: "food", word: "Sveler", taboo: ["Ferge", "Røre", "Smørkrem", "Stekeplate", "Vestlandet"] },
+        { category: "food", word: "Fiskekaker", taboo: ["Stekepanne", "Hvit fisk", "Middag", "Brun", "Poteter"] },
+
+        // 4. REISE & STEDER (59 Kort)
+        { category: "travel", word: "Pass", taboo: ["Reise", "Land", "Flyplass", "ID", "Stempel"] },
+        { category: "travel", word: "Badstue", taboo: ["Varm", "Damp", "Svette", "Tre", "Finland"] },
+        { category: "travel", word: "Gondol", taboo: ["Venezia", "Båt", "Kanal", "Ro", "Italia"] },
+        { category: "travel", word: "Jetlag", taboo: ["Fly", "Tidssone", "Trøtt", "Sove", "Reise"] },
+        { category: "travel", word: "Suvenir", taboo: ["Gave", "Tur", "Kjøpe", "Minne", "Ferie"] },
+        { category: "travel", word: "Iglo", taboo: ["Is", "Snø", "Hus", "Kald", "Arktis"] },
+        { category: "travel", word: "Fyrtårn", taboo: ["Hav", "Skip", "Lysstråle", "Kyst", "Tårn"] },
+        { category: "travel", word: "Mellomlanding", taboo: ["Flyplass", "Fly", "Vente", "Bytte", "Reise"] },
+        { category: "travel", word: "Vandrerhjem", taboo: ["Billig", "Sove", "Backpacker", "Hotell", "Rom"] },
+        { category: "travel", word: "Safari", taboo: ["Afrika", "Dyr", "Løve", "Jeep", "Villmark"] },
+        { category: "travel", word: "Fjord", taboo: ["Norge", "Vann", "Klipper", "Fjell", "Hav"] },
+        { category: "travel", word: "Kompass", taboo: ["Nord", "Retning", "Kart", "Nål", "Gå seg vill"] },
+        { category: "travel", word: "Oase", taboo: ["Ørken", "Vann", "Palme", "Sand", "Kameler"] },
+        { category: "travel", word: "Isbre", taboo: ["Is", "Sakte", "Fjell", "Smelte", "Frossen"] },
+        { category: "travel", word: "Skjærgård", taboo: ["Øyer", "Holmer", "Båt", "Hav", "Sommer"] },
+        { category: "travel", word: "Tollkontroll", taboo: ["Grense", "Deklarere", "Flyplass", "Bagasje", "Betjent"] },
+        { category: "travel", word: "Katedral", taboo: ["Kirke", "Stor", "Glassmaleri", "Gudstjeneste", "Gotisk"] },
+        { category: "travel", word: "Strandpromenade", taboo: ["Strand", "Gå", "Hav", "Butikker", "Ferie"] },
+        { category: "travel", word: "Reiserute", taboo: ["Plan", "Tur", "Datoer", "Steder", "Kart"] },
+        { category: "travel", word: "Halvøy", taboo: ["Land", "Vann", "Tre", "Omgitt", "Kyst"] },
+        { category: "travel", word: "Taxfree", taboo: ["Flyplass", "Avgift", "Butikk", "Parfyme", "Utland"] },
+        { category: "travel", word: "Geysir", taboo: ["Varm", "Vann", "Sprute", "Island", "Damp"] },
+        { category: "travel", word: "Basar", taboo: ["Marked", "Boder", "Kjøpe", "Prute", "Gate"] },
+        { category: "travel", word: "Hytte", taboo: ["Fjell", "Skog", "Tømmer", "Påske", "Peis"] },
+        { category: "travel", word: "Hammam", taboo: ["Bad", "Damp", "Tyrkisk", "Vaske", "Spa"] },
+        { category: "travel", word: "Preikestolen", taboo: ["Fjell", "Lysefjorden", "Klippe", "Utsikt", "Stavanger"] },
+        { category: "travel", word: "Nordkapp", taboo: ["Nord", "Finnmark", "Klippe", "Midnattssol", "Globus"] },
+        { category: "travel", word: "Hurtigruten", taboo: ["Skip", "Kysten", "Bergen", "Kirkenes", "Båt"] },
+        { category: "travel", word: "Lofoten", taboo: ["Øyer", "Nord-Norge", "Torsk", "Fjell", "Rorbu"] },
+        { category: "travel", word: "Svalbard", taboo: ["Isbjørn", "Arktis", "Longyearbyen", "Snø", "Øygruppe"] },
+        { category: "travel", word: "Bagasjebånd", taboo: ["Koffert", "Flyplass", "Vente", "Ankomst", "Rulle"] },
+        { category: "travel", word: "Sikkerhetskontroll", taboo: ["Flyplass", "Væske", "Skanner", "Belte", "Kø"] },
+        { category: "travel", word: "Campingvogn", taboo: ["Bil", "Ferie", "Sove", "Hjul", "Campingplass"] },
+        { category: "travel", word: "Fjellovergang", taboo: ["Vei", "Snø", "Vinter", "Kolonnekjøring", "Fjell"] },
+        { category: "travel", word: "Taubane", taboo: ["Fjell", "Henge", "Utsikt", "Topp", "Vogn"] },
+        { category: "travel", word: "Turisthytte", taboo: ["DNT", "Fjell", "Gå", "Overnatte", "Vaffel"] },
+        { category: "travel", word: "Stavkirke", taboo: ["Tre", "Middelalder", "Kirke", "Norsk", "Dragehoder"] },
+        { category: "travel", word: "Vardøger", taboo: ["Forvarsel", "Lyd", "Komme hjem", "Norsk", "Overtro"] },
+        { category: "travel", word: "Bobil", taboo: ["Kjøre", "Sove", "Ferie", "Vei", "Camping"] },
+        { category: "travel", word: "Koffert", taboo: ["Pakke", "Klær", "Hjul", "Reise", "Fly"] },
+        { category: "travel", word: "Postkort", taboo: ["Frimerke", "Hilsen", "Ferie", "Sende", "Bilde"] },
+        { category: "travel", word: "Midnattssol", taboo: ["Sommer", "Nord", "Natt", "Lys", "Sol"] },
+        { category: "travel", word: "Geirangerfjorden", taboo: ["Fjord", "Cruiseskip", "Fosser", "Møre og Romsdal", "UNESCO"] },
+        { category: "travel", word: "Trollstigen", taboo: ["Svinger", "Fjellvei", "Bratt", "Utsikt", "Åndalsnes"] },
+        { category: "travel", word: "Vigelandsparken", taboo: ["Oslo", "Skulpturer", "Sinnataggen", "Monolitten", "Frogner"] },
+        { category: "travel", word: "Holmenkollen", taboo: ["Hopprennet", "Ski", "Oslo", "Bakke", "Tåke"] },
+        { category: "travel", word: "Fløibanen", taboo: ["Bergen", "Fjell", "Utsikt", "Vogn", "Bryggen"] },
+        { category: "travel", word: "Bryggen", taboo: ["Bergen", "Trehus", "Hanseatisk", "Havnen", "Fisketorget"] },
+        { category: "travel", word: "Hardangervidda", taboo: ["Høyfjell", "Rein", "Nasjonalpark", "Vidde", "Fottur"] },
+        { category: "travel", word: "Nidarosdomen", taboo: ["Trondheim", "Kirke", "Olav den hellige", "Gotisk", "Katedral"] },
+        { category: "travel", word: "Lindesnes", taboo: ["Sør", "Fyr", "Norge", "Kapp", "Kyst"] },
+        { category: "travel", word: "Besseggen", taboo: ["Jotunheimen", "Fjelltur", "Gjende", "Egg", "Bratt"] },
+        { category: "travel", word: "Røros", taboo: ["Gruveby", "Trehus", "Vinter", "Kald", "Kobber"] },
+        { category: "travel", word: "Tromsø", taboo: ["Nordens Paris", "Ishavskatedralen", "Nordlys", "Universitet", "Nord-Norge"] },
+        { category: "travel", word: "Stavanger", taboo: ["Oljeby", "Vestlandet", "Preikestolen", "Gamlebyen", "Rogaland"] },
+        { category: "travel", word: "Håndbagasje", taboo: ["Fly", "Kabin", "Koffert", "Sekk", "Vekt"] },
+        { category: "travel", word: "Passkontroll", taboo: ["Grense", "Flyplass", "Politi", "Stempel", "Utland"] },
+        { category: "travel", word: "Atlanterhavsveien", taboo: ["Broer", "Hav", "Bilvei", "Storm", "Kyst"] },
+        { category: "travel", word: "Kjeragbolten", taboo: ["Stein", "Kile", "Lysefjorden", "Avgrunn", "Fjell"] },
+
+        // 5. VITENSKAP & TEKNOLOGI (56 Kort)
+        { category: "science", word: "Algoritme", taboo: ["Kode", "Datamaskin", "Matte", "Data", "Steg"] },
+        { category: "science", word: "Ubåt", taboo: ["Under vann", "Hav", "Båt", "Marine", "Periskop"] },
+        { category: "science", word: "Formørkelse", taboo: ["Sol", "Måne", "Skygge", "Mørk", "Himmel"] },
+        { category: "science", word: "Kameleon", taboo: ["Øgle", "Farge", "Kamuflasje", "Skifte", "Reptil"] },
+        { category: "science", word: "Tyngdekraft", taboo: ["Falle", "Jorden", "Newton", "Sveve", "Verdensrommet"] },
+        { category: "science", word: "Brannmur", taboo: ["Sikkerhet", "Datamaskin", "Blokkere", "Nettverk", "Hacker"] },
+        { category: "science", word: "Fotosyntese", taboo: ["Plante", "Sol", "Lys", "Grønn", "Blader"] },
+        { category: "science", word: "Svart hull", taboo: ["Verdensrommet", "Tyngdekraft", "Lys", "Stjerne", "Suge"] },
+        { category: "science", word: "Blåtann", taboo: ["Trådløs", "Koble", "Mobil", "Hodetelefoner", "Pare"] },
+        { category: "science", word: "Mikroskop", taboo: ["Liten", "Zoom", "Laboratorium", "Celler", "Linse"] },
+        { category: "science", word: "Asteroide", taboo: ["Verdensrommet", "Stein", "Dinosaurer", "Bane", "Meteor"] },
+        { category: "science", word: "Batteri", taboo: ["Lade", "Strøm", "Mobil", "Tomt", "Energi"] },
+        { category: "science", word: "Kryptering", taboo: ["Hemmelig", "Passord", "Kode", "Lås", "Data"] },
+        { category: "science", word: "Satellitt", taboo: ["Bane", "Verdensrommet", "Signal", "GPS", "Jorden"] },
+        { category: "science", word: "DNA", taboo: ["Gener", "Spiral", "Biologi", "Arv", "Celle"] },
+        { category: "science", word: "Hologram", taboo: ["3D", "Projeksjon", "Laser", "Bilde", "Lys"] },
+        { category: "science", word: "Friksjon", taboo: ["Gni", "Varme", "Overflate", "Motstand", "Bremse"] },
+        { category: "science", word: "Kvantefysikk", taboo: ["Fysikk", "Atom", "Partikkel", "Datamaskin", "Liten"] },
+        { category: "science", word: "Piksel", taboo: ["Skjerm", "Prikk", "Bilde", "Oppløsning", "Liten"] },
+        { category: "science", word: "Pendel", taboo: ["Svinge", "Klokke", "Frem", "Tilbake", "Vekt"] },
+        { category: "science", word: "Magnet", taboo: ["Tiltrekke", "Metall", "Nord", "Sør", "Kjøleskap"] },
+        { category: "science", word: "Båndbredde", taboo: ["Internett", "Hastighet", "Data", "Wi-Fi", "Strømme"] },
+        { category: "science", word: "Teleskop", taboo: ["Stjerner", "Verdensrommet", "Se", "Langt", "Linse"] },
+        { category: "science", word: "Tsunami", taboo: ["Bølge", "Hav", "Jordskjelv", "Flom", "Kjempe"] },
+        { category: "science", word: "Nordlys", taboo: ["Himmel", "Grønn", "Vinter", "Sol", "Magnetfelt"] },
+        { category: "science", word: "Solcellepanel", taboo: ["Strøm", "Sol", "Tak", "Energi", "Grønn"] },
+        { category: "science", word: "Kunstig intelligens", taboo: ["Robot", "Datamaskin", "ChatGPT", "Lære", "Tenke"] },
+        { category: "science", word: "Skyen", taboo: ["Lagre", "Internett", "Bilder", "Data", "Server"] },
+        { category: "science", word: "Drone", taboo: ["Fly", "Kamera", "Fjernkontroll", "Propell", "Luft"] },
+        { category: "science", word: "Vindturbin", taboo: ["Vind", "Strøm", "Propell", "Energi", "Mølle"] },
+        { category: "science", word: "Stjerneskudd", taboo: ["Himmel", "Natt", "Ønske", "Meteor", "Lys"] },
+        { category: "science", word: "Komet", taboo: ["Hale", "Is", "Verdensrommet", "Bane", "Stjerne"] },
+        { category: "science", word: "Bakterie", taboo: ["Mikrobe", "Sykdom", "Antibiotika", "Liten", "Celle"] },
+        { category: "science", word: "Vaksine", taboo: ["Sprøyte", "Immun", "Sykdom", "Virus", "Beskytte"] },
+        { category: "science", word: "Strømbrudd", taboo: ["Mørkt", "Lys", "Elektrisitet", "Sikring", "Borte"] },
+        { category: "science", word: "3D-printer", taboo: ["Skrive ut", "Plast", "Modell", "Lag", "Maskin"] },
+        { category: "science", word: "Optisk fiber", taboo: ["Internett", "Kabel", "Lys", "Rask", "Glass"] },
+        { category: "science", word: "Ozonlaget", taboo: ["Atmosfære", "Sol", "UV-stråler", "Beskytte", "Jorden"] },
+        { category: "science", word: "Vulkansk", taboo: ["Lava", "Utbrudd", "Aske", "Fjell", "Magma"] },
+        { category: "science", word: "Elbil", taboo: ["Lade", "Batteri", "Tesla", "Bensin", "Kjøre"] },
+        { category: "science", word: "Kromosom", taboo: ["DNA", "Gener", "Arv", "Celle", "Kjønn"] },
+        { category: "science", word: "Touchskjerm", taboo: ["Finger", "Trykke", "Mobil", "Nettbrett", "Sveipe"] },
+        { category: "science", word: "Robotstøvsuger", taboo: ["Gulv", "Automatisk", "Rund", "Kjøre", "Rengjøre"] },
+        { category: "science", word: "Kunstig satellitt", taboo: ["Bane", "Rommet", "Kommunikasjon", "Vær", "Sendes opp"] },
+        { category: "science", word: "Solformørkelse", taboo: ["Måne", "Skygge", "Himmel", "Dag", "Mørkt"] },
+        { category: "science", word: "Kloning", taboo: ["Kopi", "DNA", "Identisk", "Sau", "Genetikk"] },
+        { category: "science", word: "Bærekraft", taboo: ["Miljø", "Klima", "Fremtid", "Grønn", "Ressurser"] },
+        { category: "science", word: "Nanoteknologi", taboo: ["Mikroskopisk", "Atom", "Liten", "Materiale", "Forskning"] },
+        { category: "science", word: "Biometri", taboo: ["Fingeravtrykk", "Ansiktsgjenkjenning", "Sikkerhet", "Låse opp", "Kropp"] },
+        { category: "science", word: "Virtuell virkelighet", taboo: ["VR-briller", "Spill", "3D", "Simulering", "Digital"] },
+        { category: "science", word: "Nettbrett", taboo: ["iPad", "Skjerm", "Mobil", "Datamaskin", "Trykke"] },
+        { category: "science", word: "Strømnett", taboo: ["Elektrisitet", "Kabler", "Mast", "Energi", "Hjem"] },
+        { category: "science", word: "Kjernekraft", taboo: ["Atom", "Reaktor", "Uran", "Energi", "Stråling"] },
+        { category: "science", word: "Kompassnål", taboo: ["Magnet", "Nord", "Retning", "Svinge", "Kart"] },
+        { category: "science", word: "Lydbølge", taboo: ["Høre", "Frekvens", "Luft", "Vibrasjon", "Øre"] },
+        { category: "science", word: "Værmelding", taboo: ["Meteorolog", "Regn", "Sol", "Temperatur", "Prognose"] },
+
+        // 6. VANSKELIG & ABSTRAKT (56 Kort)
+        { category: "hard", word: "Nostalgi", taboo: ["Fortid", "Minne", "Savne", "Barndom", "Gammel"] },
+        { category: "hard", word: "Déjà vu", taboo: ["Før", "Gjenta", "Følelse", "Igjen", "Minne"] },
+        { category: "hard", word: "Prokrastinere", taboo: ["Utsette", "Senere", "Lat", "Jobb", "Vente"] },
+        { category: "hard", word: "Sarkasme", taboo: ["Spøk", "Tonefall", "Ironi", "Slem", "Bokstavelig"] },
+        { category: "hard", word: "Alibi", taboo: ["Forbrytelse", "Unnskyldning", "Uskyldig", "Bevis", "Hvor"] },
+        { category: "hard", word: "Empati", taboo: ["Føle", "Sko", "Forstå", "Bry seg", "Sympati"] },
+        { category: "hard", word: "Ironi", taboo: ["Motsatt", "Forvente", "Morsom", "Sarkasme", "Tilfeldighet"] },
+        { category: "hard", word: "Dilemma", taboo: ["Valg", "Problem", "To", "Vanskelig", "Beslutning"] },
+        { category: "hard", word: "Paradoks", taboo: ["Selvmotsigelse", "Tid", "Umulig", "Logikk", "Sant"] },
+        { category: "hard", word: "Karisma", taboo: ["Sjarm", "Leder", "Like", "Personlighet", "Tiltrekke"] },
+        { category: "hard", word: "Åpenbaring", taboo: ["Idé", "Plutselig", "Innse", "Lyspære", "Øyeblikk"] },
+        { category: "hard", word: "Placebo", taboo: ["Pille", "Falsk", "Medisin", "Effekt", "Sukker"] },
+        { category: "hard", word: "Tvetydig", taboo: ["Uklar", "Vag", "Betydning", "Forvirrende", "Dobbel"] },
+        { category: "hard", word: "Lykketreff", taboo: ["Flaks", "Tilfeldig", "Glad", "Sjanse", "Finne"] },
+        { category: "hard", word: "Hykler", taboo: ["Preke", "Falsk", "Si", "Dobbeltmoral", "Moral"] },
+        { category: "hard", word: "Syndebukk", taboo: ["Skyld", "Feil", "Straffe", "Uskyldig", "Unnskyldning"] },
+        { category: "hard", word: "Momentum", taboo: ["Fart", "Bevegelse", "Fremover", "Stoppe", "Kraft"] },
+        { category: "hard", word: "Kompromiss", taboo: ["Enig", "Midten", "Møtes", "Begge", "Gi"] },
+        { category: "hard", word: "Konspirasjon", taboo: ["Hemmelig", "Teori", "Sammensvergelse", "Skjule", "Gruppe"] },
+        { category: "hard", word: "Eufori", taboo: ["Lykkelig", "Glede", "Ekstrem", "Følelse", "Rus"] },
+        { category: "hard", word: "Klisjé", taboo: ["Oppslitt", "Uttrykk", "Forutsigbar", "Kjedelig", "Ordtak"] },
+        { category: "hard", word: "Anonymitet", taboo: ["Navn", "Ukjent", "Hemmelig", "Identitet", "Skjule"] },
+        { category: "hard", word: "Intuisjon", taboo: ["Magefølelse", "Instinkt", "Vite", "Sans", "Følelse"] },
+        { category: "hard", word: "Sabotasje", taboo: ["Ødelegge", "Hemmelig", "Plan", "Hindring", "Vrak"] },
+        { category: "hard", word: "Janteloven", taboo: ["Norge", "Tro", "Bedre", "Aksel Sandemose", "Regel"] },
+        { category: "hard", word: "Dugnad", taboo: ["Frivillig", "Fellesskap", "Jobbe", "Gratis", "Nabolag"] },
+        { category: "hard", word: "Utepils", taboo: ["Sol", "Vår", "Øl", "Servering", "Ute"] },
+        { category: "hard", word: "Skadefryd", taboo: ["Glede", "Uhell", "Andre", "Le", "Ondskapsfull"] },
+        { category: "hard", word: "Kjennskap", taboo: ["Vite", "Kjenne", "Erfaring", "Kunnskap", "Bekjent"] },
+        { category: "hard", word: "Tålmodighet", taboo: ["Vente", "Rolig", "Sint", "Tid", "Utholdenhet"] },
+        { category: "hard", word: "Samvittighet", taboo: ["Skyld", "Rett", "Galt", "Følelse", "Angre"] },
+        { category: "hard", word: "Ambisjon", taboo: ["Mål", "Drøm", "Suksess", "Vilje", "Karriere"] },
+        { category: "hard", word: "Fordom", taboo: ["Dømme", "På forhånd", "Mening", "Urettferdig", "Gruppere"] },
+        { category: "hard", word: "Optimisme", taboo: ["Positiv", "Håp", "Fremtid", "Glad", "Pessimisme"] },
+        { category: "hard", word: "Kreativitet", taboo: ["Skape", "Fantasi", "Kunst", "Idé", "Oppfinnsom"] },
+        { category: "hard", word: "Tillit", taboo: ["Stole på", "Ærlig", "Tro", "Svik", "Trygghet"] },
+        { category: "hard", word: "Nysgjerrighet", taboo: ["Lure på", "Spørre", "Vite", "Interesse", "Utforske"] },
+        { category: "hard", word: "Selvironi", taboo: ["Le", "Seg selv", "Humor", "Feil", "Selvtillit"] },
+        { category: "hard", word: "Melankoli", taboo: ["Trist", "Vemod", "Lengsel", "Stille", "Følelse"] },
+        { category: "hard", word: "Solidaritet", taboo: ["Samhold", "Støtte", "Fellesskap", "Hjelpe", "Sammen"] },
+        { category: "hard", word: "Hygge", taboo: ["Kos", "Stearinlys", "Dansk", "Trivsel", "Varme"] },
+        { category: "hard", word: "Koselig", taboo: ["Hyggelig", "Trivelig", "Norsk", "Varmt", "Stemning"] },
+        { category: "hard", word: "Friluftsliv", taboo: ["Natur", "Tur", "Skog", "Fjell", "Ute"] },
+        { category: "hard", word: "Russetid", taboo: ["Videregående", "Mai", "Rød", "Blå", "Buss"] },
+        { category: "hard", word: "Allemannsretten", taboo: ["Natur", "Telt", "Gå", "Lov", "Utmark"] },
+        { category: "hard", word: "Matpakke", taboo: ["Brødskive", "Mellomleggspapir", "Lunsj", "Skole", "Brunost"] },
+        { category: "hard", word: "Fredagstaco", taboo: ["Helg", "Lefse", "Kjøttdeig", "Familie", "Tradisjon"] },
+        { category: "hard", word: "Hyttekos", taboo: ["Fjell", "Peis", "Brettspill", "Helg", "Slappe av"] },
+        { category: "hard", word: "Påskeferie", taboo: ["Fjell", "Ski", "Appelsin", "Krim", "Gul"] },
+        { category: "hard", word: "Vemod", taboo: ["Trist", "Savn", "Stille", "Følelse", "Alvor"] },
+        { category: "hard", word: "Takknemlighet", taboo: ["Takk", "Sette pris på", "Glad", "Gave", "Følelse"] },
+        { category: "hard", word: "Ydmykhet", taboo: ["Beskjeden", "Stolt", "Skryte", "Respekt", "Egenskap"] },
+        { category: "hard", word: "Værsyk", taboo: ["Regn", "Humør", "Hodepine", "Lavtrykk", "Vær"] },
+        { category: "hard", word: "Kaffeprat", taboo: ["Snakke", "Pause", "Kopp", "Kollega", "Hyggelig"] },
+        { category: "hard", word: "Søndagstur", taboo: ["Gå", "Helg", "Skog", "Familie", "Frisk luft"] },
+        { category: "hard", word: "Tidsklemme", taboo: ["Travelt", "Stress", "Barn", "Jobb", "Klokke"] }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 4. WEB AUDIO API SOUND EFFECTS
+     * =========================================================================
+     */
+    class SoundEffects {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (err) {
+          // Safe fallback if browser restricts audio context
+        }
+      }
+
+      playTone(freq, type, duration, delay = 0, gainVal = 0.14) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      playCorrect() {
+        this.playTone(587.33, "sine", 0.13, 0, 0.15);
+        this.playTone(880.00, "triangle", 0.22, 0.07, 0.17);
+      }
+
+      playSkip() {
+        this.playTone(175, "sawtooth", 0.16, 0, 0.11);
+        this.playTone(145, "sawtooth", 0.2, 0.06, 0.11);
+      }
+
+      playClick() {
+        this.playTone(440, "sine", 0.05, 0, 0.08);
+      }
+
+      playTick() {
+        this.playTone(840, "sine", 0.045, 0, 0.065);
+      }
+
+      playBuzzer() {
+        this.playTone(190, "sawtooth", 0.42, 0, 0.15);
+        this.playTone(182, "square", 0.42, 0.02, 0.10);
+        this.playTone(140, "sawtooth", 0.55, 0.24, 0.15);
+      }
+    }
+
+    const sfx = new SoundEffects();
+
+    /**
+     * =========================================================================
+     * 5. STATE MANAGEMENT & DOM REFERENCES
+     * =========================================================================
+     */
+    function getSavedLanguage() {
+      try {
+        const saved = localStorage.getItem("taboo_lang");
+        return saved === "no" ? "no" : "en";
+      } catch (err) {
+        return "en";
+      }
+    }
+
+    function getSavedDuration() {
+      try {
+        const raw = localStorage.getItem("taboo_duration");
+        if (raw === null) return 60;
+        const parsed = Number(raw);
+        return [60, 90, 0].includes(parsed) ? parsed : 60;
+      } catch (err) {
+        return 60;
+      }
+    }
+
+    const initialDuration = getSavedDuration();
+
+    const state = {
+      lang: getSavedLanguage(),
+      screen: "home",
+      selectedCategory: "all",
+      deck: [],
+      currentIndex: 0,
+      correctCount: 0,
+      skippedCount: 0,
+      roundDuration: initialDuration,
+      timerSeconds: initialDuration,
+      timerRunning: false,
+      timerInterval: null,
+      isAnimating: false,
+      darkMode: true
+    };
+
+    const elHomeScreen = document.getElementById("home-screen");
+    const elGameScreen = document.getElementById("game-screen");
+    const elCategoryGrid = document.getElementById("category-grid");
+    const elTabooCard = document.getElementById("taboo-card");
+    const elCardHeader = document.getElementById("card-header");
+    const elCardCategoryIcon = document.getElementById("card-category-icon");
+    const elCardCategoryName = document.getElementById("card-category-name");
+    const elDeckProgress = document.getElementById("deck-progress-label");
+    const elTargetWordBox = document.getElementById("target-word-box");
+    const elTargetWord = document.getElementById("target-word");
+    const elForbiddenList = document.getElementById("forbidden-list");
+    const elScoreDisplay = document.getElementById("score-display");
+    const elTimerContainer = document.getElementById("timer-container");
+    const elTimerProgressBar = document.getElementById("timer-progress-bar");
+    const elTimerToggleBtn = document.getElementById("timer-toggle-btn");
+    const elTimerDisplay = document.getElementById("timer-display");
+    const elTimerIcon = document.getElementById("timer-icon");
+    const elInfinityDisplay = document.getElementById("infinity-display");
+    const elToastMessage = document.getElementById("toast-message");
+    const elToastText = document.getElementById("toast-text");
+    const elStampGotIt = document.getElementById("stamp-gotit");
+    const elStampSkip = document.getElementById("stamp-skip");
+    const elTimesUpModal = document.getElementById("times-up-modal");
+    const elModalCorrectValue = document.getElementById("modal-correct-value");
+    const elModalSkippedValue = document.getElementById("modal-skipped-value");
+    const elModalScoreValue = document.getElementById("modal-score-value");
+
+    function getActiveCards() {
+      return TABOO_CARDS_BY_LANG[state.lang] || TABOO_CARDS_BY_LANG.en;
+    }
+
+    function t() {
+      return UI_STRINGS[state.lang] || UI_STRINGS.en;
+    }
+
+    function isInfinityMode() {
+      return state.roundDuration === 0;
+    }
+
+    /**
+     * =========================================================================
+     * 6. BULLETPROOF SINGLE-LINE TEXT AUTOFIT (BINARY SEARCH MEASUREMENT)
+     * =========================================================================
+     */
+    function fitSingleLineText(el, containerEl, maxPx, minPx) {
+      if (!el || !containerEl) return;
+      const availableWidth = containerEl.clientWidth - 4;
+      if (availableWidth <= 10) return;
+
+      let low = minPx;
+      let high = maxPx;
+      let best = minPx;
+
+      el.style.whiteSpace = "nowrap";
+
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        el.style.fontSize = `${mid}px`;
+
+        if (el.scrollWidth <= availableWidth) {
+          best = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+
+      el.style.fontSize = `${best}px`;
+    }
+
+    function fitAllCardTexts() {
+      if (state.screen !== "game") return;
+      const isDesktop = window.innerWidth >= 640;
+      fitSingleLineText(elTargetWord, elTargetWordBox, isDesktop ? 40 : 34, 14);
+
+      const clueMax = isDesktop ? 18 : 16;
+      elForbiddenList.querySelectorAll(".forbidden-pill").forEach((pill) => {
+        const span = pill.querySelector(".forbidden-word-text");
+        if (span) {
+          fitSingleLineText(span, pill, clueMax, 11);
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. LANGUAGE & LOCALIZATION ENGINE
+     * =========================================================================
+     */
+    function applyLanguageUI() {
+      const strings = t();
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll(".lang-pill").forEach((btn) => {
+        if (btn.dataset.lang === state.lang) {
+          btn.classList.add("active-lang");
+        } else {
+          btn.classList.remove("active-lang");
+        }
+      });
+
+      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount;
+      document.getElementById("home-hero-title").textContent = strings.heroTitle;
+      document.getElementById("home-hero-desc").textContent = strings.heroDesc;
+      document.getElementById("home-footer-text").textContent = strings.footerHint;
+
+      document.getElementById("game-back-label").textContent = strings.categoriesBtn;
+      document.getElementById("game-score-label").textContent = strings.scoreLabel;
+      document.getElementById("btn-skip-label").textContent = strings.skipBtn;
+      document.getElementById("btn-got-it-label").textContent = strings.gotItBtn;
+      document.getElementById("forbidden-header-label").textContent = strings.forbiddenHeader;
+      document.getElementById("game-footer-hint").innerHTML = strings.gameFooterHint;
+      elStampSkip.textContent = strings.stampSkip;
+      elStampGotIt.textContent = strings.stampGotIt;
+
+      document.getElementById("modal-title").textContent = strings.timesUpTitle;
+      document.getElementById("modal-subtitle").textContent = strings.timesUpSubtitle;
+      document.getElementById("modal-got-it-label").textContent = strings.modalGotIt;
+      document.getElementById("modal-skipped-label").textContent = strings.modalSkipped;
+      document.getElementById("modal-net-label").textContent = strings.modalNet;
+      document.getElementById("modal-play-again-btn").textContent = strings.playAgainBtn;
+      document.getElementById("modal-change-cat-btn").textContent = strings.changeCatBtn;
+    }
+
+    function setLanguage(newLang) {
+      if (newLang !== "en" && newLang !== "no") return;
+      if (state.lang === newLang) return;
+
+      state.lang = newLang;
+      try {
+        localStorage.setItem("taboo_lang", newLang);
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      applyLanguageUI();
+      renderCategoryGrid();
+
+      if (state.screen === "game") {
+        buildDeck(state.selectedCategory, false);
+        renderCard("enter");
+        triggerToast(t().langSwitchedToast);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. VIEW ROUTING & HOME CATEGORY GRID
+     * =========================================================================
+     */
+    function showHomeScreen() {
+      pauseTimer();
+      hideTimesUpModal();
+      state.screen = "home";
+      elGameScreen.classList.add("hidden");
+      elHomeScreen.classList.remove("hidden");
+    }
+
+    function launchCategoryGame(categoryId) {
+      state.selectedCategory = categoryId;
+      state.screen = "game";
+
+      resetRoundStats();
+      buildDeck(categoryId, false);
+
+      elHomeScreen.classList.add("hidden");
+      elGameScreen.classList.remove("hidden");
+
+      renderCard("enter");
+      requestAnimationFrame(fitAllCardTexts);
+
+      resetTimer();
+      if (!isInfinityMode()) {
+        startTimer();
+      }
+    }
+
+    function renderCategoryGrid() {
+      elCategoryGrid.innerHTML = "";
+      const cards = getActiveCards();
+      const strings = t();
+
+      CATEGORIES.forEach((cat) => {
+        const count =
+          cat.id === "all"
+            ? cards.length
+            : cards.filter((c) => c.category === cat.id).length;
+
+        const catName = cat.name[state.lang] || cat.name.en;
+        const catSubtitle = cat.subtitle[state.lang] || cat.subtitle.en;
+
+        const cardBtn = document.createElement("button");
+        cardBtn.type = "button";
+
+        if (cat.featured) {
+          cardBtn.className = `cat-card-featured ${cat.gradClass}`;
+          cardBtn.innerHTML = `
+            <div class="cat-featured-left">
+              <div class="cat-featured-icon" aria-hidden="true">${cat.icon}</div>
+              <div>
+                <div class="cat-featured-title">${catName}</div>
+                <div class="cat-featured-sub">${catSubtitle}</div>
+              </div>
+            </div>
+            <span class="cat-featured-cta">${strings.playAllBadge(count)}</span>
+          `;
+        } else {
+          cardBtn.className = "cat-card";
+          cardBtn.innerHTML = `
+            <div class="cat-card-left">
+              <div class="cat-icon-box ${cat.accentClass}" aria-hidden="true">${cat.icon}</div>
+              <div>
+                <div class="cat-title">${catName}</div>
+                <div class="cat-sub">${catSubtitle}</div>
+              </div>
+            </div>
+            <span class="cat-badge">${count}</span>
+          `;
+        }
+
+        cardBtn.addEventListener("click", () => {
+          sfx.init();
+          sfx.playClick();
+          launchCategoryGame(cat.id);
+        });
+
+        elCategoryGrid.appendChild(cardBtn);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. DECK SHUFFLING, CARD RENDERING & SCORING
+     * =========================================================================
+     */
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildDeck(categoryId, showReshuffleToast = false) {
+      const cards = getActiveCards();
+      const filtered =
+        categoryId === "all"
+          ? cards
+          : cards.filter((card) => card.category === categoryId);
+
+      state.deck = shuffleArray(filtered);
+      state.currentIndex = 0;
+
+      if (showReshuffleToast) {
+        triggerToast(t().deckReshuffled);
+      }
+    }
+
+    let toastTimeout = null;
+    function triggerToast(message) {
+      elToastText.textContent = message;
+      elToastMessage.classList.add("visible");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        elToastMessage.classList.remove("visible");
+      }, 2200);
+    }
+
+    function resetCardTransform() {
+      elTabooCard.style.transition = "";
+      elTabooCard.style.transform = "";
+      elStampGotIt.style.opacity = "0";
+      elStampSkip.style.opacity = "0";
+    }
+
+    function renderCard(transitionType = "enter") {
+      const card = state.deck[state.currentIndex];
+      if (!card) return;
+
+      const catMeta = CATEGORIES.find((c) => c.id === card.category) || CATEGORIES[0];
+      const catName = catMeta.name[state.lang] || catMeta.name.en;
+
+      elCardHeader.className = `card-header ${catMeta.gradClass}`;
+      elCardCategoryIcon.textContent = catMeta.icon;
+      elCardCategoryName.textContent = catName;
+      elDeckProgress.textContent = `${state.currentIndex + 1} / ${state.deck.length}`;
+      elTargetWord.textContent = card.word;
+
+      elForbiddenList.innerHTML = "";
+      card.taboo.forEach((word) => {
+        const li = document.createElement("li");
+        li.className = "forbidden-pill";
+        const span = document.createElement("span");
+        span.className = "forbidden-word-text";
+        span.textContent = word;
+        li.appendChild(span);
+        elForbiddenList.appendChild(li);
+      });
+
+      fitAllCardTexts();
+
+      resetCardTransform();
+      elTabooCard.classList.remove("anim-enter", "anim-fly-left", "anim-fly-right");
+      void elTabooCard.offsetWidth;
+      if (transitionType === "enter") {
+        elTabooCard.classList.add("anim-enter");
+      }
+    }
+
+    function getNetScore() {
+      return state.correctCount - state.skippedCount;
+    }
+
+    function spawnCardScorePopup(delta) {
+      if (delta === 0) return;
+      const pop = document.createElement("span");
+      pop.className = "card-score-float";
+      pop.textContent = delta > 0 ? "+1" : "-1";
+      pop.style.color = delta > 0 ? "#10B981" : "#F43F5E";
+      elTabooCard.appendChild(pop);
+      setTimeout(() => pop.remove(), 560);
+    }
+
+    function updateScoreUI(delta = 0) {
+      const net = getNetScore();
+      elScoreDisplay.textContent = String(net);
+      elScoreDisplay.classList.remove("positive", "negative");
+      if (net > 0) {
+        elScoreDisplay.classList.add("positive");
+      } else if (net < 0) {
+        elScoreDisplay.classList.add("negative");
+      }
+
+      if (delta !== 0) {
+        spawnCardScorePopup(delta);
+      }
+    }
+
+    function resetRoundStats() {
+      state.correctCount = 0;
+      state.skippedCount = 0;
+      updateScoreUI(0);
+    }
+
+    function advanceCard(action) {
+      if (state.isAnimating || state.screen !== "game") return;
+      state.isAnimating = true;
+
+      resetCardTransform();
+      elTabooCard.classList.remove("anim-enter", "anim-fly-left", "anim-fly-right");
+      void elTabooCard.offsetWidth;
+
+      if (action === "got-it") {
+        state.correctCount += 1;
+        sfx.playCorrect();
+        elStampGotIt.style.opacity = "1";
+        elTabooCard.classList.add("anim-fly-right");
+        updateScoreUI(1);
+      } else {
+        state.skippedCount += 1;
+        sfx.playSkip();
+        elStampSkip.style.opacity = "1";
+        elTabooCard.classList.add("anim-fly-left");
+        updateScoreUI(-1);
+      }
+
+      setTimeout(() => {
+        state.currentIndex += 1;
+        if (state.currentIndex >= state.deck.length) {
+          buildDeck(state.selectedCategory, true);
+        }
+        renderCard("enter");
+        state.isAnimating = false;
+      }, 175);
+    }
+
+    /**
+     * =========================================================================
+     * 10. COUNTDOWN TIMER, INFINITY MODE & ROUND SUMMARY MODAL
+     * =========================================================================
+     */
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      if (isInfinityMode()) {
+        elTimerToggleBtn.classList.add("hidden");
+        elTimerProgressBar.classList.add("hidden");
+        elInfinityDisplay.classList.remove("hidden");
+        elTimerContainer.classList.remove("warning", "urgent");
+        return;
+      }
+
+      elTimerToggleBtn.classList.remove("hidden");
+      elTimerProgressBar.classList.remove("hidden");
+      elInfinityDisplay.classList.add("hidden");
+
+      elTimerDisplay.textContent = formatTime(state.timerSeconds);
+      const pct = Math.max(0, Math.min(100, (state.timerSeconds / state.roundDuration) * 100));
+      elTimerProgressBar.style.width = `${pct}%`;
+
+      if (state.timerRunning) {
+        elTimerIcon.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        `;
+      } else {
+        elTimerIcon.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#34D399">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        `;
+      }
+
+      elTimerContainer.classList.remove("warning", "urgent");
+      if (state.timerSeconds > 0 && state.timerSeconds <= 5) {
+        elTimerContainer.classList.add("urgent");
+      } else if (state.timerSeconds > 5 && state.timerSeconds <= 10) {
+        elTimerContainer.classList.add("warning");
+      }
+    }
+
+    function startTimer() {
+      if (isInfinityMode() || state.timerRunning) return;
+      if (state.timerSeconds <= 0) {
+        state.timerSeconds = state.roundDuration;
+      }
+      sfx.init();
+      state.timerRunning = true;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds -= 1;
+
+        if (state.timerSeconds > 0 && state.timerSeconds <= 5) {
+          sfx.playTick();
+        }
+
+        if (state.timerSeconds <= 0) {
+          state.timerSeconds = 0;
+          pauseTimer();
+          sfx.playBuzzer();
+          showTimesUpModal();
+        }
+
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      state.timerRunning = false;
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (isInfinityMode()) return;
+      if (state.timerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timerSeconds = state.roundDuration;
+      updateTimerUI();
+    }
+
+    function showTimesUpModal() {
+      if (isInfinityMode()) return;
+      elModalCorrectValue.textContent = String(state.correctCount);
+      elModalSkippedValue.textContent = String(state.skippedCount);
+      elModalScoreValue.textContent = String(getNetScore());
+      elTimesUpModal.classList.remove("hidden");
+    }
+
+    function hideTimesUpModal() {
+      elTimesUpModal.classList.add("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * 11. THEME, AUDIO, DURATION & INTERACTIVE TOUCH / KEYBOARD CONTROLS
+     * =========================================================================
+     */
+    function applyTheme() {
+      if (state.darkMode) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      document.querySelectorAll(".theme-icon-display").forEach((el) => {
+        el.textContent = state.darkMode ? "☀️" : "🌙";
+      });
+    }
+
+    function updateSoundIcons() {
+      document.querySelectorAll(".sound-icon-display").forEach((el) => {
+        el.textContent = sfx.enabled ? "🔊" : "🔇";
+      });
+    }
+
+    function setRoundDuration(secs) {
+      const validSecs = [60, 90, 0].includes(secs) ? secs : 60;
+      state.roundDuration = validSecs;
+      state.timerSeconds = validSecs;
+
+      try {
+        localStorage.setItem("taboo_duration", String(validSecs));
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      document.querySelectorAll(".duration-pill").forEach((btn) => {
+        if (Number(btn.dataset.duration) === validSecs) {
+          btn.classList.add("active-dur");
+        } else {
+          btn.classList.remove("active-dur");
+        }
+      });
+      updateTimerUI();
+    }
+
+    // Language Switch Pills
+    document.querySelectorAll(".lang-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.init();
+        sfx.playClick();
+        setLanguage(btn.dataset.lang);
+      });
+    });
+
+    // Duration Selector Pills (60s | 90s | ∞)
+    document.querySelectorAll(".duration-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.init();
+        setRoundDuration(Number(btn.dataset.duration));
+        sfx.playClick();
+      });
+    });
+
+    // Theme & Sound Toggles
+    document.getElementById("home-theme-btn").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      sfx.playClick();
+    });
+
+    [document.getElementById("home-sound-btn"), document.getElementById("game-sound-btn")].forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.enabled = !sfx.enabled;
+        updateSoundIcons();
+        if (sfx.enabled) sfx.playClick();
+      });
+    });
+
+    // Navigation & Timer Controls
+    document.getElementById("back-to-home-btn").addEventListener("click", () => {
+      sfx.playClick();
+      showHomeScreen();
+    });
+
+    elTimerToggleBtn.addEventListener("click", toggleTimer);
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      if (isInfinityMode()) {
+        resetRoundStats();
+        triggerToast(t().scoreResetToast);
+      } else {
+        resetTimer();
+      }
+      sfx.playClick();
+    });
+
+    // Flanking Skip & Got It Rails
+    document.getElementById("btn-skip").addEventListener("click", () => advanceCard("skip"));
+    document.getElementById("btn-got-it").addEventListener("click", () => advanceCard("got-it"));
+
+    // Modal Buttons
+    document.getElementById("modal-play-again-btn").addEventListener("click", () => {
+      hideTimesUpModal();
+      resetRoundStats();
+      state.currentIndex += 1;
+      if (state.currentIndex >= state.deck.length) {
+        buildDeck(state.selectedCategory, true);
+      }
+      renderCard("enter");
+      resetTimer();
+      startTimer();
+    });
+
+    document.getElementById("modal-change-cat-btn").addEventListener("click", () => {
+      sfx.playClick();
+      showHomeScreen();
+    });
+
+    // Keyboard Shortcuts (ArrowRight/Enter = Got It, ArrowLeft = Skip, Space = Timer, Escape = Categories)
+    document.addEventListener("keydown", (e) => {
+      if (state.screen !== "game") return;
+      if (!elTimesUpModal.classList.contains("hidden")) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          showHomeScreen();
+        }
+        return;
+      }
+
+      if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        advanceCard("got-it");
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        advanceCard("skip");
+      } else if (e.key === " ") {
+        if (!isInfinityMode()) {
+          e.preventDefault();
+          toggleTimer();
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        sfx.playClick();
+        showHomeScreen();
+      }
+    });
+
+    // Live Finger-Following Touch Swipe Gestures with Stamp Overlays
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isDraggingCard = false;
+
+    elTabooCard.addEventListener(
+      "touchstart",
+      (e) => {
+        if (state.isAnimating) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isDraggingCard = true;
+        elTabooCard.style.transition = "none";
+      },
+      { passive: true }
+    );
+
+    elTabooCard.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!isDraggingCard || state.isAnimating) return;
+        const deltaX = e.touches[0].clientX - touchStartX;
+        const deltaY = e.touches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > Math.abs(deltaY) * 0.8) {
+          const rotateDeg = deltaX * 0.045;
+          elTabooCard.style.transform = `translateX(${deltaX}px) rotate(${rotateDeg}deg)`;
+          const ratio = Math.min(1, Math.abs(deltaX) / 85);
+          if (deltaX > 12) {
+            elStampGotIt.style.opacity = String(ratio);
+            elStampSkip.style.opacity = "0";
+          } else if (deltaX < -12) {
+            elStampSkip.style.opacity = String(ratio);
+            elStampGotIt.style.opacity = "0";
+          } else {
+            elStampGotIt.style.opacity = "0";
+            elStampSkip.style.opacity = "0";
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    elTabooCard.addEventListener(
+      "touchend",
+      (e) => {
+        if (!isDraggingCard) return;
+        isDraggingCard = false;
+
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15) {
+          if (deltaX > 0) {
+            advanceCard("got-it");
+          } else {
+            advanceCard("skip");
+          }
+        } else {
+          elTabooCard.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+          elTabooCard.style.transform = "translateX(0) rotate(0deg)";
+          elStampGotIt.style.opacity = "0";
+          elStampSkip.style.opacity = "0";
+        }
+      },
+      { passive: true }
+    );
+
+    // Resize & Font Observers for Bulletproof Text Autofit
+    window.addEventListener("resize", fitAllCardTexts);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitAllCardTexts);
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      const headerResizeObserver = new ResizeObserver(() => {
+        fitAllCardTexts();
+      });
+      headerResizeObserver.observe(elCardHeader);
+    }
+
+    /**
+     * =========================================================================
+     * 12. INITIALIZATION
+     * =========================================================================
+     */
+    function initApp() {
+      applyTheme();
+      updateSoundIcons();
+      applyLanguageUI();
+      setRoundDuration(state.roundDuration);
+      renderCategoryGrid();
+      showHomeScreen();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
