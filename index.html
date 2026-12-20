@@ -102,6 +102,7 @@
     .grad-travel { background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 52%, #4338CA 100%); }
     .grad-science { background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 52%, #312E81 100%); }
     .grad-hard { background: linear-gradient(135deg, #6D28D9 0%, #581C87 52%, #9F1239 100%); }
+    .grad-adult { background: linear-gradient(135deg, #E11D48 0%, #BE123C 52%, #881337 100%); }
 
     .accent-everyday { background: rgba(245, 158, 11, 0.14); color: #F59E0B; border-color: rgba(245, 158, 11, 0.28); }
     .accent-popculture { background: rgba(192, 38, 211, 0.14); color: #D946EF; border-color: rgba(192, 38, 211, 0.28); }
@@ -109,6 +110,39 @@
     .accent-travel { background: rgba(14, 165, 233, 0.14); color: #38BDF8; border-color: rgba(14, 165, 233, 0.28); }
     .accent-science { background: rgba(6, 182, 212, 0.14); color: #22D3EE; border-color: rgba(6, 182, 212, 0.28); }
     .accent-hard { background: rgba(139, 92, 246, 0.14); color: #A78BFA; border-color: rgba(139, 92, 246, 0.28); }
+    .accent-adult { background: rgba(225, 29, 72, 0.16); color: #FB7185; border-color: rgba(225, 29, 72, 0.34); }
+
+    .adult-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .adult-toggle-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .adult-toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .adult-toggle-btn.active-adult {
+      background: linear-gradient(135deg, #E11D48, #9F1239);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.42);
+    }
 
     /* =====================================================================
        4. VIEW 1: HOME SCREEN (RESPONSIVE CATEGORY PICKER)
@@ -1353,6 +1387,19 @@
             <button type="button" data-lang="no" class="seg-btn lang-pill">NO</button>
           </div>
 
+          <!-- Adult Mode Toggle (18+) -->
+          <button
+            id="adult-mode-btn"
+            type="button"
+            class="adult-toggle-btn"
+            aria-pressed="false"
+            title="Toggle 18+ Adult Mode"
+            aria-label="Toggle 18+ Adult Mode"
+          >
+            <span aria-hidden="true">🔞</span>
+            <span id="adult-mode-label">18+</span>
+          </button>
+
           <!-- Audio Toggle -->
           <button
             id="home-sound-btn"
@@ -1593,7 +1640,9 @@
      */
     const UI_STRINGS = {
       en: {
-        subtitleCount: "148 Party Word Cards",
+        subtitleCount: (count, adultOn) => adultOn ? `${count} Party Word Cards (18+ ON)` : `${count} Party Word Cards`,
+        adultBtn: "18+",
+        adultTooltip: "Toggle 18+ Adult Mode",
         heroTitle: "Choose a Deck to Play",
         heroDesc: "Describe the bold word without saying any of the 5 forbidden clues.",
         footerHint: "Tap any category to shuffle & start immediately",
@@ -1618,7 +1667,9 @@
         changeCatBtn: "Change Category"
       },
       no: {
-        subtitleCount: "348 norske festkort",
+        subtitleCount: (count, adultOn) => adultOn ? `${count} norske festkort (18+ PÅ)` : `${count} norske festkort`,
+        adultBtn: "18+ Voksen",
+        adultTooltip: "Slå av/på 18+ voksenversjon",
         heroTitle: "Velg en kortstokk",
         heroDesc: "Forklar det uthevede ordet uten å si noen av de 5 forbudte ordene.",
         footerHint: "Trykk på en kategori for å stokke og starte med en gang",
@@ -1727,6 +1778,18 @@
         icon: "🧠",
         gradClass: "grad-hard",
         accentClass: "accent-hard"
+      },
+      {
+        id: "adult",
+        name: { en: "18+ Adult Party", no: "18+ Voksenversjon" },
+        subtitle: {
+          en: "Spicy, cheeky & late-night party cards",
+          no: "Frekk, drøy og morsom festutgave for voksne"
+        },
+        icon: "🔞",
+        gradClass: "grad-adult",
+        accentClass: "accent-adult",
+        adultOnly: true
       }
     ];
 
@@ -1895,7 +1958,161 @@
         { category: "hard", word: "Cliche", taboo: ["Overused", "Phrase", "Predictable", "Boring", "Saying"] },
         { category: "hard", word: "Anonymity", taboo: ["Name", "Unknown", "Secret", "Identity", "Hide"] },
         { category: "hard", word: "Intuition", taboo: ["Gut", "Feeling", "Instinct", "Know", "Sense"] },
-        { category: "hard", word: "Sabotage", taboo: ["Ruin", "Destroy", "Secretly", "Plan", "Wreck"] }
+        { category: "hard", word: "Sabotage", taboo: ["Ruin", "Destroy", "Secretly", "Plan", "Wreck"] },
+
+        // +100 NEW STANDARD CARDS
+        { category: "everyday", word: "Flashlight", taboo: ["Dark", "Beam", "Battery", "Light", "Night"] },
+        { category: "everyday", word: "Toaster", taboo: ["Bread", "Slice", "Warm", "Breakfast", "Pop"] },
+        { category: "everyday", word: "Kettle", taboo: ["Boil", "Water", "Tea", "Steam", "Kitchen"] },
+        { category: "everyday", word: "Wrench", taboo: ["Tool", "Bolt", "Nut", "Tighten", "Metal"] },
+        { category: "everyday", word: "Hairdryer", taboo: ["Hair", "Blow", "Dry", "Hot", "Bathroom"] },
+        { category: "everyday", word: "Bookshelf", taboo: ["Books", "Wood", "Wall", "Room", "Read"] },
+        { category: "everyday", word: "Sleeping Bag", taboo: ["Tent", "Camp", "Sleep", "Zipper", "Warm"] },
+        { category: "everyday", word: "Wallet", taboo: ["Money", "Cards", "Cash", "Pocket", "Leather"] },
+        { category: "everyday", word: "Mailbox", taboo: ["Letters", "Post", "Envelope", "Package", "Flag"] },
+        { category: "everyday", word: "Fire Extinguisher", taboo: ["Fire", "Red", "Foam", "Spray", "Emergency"] },
+        { category: "everyday", word: "Refrigerator", taboo: ["Cold", "Food", "Milk", "Kitchen", "Door"] },
+        { category: "everyday", word: "Dishwasher", taboo: ["Plates", "Clean", "Kitchen", "Soap", "Machine"] },
+        { category: "everyday", word: "Microwave", taboo: ["Heat", "Food", "Fast", "Beep", "Kitchen"] },
+        { category: "everyday", word: "Trash Can", taboo: ["Garbage", "Bin", "Throw", "Bag", "Lid"] },
+        { category: "everyday", word: "Coat Hanger", taboo: ["Closet", "Jacket", "Shirt", "Hang", "Hook"] },
+        { category: "everyday", word: "Doorknob", taboo: ["Open", "Turn", "Door", "Handle", "Lock"] },
+        { category: "everyday", word: "Stepladder", taboo: ["Climb", "High", "Steps", "Reach", "Paint"] },
+        { category: "popculture", word: "Eurovision", taboo: ["Song", "Europe", "Contest", "Points", "Stage"] },
+        { category: "popculture", word: "Influencer", taboo: ["Social Media", "Followers", "Instagram", "Sponsor", "TikTok"] },
+        { category: "popculture", word: "Horror Movie", taboo: ["Scary", "Monster", "Scream", "Dark", "Ghost"] },
+        { category: "popculture", word: "Musical", taboo: ["Sing", "Dance", "Theater", "Broadway", "Stage"] },
+        { category: "popculture", word: "Director", taboo: ["Movie", "Camera", "Action", "Film", "Script"] },
+        { category: "popculture", word: "Documentary", taboo: ["Real", "Facts", "True", "Film", "Interview"] },
+        { category: "popculture", word: "Stand-Up", taboo: ["Comedian", "Joke", "Stage", "Mic", "Laugh"] },
+        { category: "popculture", word: "Superhero", taboo: ["Cape", "Powers", "Save", "Marvel", "Villain"] },
+        { category: "popculture", word: "Subtitles", taboo: ["Read", "Screen", "Language", "Translate", "Bottom"] },
+        { category: "popculture", word: "Vinyl Record", taboo: ["Music", "Turntable", "Retro", "Album", "Groove"] },
+        { category: "popculture", word: "Audition", taboo: ["Tryout", "Role", "Actor", "Sing", "Judges"] },
+        { category: "popculture", word: "Spin-Off", taboo: ["Show", "Character", "Series", "Related", "TV"] },
+        { category: "popculture", word: "Bestseller", taboo: ["Book", "Popular", "List", "Author", "Read"] },
+        { category: "popculture", word: "Credits", taboo: ["End", "Names", "Movie", "Scroll", "Cast"] },
+        { category: "popculture", word: "Streaming", taboo: ["Netflix", "Watch", "Online", "Subscription", "Series"] },
+        { category: "popculture", word: "Video Game", taboo: ["Console", "Controller", "Play", "Screen", "Level"] },
+        { category: "popculture", word: "Talk Show", taboo: ["Host", "Interview", "Guests", "Couch", "Late Night"] },
+        { category: "food", word: "Cheesecake", taboo: ["Cream", "Dessert", "Crust", "Sweet", "Slice"] },
+        { category: "food", word: "Taco", taboo: ["Shell", "Mexican", "Meat", "Salsa", "Tuesday"] },
+        { category: "food", word: "Bacon", taboo: ["Pork", "Crispy", "Breakfast", "Eggs", "Strips"] },
+        { category: "food", word: "Avocado", taboo: ["Green", "Toast", "Pit", "Fruit", "Guacamole"] },
+        { category: "food", word: "Burrito", taboo: ["Wrap", "Tortilla", "Beans", "Rice", "Mexican"] },
+        { category: "food", word: "Brownie", taboo: ["Chocolate", "Bake", "Square", "Fudge", "Dessert"] },
+        { category: "food", word: "Macaroni", taboo: ["Pasta", "Cheese", "Elbow", "Yellow", "Bake"] },
+        { category: "food", word: "Lemonade", taboo: ["Yellow", "Sour", "Drink", "Summer", "Sugar"] },
+        { category: "food", word: "Omelette", taboo: ["Eggs", "Fold", "Breakfast", "Pan", "Cheese"] },
+        { category: "food", word: "Donut", taboo: ["Hole", "Glaze", "Sweet", "Fried", "Sprinkles"] },
+        { category: "food", word: "Risotto", taboo: ["Rice", "Italian", "Creamy", "Stir", "Broth"] },
+        { category: "food", word: "Falafel", taboo: ["Chickpeas", "Fried", "Pita", "Balls", "Middle East"] },
+        { category: "food", word: "Gelato", taboo: ["Ice Cream", "Italian", "Scoop", "Cold", "Sweet"] },
+        { category: "food", word: "Nachos", taboo: ["Chips", "Cheese", "Melted", "Jalapeno", "Dip"] },
+        { category: "food", word: "Bagel", taboo: ["Round", "Hole", "Cream Cheese", "Toast", "Breakfast"] },
+        { category: "food", word: "Paella", taboo: ["Spanish", "Rice", "Saffron", "Seafood", "Pan"] },
+        { category: "food", word: "Miso Soup", taboo: ["Japanese", "Tofu", "Broth", "Seaweed", "Bowl"] },
+        { category: "travel", word: "Suitcase", taboo: ["Pack", "Clothes", "Wheels", "Luggage", "Airport"] },
+        { category: "travel", word: "Postcard", taboo: ["Stamp", "Mail", "Vacation", "Picture", "Send"] },
+        { category: "travel", word: "Cable Car", taboo: ["Mountain", "Hang", "View", "Ski", "Ride"] },
+        { category: "travel", word: "Carry-On", taboo: ["Plane", "Bag", "Overhead", "Small", "Flight"] },
+        { category: "travel", word: "Baggage Claim", taboo: ["Luggage", "Carousel", "Airport", "Wait", "Suitcase"] },
+        { category: "travel", word: "Road Trip", taboo: ["Car", "Drive", "Highway", "Music", "Vacation"] },
+        { category: "travel", word: "Cruise Ship", taboo: ["Ocean", "Boat", "Vacation", "Deck", "Pool"] },
+        { category: "travel", word: "Volcano", taboo: ["Lava", "Erupt", "Mountain", "Ash", "Magma"] },
+        { category: "travel", word: "Waterfall", taboo: ["River", "Drop", "Splash", "Cliff", "Nature"] },
+        { category: "travel", word: "Campsite", taboo: ["Tent", "Fire", "Woods", "Sleep", "Outdoors"] },
+        { category: "travel", word: "Subway", taboo: ["Train", "Underground", "Metro", "Station", "City"] },
+        { category: "travel", word: "Skyscraper", taboo: ["Tall", "Building", "City", "Elevator", "Floors"] },
+        { category: "travel", word: "Embassy", taboo: ["Country", "Visa", "Diplomat", "Passport", "Foreign"] },
+        { category: "travel", word: "Time Zone", taboo: ["Clock", "Hours", "Jet Lag", "Travel", "Difference"] },
+        { category: "travel", word: "Canyon", taboo: ["Deep", "Rock", "River", "Grand", "Cliff"] },
+        { category: "travel", word: "Coral Reef", taboo: ["Ocean", "Fish", "Scuba", "Dive", "Colorful"] },
+        { category: "travel", word: "Observation Deck", taboo: ["View", "Top", "Tower", "City", "Look"] },
+        { category: "science", word: "Solar Panel", taboo: ["Sun", "Electricity", "Roof", "Energy", "Green"] },
+        { category: "science", word: "Artificial Intelligence", taboo: ["Robot", "Smart", "Computer", "Learn", "Model"] },
+        { category: "science", word: "Cloud Storage", taboo: ["Save", "Internet", "Files", "Server", "Online"] },
+        { category: "science", word: "Drone", taboo: ["Fly", "Camera", "Remote", "Propeller", "Air"] },
+        { category: "science", word: "Wind Turbine", taboo: ["Wind", "Power", "Blades", "Energy", "Spin"] },
+        { category: "science", word: "Comet", taboo: ["Tail", "Ice", "Space", "Orbit", "Sky"] },
+        { category: "science", word: "Vaccine", taboo: ["Shot", "Immune", "Disease", "Virus", "Doctor"] },
+        { category: "science", word: "3D Printer", taboo: ["Print", "Plastic", "Model", "Layer", "Machine"] },
+        { category: "science", word: "Cloning", taboo: ["Copy", "DNA", "Identical", "Sheep", "Genes"] },
+        { category: "science", word: "Virtual Reality", taboo: ["Headset", "Game", "3D", "Simulation", "Digital"] },
+        { category: "science", word: "Nuclear Power", taboo: ["Atom", "Reactor", "Uranium", "Energy", "Plant"] },
+        { category: "science", word: "Sound Wave", taboo: ["Hear", "Frequency", "Air", "Vibrate", "Ear"] },
+        { category: "science", word: "Thermometer", taboo: ["Temperature", "Fever", "Hot", "Cold", "Degrees"] },
+        { category: "science", word: "Prism", taboo: ["Light", "Rainbow", "Glass", "Triangle", "Colors"] },
+        { category: "science", word: "Fossil", taboo: ["Dinosaur", "Bone", "Rock", "Old", "Museum"] },
+        { category: "science", word: "Laser", taboo: ["Beam", "Light", "Red", "Cut", "Pointer"] },
+        { category: "hard", word: "Patience", taboo: ["Wait", "Calm", "Time", "Angry", "Virtue"] },
+        { category: "hard", word: "Conscience", taboo: ["Guilt", "Right", "Wrong", "Moral", "Mind"] },
+        { category: "hard", word: "Ambition", taboo: ["Goal", "Dream", "Success", "Drive", "Career"] },
+        { category: "hard", word: "Prejudice", taboo: ["Judge", "Bias", "Unfair", "Before", "Opinion"] },
+        { category: "hard", word: "Optimism", taboo: ["Positive", "Hope", "Future", "Bright", "Glass"] },
+        { category: "hard", word: "Creativity", taboo: ["Create", "Art", "Idea", "Imagine", "Original"] },
+        { category: "hard", word: "Trust", taboo: ["Believe", "Honest", "Rely", "Secret", "Faith"] },
+        { category: "hard", word: "Curiosity", taboo: ["Wonder", "Ask", "Cat", "Learn", "Explore"] },
+        { category: "hard", word: "Melancholy", taboo: ["Sad", "Mood", "Blue", "Quiet", "Gloom"] },
+        { category: "hard", word: "Solidarity", taboo: ["Unity", "Support", "Together", "Group", "Stand"] },
+        { category: "hard", word: "Gratitude", taboo: ["Thanks", "Appreciate", "Grateful", "Gift", "Feel"] },
+        { category: "hard", word: "Humility", taboo: ["Humble", "Modest", "Brag", "Proud", "Ego"] },
+        { category: "hard", word: "Burnout", taboo: ["Tired", "Work", "Stress", "Exhausted", "Rest"] },
+        { category: "hard", word: "Peer Pressure", taboo: ["Friends", "Force", "Fit In", "Group", "Influence"] },
+        { category: "hard", word: "Gossip", taboo: ["Rumor", "Talk", "Secret", "Behind", "Whisper"] },
+        { category: "hard", word: "Daydream", taboo: ["Think", "Space Out", "Sleep", "Imagine", "Bored"] },
+
+        // 18+ ADULT PARTY (50 Cards)
+        { category: "adult", word: "One-Night Stand", taboo: ["Sex", "Morning", "Stranger", "Bed", "Hookup"] },
+        { category: "adult", word: "Walk of Shame", taboo: ["Morning", "Clothes", "Home", "Night", "Uber"] },
+        { category: "adult", word: "Hangover", taboo: ["Alcohol", "Headache", "Drink", "Morning", "Water"] },
+        { category: "adult", word: "Ghosting", taboo: ["Text", "Ignore", "Reply", "Date", "Disappear"] },
+        { category: "adult", word: "Tinder", taboo: ["Swipe", "Date", "App", "Match", "Profile"] },
+        { category: "adult", word: "Beer Pong", taboo: ["Cup", "Ball", "Table", "Drink", "Party"] },
+        { category: "adult", word: "Skinny Dipping", taboo: ["Naked", "Swim", "Pool", "Water", "Clothes"] },
+        { category: "adult", word: "Body Shot", taboo: ["Tequila", "Salt", "Lime", "Lick", "Belly"] },
+        { category: "adult", word: "Strip Poker", taboo: ["Cards", "Clothes", "Naked", "Bet", "Lose"] },
+        { category: "adult", word: "Truth or Dare", taboo: ["Game", "Secret", "Challenge", "Question", "Party"] },
+        { category: "adult", word: "Friends with Benefits", taboo: ["Sex", "Dating", "Casual", "Relationship", "Pal"] },
+        { category: "adult", word: "Booty Call", taboo: ["Late", "Text", "Night", "Come Over", "Sleep"] },
+        { category: "adult", word: "Hickey", taboo: ["Neck", "Kiss", "Bruise", "Mark", "Suck"] },
+        { category: "adult", word: "Lap Dance", taboo: ["Club", "Stripper", "Chair", "Music", "Money"] },
+        { category: "adult", word: "Speed Dating", taboo: ["Minutes", "Table", "Singles", "Talk", "Bell"] },
+        { category: "adult", word: "Red Flag", taboo: ["Warning", "Date", "Toxic", "Sign", "Bad"] },
+        { category: "adult", word: "Drunk Text", taboo: ["Phone", "Regret", "Ex", "Message", "Night"] },
+        { category: "adult", word: "Bachelorette Party", taboo: ["Bride", "Vegas", "Drinks", "Wedding", "Girls"] },
+        { category: "adult", word: "Blackout", taboo: ["Drunk", "Memory", "Forget", "Alcohol", "Pass Out"] },
+        { category: "adult", word: "Mile High Club", taboo: ["Airplane", "Bathroom", "Sex", "Flight", "Sky"] },
+        { category: "adult", word: "Condom", taboo: ["Safe", "Rubber", "Protection", "Sex", "Latex"] },
+        { category: "adult", word: "Tequila Shot", taboo: ["Salt", "Lime", "Drink", "Bar", "Mexico"] },
+        { category: "adult", word: "Wingman", taboo: ["Friend", "Bar", "Flirt", "Help", "Date"] },
+        { category: "adult", word: "Catfish", taboo: ["Fake", "Profile", "Online", "Picture", "Lie"] },
+        { category: "adult", word: "Third Wheel", taboo: ["Couple", "Extra", "Date", "Awkward", "Alone"] },
+        { category: "adult", word: "Hair of the Dog", taboo: ["Hangover", "Morning", "Drink", "Beer", "Cure"] },
+        { category: "adult", word: "Keg Stand", taboo: ["Beer", "Upside Down", "Party", "College", "Hold"] },
+        { category: "adult", word: "Flirt", taboo: ["Wink", "Smile", "Crush", "Tease", "Chat"] },
+        { category: "adult", word: "Blind Date", taboo: ["Meet", "First", "Stranger", "Setup", "Dinner"] },
+        { category: "adult", word: "Ex-Partner", taboo: ["Breakup", "Past", "Date", "Old", "Miss"] },
+        { category: "adult", word: "Sugar Daddy", taboo: ["Money", "Rich", "Young", "Gifts", "Older"] },
+        { category: "adult", word: "Thirst Trap", taboo: ["Selfie", "Hot", "Instagram", "Likes", "Post"] },
+        { category: "adult", word: "Rebound", taboo: ["Breakup", "Next", "Fast", "Ex", "Date"] },
+        { category: "adult", word: "Morning-After Pill", taboo: ["Emergency", "Pharmacy", "Pregnancy", "Unprotected", "Take"] },
+        { category: "adult", word: "Lingerie", taboo: ["Underwear", "Lace", "Sexy", "Bra", "Bedroom"] },
+        { category: "adult", word: "Handcuffs", taboo: ["Bed", "Kink", "Police", "Tie", "Key"] },
+        { category: "adult", word: "Pole Dance", taboo: ["Spin", "Strip", "Bar", "Fitness", "Climb"] },
+        { category: "adult", word: "Shotgunning", taboo: ["Beer", "Can", "Hole", "Fast", "Chug"] },
+        { category: "adult", word: "Pre-Game", taboo: ["Drinks", "Before", "Party", "Club", "House"] },
+        { category: "adult", word: "Afterparty", taboo: ["Late", "Club", "House", "Morning", "Keep Going"] },
+        { category: "adult", word: "Situationship", taboo: ["Dating", "Label", "Complicated", "Casual", "Undefined"] },
+        { category: "adult", word: "Love Bombing", taboo: ["Too Much", "Fast", "Gifts", "Manipulate", "Affection"] },
+        { category: "adult", word: "Couch Surfing", taboo: ["Sleep", "Friend", "Crash", "Free", "Sofa"] },
+        { category: "adult", word: "Champagne Shower", taboo: ["Bottle", "Pop", "Spray", "Celebrate", "Wet"] },
+        { category: "adult", word: "Bouncer", taboo: ["Club", "ID", "Door", "Line", "Kick Out"] },
+        { category: "adult", word: "Fake ID", taboo: ["Underage", "Bar", "Card", "Bouncer", "21"] },
+        { category: "adult", word: "Spontaneous Kiss", taboo: ["Lips", "Surprise", "Moment", "Romantic", "Smooch"] },
+        { category: "adult", word: "Awkward Silence", taboo: ["Quiet", "Date", "Uncomfortable", "Talk", "Pause"] },
+        { category: "adult", word: "Secret Crush", taboo: ["Like", "Hide", "Romantic", "Tell", "Feelings"] },
+        { category: "adult", word: "Hot Tub", taboo: ["Bubbles", "Warm", "Swimsuit", "Party", "Backyard"] }
       ],
       no: [
         // 1. HVERDAG & TING (42 Kort)
@@ -2256,7 +2473,161 @@
         { category: "hard", word: "Værsyk", taboo: ["Regn", "Humør", "Hodepine", "Lavtrykk", "Vær"] },
         { category: "hard", word: "Kaffeprat", taboo: ["Snakke", "Pause", "Kopp", "Kollega", "Hyggelig"] },
         { category: "hard", word: "Søndagstur", taboo: ["Gå", "Helg", "Skog", "Familie", "Frisk luft"] },
-        { category: "hard", word: "Tidsklemme", taboo: ["Travelt", "Stress", "Barn", "Jobb", "Klokke"] }
+        { category: "hard", word: "Tidsklemme", taboo: ["Travelt", "Stress", "Barn", "Jobb", "Klokke"] },
+
+        // +100 NYE STANDARDKORT
+        { category: "everyday", word: "Støvler", taboo: ["Regn", "Gummi", "Føtter", "Våt", "Sko"] },
+        { category: "everyday", word: "Stekepanne", taboo: ["Steke", "Mat", "Egg", "Kjøkken", "Varm"] },
+        { category: "everyday", word: "Kjøkkenkniv", taboo: ["Skjære", "Skarp", "Brød", "Grønnsaker", "Blad"] },
+        { category: "everyday", word: "Sengesett", taboo: ["Dyne", "Pute", "Seng", "Sove", "Trekk"] },
+        { category: "everyday", word: "Håndkle", taboo: ["Tørke", "Dusj", "Bad", "Våt", "Bade"] },
+        { category: "everyday", word: "Blyantspisser", taboo: ["Blyant", "Skarp", "Skole", "Skrive", "Spon"] },
+        { category: "everyday", word: "Skrivebord", taboo: ["Kontor", "Stol", "Datamaskin", "Jobbe", "Tre"] },
+        { category: "everyday", word: "Vindusvisker", taboo: ["Bil", "Regn", "Frontrute", "Snø", "Viske"] },
+        { category: "everyday", word: "Dørklokke", taboo: ["Ringe", "Inngang", "Besøk", "Trykke", "Lyd"] },
+        { category: "everyday", word: "Kaffekopp", taboo: ["Drikke", "Morgen", "Kaffe", "Hank", "Varm"] },
+        { category: "everyday", word: "Sminkespeil", taboo: ["Ansikt", "Lys", "Bad", "Forstørre", "Se"] },
+        { category: "everyday", word: "Plaster", taboo: ["Sår", "Blod", "Finger", "Kutt", "Lim"] },
+        { category: "everyday", word: "Hengelås", taboo: ["Nøkkel", "Låse", "Sykkel", "Metall", "Kode"] },
+        { category: "everyday", word: "Tørketrommel", taboo: ["Klær", "Varm", "Vaskerom", "Tørke", "Lo"] },
+        { category: "everyday", word: "Trillebår", taboo: ["Hage", "Jord", "Hjul", "Skyve", "Frakte"] },
+        { category: "everyday", word: "Vater", taboo: ["Rett", "Boble", "Bygge", "Måle", "Hylle"] },
+        { category: "everyday", word: "Termometer", taboo: ["Feber", "Temperatur", "Grader", "Varm", "Kald"] },
+        { category: "popculture", word: "Gullruten", taboo: ["TV-pris", "Bergen", "NRK", "TV 2", "Kjendiser"] },
+        { category: "popculture", word: "Spellemannprisen", taboo: ["Musikk", "Harpe", "Artist", "Pris", "Norsk"] },
+        { category: "popculture", word: "Skam", taboo: ["NRK", "Serie", "Noora", "Isak", "Videregående"] },
+        { category: "popculture", word: "Flåklypa", taboo: ["Solan", "Ludvig", "Il Tempo Gigante", "Reodor", "Film"] },
+        { category: "popculture", word: "Kompani Lauritzen", taboo: ["Militær", "Kjendiser", "TV 2", "Dag Otto", "Øvelse"] },
+        { category: "popculture", word: "Nytt på nytt", taboo: ["NRK", "Fredag", "Satire", "Nyheter", "Lag"] },
+        { category: "popculture", word: "Maskorama", taboo: ["Kostyme", "Synge", "Gjett", "NRK", "Detektiv"] },
+        { category: "popculture", word: "Festivaltelt", taboo: ["Musikk", "Sove", "Sommer", "Gjørme", "Camping"] },
+        { category: "popculture", word: "Allsang", taboo: ["Synge", "Sammen", "Publikum", "Konsert", "Tekst"] },
+        { category: "popculture", word: "Kino-snop", taboo: ["Smågodt", "Popkorn", "Brus", "Film", "Mørkt"] },
+        { category: "popculture", word: "Gjenforening", taboo: ["Band", "Konsert", "Tilbake", "Gamle", "Scene"] },
+        { category: "popculture", word: "Paparazzibilde", taboo: ["Kjendis", "Skjult", "Kamera", "Blad", "Sladder"] },
+        { category: "popculture", word: "Fanfare", taboo: ["Trompet", "Åpning", "Fest", "Musikk", "Inngang"] },
+        { category: "popculture", word: "Billettsalg", taboo: ["Konsert", "Utsolgt", "Kø", "Nett", "Inngang"] },
+        { category: "popculture", word: "Skuespiller", taboo: ["Film", "Teater", "Rolle", "Scene", "Manus"] },
+        { category: "popculture", word: "Platestudio", taboo: ["Spille inn", "Mikrofon", "Sang", "Artist", "Lyd"] },
+        { category: "popculture", word: "Komedie", taboo: ["Morsom", "Le", "Film", "Vits", "Humor"] },
+        { category: "food", word: "Ostekake", taboo: ["Kremost", "Kjeksbunn", "Dessert", "Søt", "Kake"] },
+        { category: "food", word: "Bacon", taboo: ["Svinekjøtt", "Sprø", "Frokost", "Egg", "Steke"] },
+        { category: "food", word: "Avokado", taboo: ["Grønn", "Stein", "Guacamole", "Brødskive", "Frukt"] },
+        { category: "food", word: "Burrito", taboo: ["Lefse", "Bønner", "Ris", "Meksikansk", "Rull"] },
+        { category: "food", word: "Brownie", taboo: ["Sjokolade", "Bake", "Firkant", "Kake", "Seig"] },
+        { category: "food", word: "Limonade", taboo: ["Sitron", "Gul", "Drikke", "Sukker", "Sommer"] },
+        { category: "food", word: "Omelett", taboo: ["Egg", "Stekepanne", "Ost", "Frokost", "Brette"] },
+        { category: "food", word: "Risotto", taboo: ["Ris", "Italiensk", "Kremet", "Røre", "Kraft"] },
+        { category: "food", word: "Falafel", taboo: ["Kikerter", "Frityr", "Pita", "Boller", "Vegetar"] },
+        { category: "food", word: "Gelato", taboo: ["Iskrem", "Italiensk", "Kule", "Kald", "Søt"] },
+        { category: "food", word: "Nachos", taboo: ["Chips", "Ost", "Smeltet", "Jalapeño", "Fredag"] },
+        { category: "food", word: "Bagel", taboo: ["Rund", "Hull", "Kremost", "Brød", "Frokost"] },
+        { category: "food", word: "Paella", taboo: ["Spansk", "Ris", "Safran", "Sjømat", "Panne"] },
+        { category: "food", word: "Bolle med krem", taboo: ["Fastelavn", "Gjærbakst", "Syltetøy", "Søt", "Melis"] },
+        { category: "food", word: "Ribbe", taboo: ["Jul", "Svinekjøtt", "Sprø svor", "Surkål", "Middag"] },
+        { category: "food", word: "Medisterkake", taboo: ["Jul", "Kjøtt", "Steke", "Saus", "Middag"] },
+        { category: "food", word: "Tørrfisk", taboo: ["Lofoten", "Torsk", "Henge", "Vind", "Fisk"] },
+        { category: "travel", word: "Biltur", taboo: ["Bil", "Kjøre", "Ferie", "Musikk", "Vei"] },
+        { category: "travel", word: "Cruiseskip", taboo: ["Hav", "Båt", "Ferie", "Dekk", "Basseng"] },
+        { category: "travel", word: "Vulkan", taboo: ["Lava", "Utbrudd", "Fjell", "Aske", "Magma"] },
+        { category: "travel", word: "Fossefall", taboo: ["Elv", "Vann", "Stup", "Klippe", "Natur"] },
+        { category: "travel", word: "Campingplass", taboo: ["Telt", "Bobil", "Ferie", "Bål", "Sommer"] },
+        { category: "travel", word: "T-bane", taboo: ["Tog", "Under bakken", "Oslo", "Stasjon", "By"] },
+        { category: "travel", word: "Skyskraper", taboo: ["Høy", "Bygning", "By", "Heis", "Etasjer"] },
+        { category: "travel", word: "Ambassade", taboo: ["Land", "Visum", "Diplomat", "Pass", "Utland"] },
+        { category: "travel", word: "Tidssone", taboo: ["Klokke", "Timer", "Jetlag", "Reise", "Forskjell"] },
+        { category: "travel", word: "Korallrev", taboo: ["Hav", "Fisk", "Dykking", "Snorkel", "Farger"] },
+        { category: "travel", word: "Utsiktspunkt", taboo: ["Topp", "Se", "Fjell", "Bilde", "Panorama"] },
+        { category: "travel", word: "Ferge", taboo: ["Båt", "Bil", "Fjord", "Svele", "Krysse"] },
+        { category: "travel", word: "Kyststi", taboo: ["Gå", "Hav", "Svaberg", "Tur", "Sommer"] },
+        { category: "travel", word: "Skiløype", taboo: ["Vinter", "Preparert", "Spor", "Langrenn", "Snø"] },
+        { category: "travel", word: "Flysete", taboo: ["Vindu", "Midtgang", "Belte", "Kabin", "Sitte"] },
+        { category: "travel", word: "Vandretur", taboo: ["Fjell", "Sekk", "Sko", "Natur", "Sti"] },
+        { category: "travel", word: "Hotellfrokost", taboo: ["Buffet", "Egg", "Bacon", "Kaffe", "Overnatting"] },
+        { category: "science", word: "Prisme", taboo: ["Lys", "Regnbue", "Glass", "Trekant", "Farger"] },
+        { category: "science", word: "Fossil", taboo: ["Dinosaur", "Bein", "Stein", "Gammel", "Museum"] },
+        { category: "science", word: "Laser", taboo: ["Stråle", "Lys", "Rød", "Kutte", "Peker"] },
+        { category: "science", word: "Galakse", taboo: ["Melkeveien", "Stjerner", "Verdensrommet", "Planeter", "Spiral"] },
+        { category: "science", word: "Gravitasjon", taboo: ["Tiltrekning", "Måne", "Jorden", "Falle", "Kraft"] },
+        { category: "science", word: "Molekyl", taboo: ["Atom", "Kjemi", "Vann", "Binding", "Partikkel"] },
+        { category: "science", word: "Termostat", taboo: ["Varme", "Temperatur", "Ovn", "Styre", "Grader"] },
+        { category: "science", word: "Radar", taboo: ["Skjerm", "Fly", "Skip", "Signal", "Oppdage"] },
+        { category: "science", word: "Ekkolodd", taboo: ["Lyd", "Hav", "Fisk", "Båt", "Dybde"] },
+        { category: "science", word: "Røntgen", taboo: ["Bein", "Brudd", "Sykehus", "Bilde", "Stråling"] },
+        { category: "science", word: "Ultralyd", taboo: ["Baby", "Mage", "Lyd", "Sykehus", "Skjerm"] },
+        { category: "science", word: "Mikrochip", taboo: ["Silisium", "Datamaskin", "Liten", "Elektronikk", "Prosessor"] },
+        { category: "science", word: "Lader", taboo: ["Kabel", "Strøm", "Mobil", "Stikkontakt", "Batteri"] },
+        { category: "science", word: "Ruter", taboo: ["Wi-Fi", "Internett", "Signal", "Boks", "Hjemme"] },
+        { category: "science", word: "Supernova", taboo: ["Stjerne", "Eksplosjon", "Verdensrommet", "Lys", "Død"] },
+        { category: "science", word: "Vannkraft", taboo: ["Demning", "Turbin", "Strøm", "Elv", "Norge"] },
+        { category: "hard", word: "Utbrenthet", taboo: ["Sliten", "Jobb", "Stress", "Slutt", "Hvile"] },
+        { category: "hard", word: "Gruppepress", taboo: ["Venner", "Tvinge", "Passe inn", "Følge", "Påvirke"] },
+        { category: "hard", word: "Sladder", taboo: ["Rykte", "Snakke", "Hemmelighet", "Bak", "Hviske"] },
+        { category: "hard", word: "Dagdrømme", taboo: ["Tenke", "Stirrer", "Sove", "Fantasi", "Kjedelig"] },
+        { category: "hard", word: "Prestasjonspress", taboo: ["Flink", "Karakter", "Stress", "Forventning", "Krav"] },
+        { category: "hard", word: "Lojalitet", taboo: ["Trofast", "Venn", "Støtte", "Svik", "Holde sammen"] },
+        { category: "hard", word: "Integritet", taboo: ["Ærlig", "Verdier", "Prinsipp", "Stå for", "Moral"] },
+        { category: "hard", word: "Empatisk", taboo: ["Føle", "Forstå", "Medfølelse", "Snill", "Andre"] },
+        { category: "hard", word: "Kynisme", taboo: ["Negativ", "Mistro", "Kald", "Egoistisk", "Skeptisk"] },
+        { category: "hard", word: "Overtenking", taboo: ["Hode", "Bekymre", "Tanker", "Natt", "Analysere"] },
+        { category: "hard", word: "Forventning", taboo: ["Håpe", "Tro", "Fremtid", "Skuffet", "Glede seg"] },
+        { category: "hard", word: "Tilgivelse", taboo: ["Unnskyld", "Glemme", "Sint", "Feil", "Fred"] },
+        { category: "hard", word: "Sjalusi", taboo: ["Misunnelig", "Kjæreste", "Grønn", "Følelse", "Mistanke"] },
+        { category: "hard", word: "Takk for sist", taboo: ["Møtes", "Igjen", "Fest", "Hilsen", "Norsk"] },
+        { category: "hard", word: "Kulturkrasj", taboo: ["Forskjell", "Land", "Skikker", "Uvandt", "Reise"] },
+        { category: "hard", word: "Stolthet", taboo: ["Fornøyd", "Skryte", "Ego", "Følelse", "Ære"] },
+
+        // 18+ VOKSENVERSJON (50 Kort)
+        { category: "adult", word: "One-night stand", taboo: ["Sex", "Morgen", "Fremmed", "Seng", "Natt"] },
+        { category: "adult", word: "Walk of shame", taboo: ["Morgen", "Klær", "Hjem", "Natt", "Taxi"] },
+        { category: "adult", word: "Bakrus", taboo: ["Alkohol", "Hodepine", "Drikke", "Morgen", "Fyllesyk"] },
+        { category: "adult", word: "Ghosting", taboo: ["Melding", "Ignorere", "Svar", "Date", "Forsvinne"] },
+        { category: "adult", word: "Tinder", taboo: ["Sveipe", "Date", "App", "Match", "Profil"] },
+        { category: "adult", word: "Beer pong", taboo: ["Kopp", "Ball", "Bord", "Øl", "Fest"] },
+        { category: "adult", word: "Nakenbading", taboo: ["Naken", "Svømme", "Vann", "Klær", "Sommer"] },
+        { category: "adult", word: "Bodyshot", taboo: ["Tequila", "Salt", "Sitron", "Slikke", "Mage"] },
+        { category: "adult", word: "Strippepoker", taboo: ["Kort", "Klær", "Naken", "Satse", "Tape"] },
+        { category: "adult", word: "Nødt eller sannhet", taboo: ["Spill", "Hemmelighet", "Utfordring", "Spørsmål", "Fest"] },
+        { category: "adult", word: "Pulevenn", taboo: ["Sex", "Dating", "Venner", "Forhold", "Uforpliktende"] },
+        { category: "adult", word: "Booty call", taboo: ["Sent", "Melding", "Natt", "Komme over", "Seng"] },
+        { category: "adult", word: "Sugemerke", taboo: ["Hals", "Kyss", "Blåmerke", "Merke", "Suge"] },
+        { category: "adult", word: "Lapdance", taboo: ["Klubb", "Stripper", "Stol", "Musikk", "Penger"] },
+        { category: "adult", word: "Speeddating", taboo: ["Minutter", "Bord", "Single", "Snakke", "Klokke"] },
+        { category: "adult", word: "Rødt flagg", taboo: ["Advarsel", "Date", "Giftig", "Tegn", "Dårlig"] },
+        { category: "adult", word: "Fyllemelding", taboo: ["Mobil", "Angre", "Eks", "Tekst", "Natt"] },
+        { category: "adult", word: "Utdrikningslag", taboo: ["Brud", "Brudgom", "Fest", "Bryllup", "Kostyme"] },
+        { category: "adult", word: "Blackout", taboo: ["Full", "Minne", "Glemme", "Alkohol", "Besvime"] },
+        { category: "adult", word: "Mile High Club", taboo: ["Fly", "Toalett", "Sex", "Reise", "Luften"] },
+        { category: "adult", word: "Kondom", taboo: ["Sikker", "Gummi", "Beskyttelse", "Sex", "Prevansjon"] },
+        { category: "adult", word: "Tequila-shot", taboo: ["Salt", "Lime", "Drikke", "Bar", "Sprit"] },
+        { category: "adult", word: "Wingman", taboo: ["Venn", "Bar", "Flørte", "Hjelpe", "Date"] },
+        { category: "adult", word: "Catfish", taboo: ["Falsk", "Profil", "Nett", "Bilde", "Lyve"] },
+        { category: "adult", word: "Tredje hjul", taboo: ["Par", "Ekstra", "Date", "Kleint", "Alene"] },
+        { category: "adult", word: "Reparere", taboo: ["Bakrus", "Morgen", "Øl", "Drikke", "Fyllesyk"] },
+        { category: "adult", word: "Flørte", taboo: ["Blunke", "Smile", "Forelsket", "Erte", "Prate"] },
+        { category: "adult", word: "Blinddate", taboo: ["Møte", "Første", "Fremmed", "Middag", "Avtale"] },
+        { category: "adult", word: "Ekskjæreste", taboo: ["Brudd", "Fortid", "Date", "Gammel", "Savne"] },
+        { category: "adult", word: "Sugar daddy", taboo: ["Penger", "Rik", "Ung", "Gaver", "Eldre"] },
+        { category: "adult", word: "Thirst trap", taboo: ["Selfie", "Hot", "Instagram", "Likes", "Bilde"] },
+        { category: "adult", word: "Rebound", taboo: ["Brudd", "Neste", "Raskt", "Eks", "Date"] },
+        { category: "adult", word: "Angrepille", taboo: ["Apotek", "Gravid", "Ubeskyttet", "Morgen", "Ta"] },
+        { category: "adult", word: "Undertøy", taboo: ["Blonder", "Sexy", "BH", "Truse", "Soverom"] },
+        { category: "adult", word: "Håndjern", taboo: ["Seng", "Kink", "Politi", "Binde", "Nøkkel"] },
+        { category: "adult", word: "Poledance", taboo: ["Stang", "Snurre", "Trening", "Strippe", "Klatre"] },
+        { category: "adult", word: "Vorspiel", taboo: ["Drikke", "Før", "Fest", "Byen", "Hjemme"] },
+        { category: "adult", word: "Nachspiel", taboo: ["Sent", "Byen", "Hjemme", "Morgen", "Feste"] },
+        { category: "adult", word: "Situationship", taboo: ["Dating", "Merkelapp", "Komplisert", "Udefinert", "Forhold"] },
+        { category: "adult", word: "Love bombing", taboo: ["For mye", "Raskt", "Gaver", "Manipulere", "Kjærlighet"] },
+        { category: "adult", word: "Dørvakt", taboo: ["Uteliv", "Legitimasjon", "Dør", "Kø", "Kaste ut"] },
+        { category: "adult", word: "Falsk leg", taboo: ["Under 18", "Bar", "Kort", "Dørvakt", "Alder"] },
+        { category: "adult", word: "Pinlig stillhet", taboo: ["Stille", "Date", "Kleint", "Snakke", "Pause"] },
+        { category: "adult", word: "Hemmelig forelskelse", taboo: ["Like", "Skjule", "Romantisk", "Si", "Følelser"] },
+        { category: "adult", word: "Boblebad", taboo: ["Bobler", "Varm", "Badetøy", "Fest", "Terrasse"] },
+        { category: "adult", word: "Klining", taboo: ["Kysse", "Tunge", "Sofa", "Fest", "Lepper"] },
+        { category: "adult", word: "Chugge", taboo: ["Drikke", "Fort", "Øl", "Glass", "Tømme"] },
+        { category: "adult", word: "Jeg har aldri", taboo: ["Drikkelek", "Hemmelighet", "Slurk", "Fest", "Spørsmål"] },
+        { category: "adult", word: "Snaps", taboo: ["Sprit", "Liten", "Glass", "Skål", "Fest"] },
+        { category: "adult", word: "Skamløs", taboo: ["Frekk", "Flau", "Uten skam", "Drøy", "Tøff"] }
       ]
     };
 
@@ -2365,6 +2736,14 @@
       }
     }
 
+    function getSavedAdultMode() {
+      try {
+        return localStorage.getItem("taboo_adult") === "true";
+      } catch (err) {
+        return false;
+      }
+    }
+
     const initialDuration = getSavedDuration();
 
     const state = {
@@ -2380,7 +2759,8 @@
       timerRunning: false,
       timerInterval: null,
       isAnimating: false,
-      darkMode: true
+      darkMode: true,
+      adultMode: getSavedAdultMode()
     };
 
     const elHomeScreen = document.getElementById("home-screen");
@@ -2411,7 +2791,8 @@
     const elModalScoreValue = document.getElementById("modal-score-value");
 
     function getActiveCards() {
-      return TABOO_CARDS_BY_LANG[state.lang] || TABOO_CARDS_BY_LANG.en;
+      const all = TABOO_CARDS_BY_LANG[state.lang] || TABOO_CARDS_BY_LANG.en;
+      return state.adultMode ? all : all.filter((c) => c.category !== "adult");
     }
 
     function t() {
@@ -2484,7 +2865,16 @@
         }
       });
 
-      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount;
+      const activeCount = getActiveCards().length;
+      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount(activeCount, state.adultMode);
+      const adultBtn = document.getElementById("adult-mode-btn");
+      if (adultBtn) {
+        adultBtn.title = strings.adultTooltip;
+        adultBtn.setAttribute("aria-label", strings.adultTooltip);
+        adultBtn.setAttribute("aria-pressed", state.adultMode ? "true" : "false");
+        adultBtn.classList.toggle("active-adult", state.adultMode);
+        document.getElementById("adult-mode-label").textContent = strings.adultBtn;
+      }
       document.getElementById("home-hero-title").textContent = strings.heroTitle;
       document.getElementById("home-hero-desc").textContent = strings.heroDesc;
       document.getElementById("home-footer-text").textContent = strings.footerHint;
@@ -2566,6 +2956,7 @@
       const strings = t();
 
       CATEGORIES.forEach((cat) => {
+        if (cat.adultOnly && !state.adultMode) return;
         const count =
           cat.id === "all"
             ? cards.length
@@ -2931,6 +3322,20 @@
         setRoundDuration(Number(btn.dataset.duration));
         sfx.playClick();
       });
+    });
+
+    // Adult Mode Toggle (18+)
+    document.getElementById("adult-mode-btn").addEventListener("click", () => {
+      sfx.init();
+      state.adultMode = !state.adultMode;
+      try {
+        localStorage.setItem("taboo_adult", String(state.adultMode));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      applyLanguageUI();
+      renderCategoryGrid();
+      sfx.playClick();
     });
 
     // Theme & Sound Toggles
