@@ -1535,48 +1535,157 @@
       user-select: none;
     }
 
+    /* Giant Circular Green Play Button Wrapped in Golden Chains */
+    .play-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0 12px;
+      min-height: 270px;
+    }
+
+    .play-circle-wrap {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .play-hero-btn {
-      width: 100%;
-      padding: 22px 24px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      border: 2px solid #34D399;
+      position: relative;
+      width: 214px;
+      height: 214px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #34D399 0%, #10B981 48%, #047857 100%);
+      border: 4px solid #6EE7B7;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow:
+        0 20px 50px -8px rgba(16, 185, 129, 0.65),
+        inset 0 6px 14px rgba(255, 255, 255, 0.35),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: visible;
+    }
+
+    .play-hero-btn:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 24px 60px -6px rgba(16, 185, 129, 0.8),
+        inset 0 6px 14px rgba(255, 255, 255, 0.4);
+    }
+
+    .play-hero-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      box-shadow: 0 18px 38px -8px rgba(16, 185, 129, 0.5);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .play-hero-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 22px 44px -8px rgba(16, 185, 129, 0.62);
-    }
-
-    .play-hero-btn:active {
-      transform: scale(0.98);
-    }
-
-    .play-hero-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: #059669;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
 
     .play-hero-label {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      letter-spacing: -0.02em;
+      font-size: 1.95rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Golden Chains & Padlock Overlay */
+    .chains-overlay {
+      position: absolute;
+      inset: -14px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .chain-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .golden-padlock {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -46%);
+      width: 66px;
+      height: 76px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+      transition: transform 0.15s ease;
+    }
+
+    /* Idle subtle jiggle */
+    .play-circle-wrap:hover .golden-padlock {
+      animation: lockRattle 0.35s ease-in-out infinite;
+    }
+
+    @keyframes lockRattle {
+      0%, 100% { transform: translate(-50%, -46%) rotate(0deg); }
+      25% { transform: translate(-50%, -46%) rotate(-6deg); }
+      75% { transform: translate(-50%, -46%) rotate(6deg); }
+    }
+
+    /* Unlocking + Falling Apart Sequence */
+    .play-circle-wrap.unlocking .play-hero-btn {
+      animation: buttonJiggle 0.32s ease-in-out;
+    }
+
+    @keyframes buttonJiggle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.06) rotate(-5deg); }
+      40% { transform: scale(0.97) rotate(5deg); }
+      60% { transform: scale(1.08) rotate(-4deg); }
+      80% { transform: scale(1.04) rotate(3deg); }
+    }
+
+    .play-circle-wrap.unlocking .padlock-shackle {
+      transform: translateY(-9px) rotate(-18deg);
+      transform-origin: 20px 30px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .play-circle-wrap.chains-falling .chain-piece-1 {
+      animation: chainFallLeft 0.62s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+    }
+
+    .play-circle-wrap.chains-falling .chain-piece-2 {
+      animation: chainFallRight 0.62s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+    }
+
+    .play-circle-wrap.chains-falling .golden-padlock {
+      animation: lockFallDown 0.58s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+    }
+
+    @keyframes chainFallLeft {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-75px, 340px) rotate(-42deg); opacity: 0; }
+    }
+
+    @keyframes chainFallRight {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(75px, 350px) rotate(45deg); opacity: 0; }
+    }
+
+    @keyframes lockFallDown {
+      0% { transform: translate(-50%, -46%) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, 310px) rotate(28deg) scale(0.85); opacity: 0; }
     }
 
     .mime-character {
@@ -1990,15 +2099,79 @@
         <span id="mode-summary-cta" class="mode-summary-cta">→</span>
       </button>
 
-      <!-- Big Play / Spill Button (Replaces All Categories & Category Grid) -->
-      <button id="home-play-btn" type="button" class="play-hero-btn">
-        <span class="play-hero-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-        <span id="home-play-label" class="play-hero-label">Play</span>
-      </button>
+      <!-- Giant Circular Green Play Button Wrapped in Golden Chains -->
+      <div class="play-stage">
+        <div id="play-circle-wrap" class="play-circle-wrap">
+          <button id="home-play-btn" type="button" class="play-hero-btn" aria-label="Play">
+            <span class="play-hero-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span id="home-play-label" class="play-hero-label">Play</span>
+          </button>
+
+          <!-- Golden Chains & Padlock Overlay -->
+          <div class="chains-overlay" aria-hidden="true">
+            <svg class="chain-svg" viewBox="0 0 240 240">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="38%" stop-color="#F59E0B"/>
+                  <stop offset="72%" stop-color="#D97706"/>
+                  <stop offset="100%" stop-color="#FDE047"/>
+                </linearGradient>
+                <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FBBF24"/>
+                  <stop offset="100%" stop-color="#92400E"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Diagonal Chain 1 (Top-Left to Bottom-Right) -->
+              <g class="chain-piece-1" stroke="url(#goldGrad)" stroke-width="5.5" fill="none">
+                <rect x="20" y="24" width="26" height="14" rx="7" transform="rotate(45 33 31)"/>
+                <rect x="42" y="46" width="26" height="14" rx="7" transform="rotate(45 55 53)"/>
+                <rect x="64" y="68" width="26" height="14" rx="7" transform="rotate(45 77 75)"/>
+                <rect x="86" y="90" width="26" height="14" rx="7" transform="rotate(45 99 97)"/>
+                <rect x="130" y="134" width="26" height="14" rx="7" transform="rotate(45 143 141)"/>
+                <rect x="152" y="156" width="26" height="14" rx="7" transform="rotate(45 165 163)"/>
+                <rect x="174" y="178" width="26" height="14" rx="7" transform="rotate(45 187 185)"/>
+                <rect x="196" y="200" width="26" height="14" rx="7" transform="rotate(45 209 207)"/>
+              </g>
+
+              <!-- Diagonal Chain 2 (Top-Right to Bottom-Left) -->
+              <g class="chain-piece-2" stroke="url(#goldGrad)" stroke-width="5.5" fill="none">
+                <rect x="194" y="24" width="26" height="14" rx="7" transform="rotate(-45 207 31)"/>
+                <rect x="172" y="46" width="26" height="14" rx="7" transform="rotate(-45 185 53)"/>
+                <rect x="150" y="68" width="26" height="14" rx="7" transform="rotate(-45 163 75)"/>
+                <rect x="128" y="90" width="26" height="14" rx="7" transform="rotate(-45 141 97)"/>
+                <rect x="84" y="134" width="26" height="14" rx="7" transform="rotate(-45 97 141)"/>
+                <rect x="62" y="156" width="26" height="14" rx="7" transform="rotate(-45 75 163)"/>
+                <rect x="40" y="178" width="26" height="14" rx="7" transform="rotate(-45 53 185)"/>
+                <rect x="18" y="200" width="26" height="14" rx="7" transform="rotate(-45 31 207)"/>
+              </g>
+            </svg>
+
+            <!-- Golden Padlock in Center -->
+            <svg class="golden-padlock" viewBox="0 0 64 76">
+              <defs>
+                <linearGradient id="lockBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="45%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#B45309"/>
+                </linearGradient>
+              </defs>
+              <!-- Shackle -->
+              <path class="padlock-shackle" d="M20 34 V20 A12 12 0 0 1 44 20 V34" fill="none" stroke="#FDE047" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- Lock Body -->
+              <rect x="10" y="32" width="44" height="36" rx="9" fill="url(#lockBody)" stroke="#FEF9C3" stroke-width="2"/>
+              <!-- Keyhole -->
+              <circle cx="32" cy="47" r="4.5" fill="#451A03"/>
+              <path d="M30 49 L29 58 L35 58 L34 49 Z" fill="#451A03"/>
+            </svg>
+          </div>
+        </div>
+      </div>
 
       <div id="category-grid" class="hidden"></div>
     </div>
@@ -2082,7 +2255,7 @@
       <div id="cat-toggles-grid" class="cat-toggles-grid"></div>
     </section>
 
-    <button id="modes-done-btn" type="button" class="play-hero-btn" style="padding: 16px 20px;">
+    <button id="modes-done-btn" type="button" class="modes-done-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#10B981,#059669);box-shadow:0 12px 24px -6px rgba(16,185,129,0.45);">
       <span class="play-hero-icon" style="width: 38px; height: 38px;" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><path d="M8 5v14l11-7z" /></svg></span>
       <span id="modes-play-label" class="play-hero-label" style="font-size: 1.25rem;">Spill</span>
     </button>
@@ -3799,6 +3972,13 @@
         this.playTone(840, "sine", 0.045, 0, 0.065);
       }
 
+      playUnlock() {
+        this.playTone(980, "triangle", 0.08, 0, 0.16);
+        this.playTone(1320, "sine", 0.12, 0.07, 0.15);
+        this.playTone(320, "sawtooth", 0.14, 0.18, 0.08);
+        this.playTone(210, "triangle", 0.16, 0.28, 0.09);
+      }
+
       playBombTick() {
         this.playTone(620, "square", 0.035, 0, 0.05);
       }
@@ -4146,7 +4326,16 @@
      */
     const elModesScreen = document.getElementById("modes-screen");
 
+    function resetPlayChains() {
+      const wrap = document.getElementById("play-circle-wrap");
+      if (wrap) {
+        wrap.classList.remove("unlocking", "chains-falling");
+      }
+      state.isUnlocking = false;
+    }
+
     function showHomeScreen() {
+      resetPlayChains();
       pauseTimer();
       hideTimesUpModal();
       state.screen = "home";
@@ -4861,9 +5050,26 @@
     });
 
     document.getElementById("home-play-btn").addEventListener("click", () => {
+      if (state.isUnlocking) return;
+      state.isUnlocking = true;
       sfx.init();
-      sfx.playClick();
-      launchCategoryGame("all");
+      sfx.playUnlock();
+
+      const wrap = document.getElementById("play-circle-wrap");
+      if (!wrap) {
+        launchCategoryGame("all");
+        return;
+      }
+
+      wrap.classList.add("unlocking");
+      setTimeout(() => {
+        wrap.classList.add("chains-falling");
+      }, 210);
+
+      setTimeout(() => {
+        resetPlayChains();
+        launchCategoryGame("all");
+      }, 760);
     });
 
     document.getElementById("modes-back-btn").addEventListener("click", () => {
