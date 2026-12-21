@@ -1467,37 +1467,79 @@
     }
 
     .mime-character {
-      width: 150px;
-      height: 150px;
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      border-radius: 24px;
+      background: #FFFFFF;
+      padding: 4px;
+      box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.55);
+      animation: mimeMascotFloat 2.4s ease-in-out infinite;
     }
 
-    .mime-body-sway {
-      transform-origin: 75px 120px;
-      animation: mimeSway 2.4s ease-in-out infinite;
+    @keyframes mimeMascotFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
     }
 
-    @keyframes mimeSway {
-      0%, 100% { transform: translateX(-4px) rotate(-2deg); }
-      50% { transform: translateX(4px) rotate(2deg); }
+    /* Full-Screen Cinematic Bomb Explosion Overlay */
+    #bomb-explosion-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .mime-hands-press {
-      animation: mimePress 2.4s ease-in-out infinite;
+    #bomb-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
-    @keyframes mimePress {
-      0%, 100% { transform: translateX(-3px); }
-      50% { transform: translateX(3px); }
+    .bomb-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FFFFFF 0%, #FDE047 35%, #F97316 68%, rgba(225, 29, 72, 0.9) 100%);
+      animation: bombFlashFade 0.85s ease-out forwards;
     }
 
-    .mime-glass-box {
-      stroke-dasharray: 6 5;
-      animation: glassPulse 2.4s ease-in-out infinite;
+    @keyframes bombFlashFade {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
     }
 
-    @keyframes glassPulse {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 0.75; }
+    .bomb-center-blast {
+      position: relative;
+      z-index: 2;
+      font-size: 5.5rem;
+      animation: centerBlastPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes centerBlastPop {
+      0% { transform: scale(0.2) rotate(-15deg); opacity: 1; }
+      45% { transform: scale(1.65) rotate(8deg); opacity: 1; }
+      100% { transform: scale(2.2) rotate(0deg); opacity: 0; }
+    }
+
+    .screen-shake {
+      animation: explosionShake 0.65s ease-out;
+    }
+
+    .rule-banner-wildcard {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(168, 85, 247, 0.24));
+      color: #FDE68A;
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      animation: wildcardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes wildcardPop {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .mime-subnote {
@@ -1874,9 +1916,9 @@
           <span id="rule-classic-title" class="rule-card-title">🎯 Klassisk Tabu</span>
           <span id="rule-classic-desc" class="rule-card-desc">Forklar ordet uten å si de 5 forbudte ordene.</span>
         </button>
-        <button type="button" data-rule="3word" class="rule-card-btn rule-pill">
-          <span id="rule-3word-title" class="rule-card-title">⚡ 3-ords Tabu</span>
-          <span id="rule-3word-desc" class="rule-card-desc">Du får kun si maks 3 ord som hint!</span>
+        <button type="button" data-rule="wildcard" class="rule-card-btn rule-pill">
+          <span id="rule-wildcard-title" class="rule-card-title">⚡ 3-ords Tabu</span>
+          <span id="rule-wildcard-desc" class="rule-card-desc">Du får kun si maks 3 ord som hint!</span>
         </button>
         <button type="button" data-rule="bomb" class="rule-card-btn rule-pill">
           <span id="rule-bomb-title" class="rule-card-title">💣 Bombe (30–120s)</span>
@@ -1886,7 +1928,7 @@
     </section>
 
     <!-- 2. Teams -->
-    <section class="modes-section">
+    <section id="modes-teams-section" class="modes-section">
       <h3 id="setup-team-label" class="modes-section-title">Lag</h3>
       <div class="modes-pills-row">
         <div class="segmented-pill" role="group" aria-label="Game Mode">
@@ -2069,48 +2111,10 @@
 
             <ul id="forbidden-list" class="forbidden-list"></ul>
 
-            <!-- Classic Animated Mime Character Stage (shown only for Mime cards) -->
+            <!-- Mime Mascot Stage (shown only for Mime cards) -->
             <div id="mime-stage" class="mime-stage hidden">
-              <svg class="mime-character" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Invisible Glass Box Frame -->
-                <rect class="mime-glass-box" x="14" y="14" width="122" height="122" rx="14" stroke="#94A3B8" stroke-width="2"/>
-                <g class="mime-body-sway">
-                  <!-- Classic Tilted French Beret -->
-                  <path d="M54 34 C54 22, 92 18, 97 30 C100 36, 54 38, 54 34 Z" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
-                  <path d="M74 23 L76 18" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
-                  <!-- White Mime Face -->
-                  <ellipse cx="75" cy="49" rx="17" ry="19" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
-                  <!-- Expressive Mime Eyebrows & Eyes -->
-                  <path d="M64 42 Q68 38 72 42" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M78 42 Q82 38 86 42" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="68" cy="47" r="2.2" fill="#0F172A"/>
-                  <circle cx="82" cy="47" r="2.2" fill="#0F172A"/>
-                  <!-- Classic Tear-drop Accent & Smile -->
-                  <path d="M82 52 L82 55" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M69 57 Q75 61 81 57" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                  <!-- Breton Striped Shirt & Suspenders -->
-                  <path d="M54 74 C54 68, 96 68, 96 74 L99 124 L51 124 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                  <line x1="54" y1="82" x2="96" y2="82" stroke="#0F172A" stroke-width="3.5"/>
-                  <line x1="53" y1="92" x2="97" y2="92" stroke="#0F172A" stroke-width="3.5"/>
-                  <line x1="52" y1="102" x2="98" y2="102" stroke="#0F172A" stroke-width="3.5"/>
-                  <line x1="52" y1="112" x2="98" y2="112" stroke="#0F172A" stroke-width="3.5"/>
-                  <!-- Suspenders -->
-                  <line x1="63" y1="70" x2="63" y2="124" stroke="#E11D48" stroke-width="3.5"/>
-                  <line x1="87" y1="70" x2="87" y2="124" stroke="#E11D48" stroke-width="3.5"/>
-                  <!-- Neck Scarf -->
-                  <path d="M65 68 L75 77 L85 68" fill="#E11D48" stroke="#0F172A" stroke-width="1.5"/>
-                </g>
-                <!-- White-Gloved Hands Pressing Against the Invisible Wall -->
-                <g class="mime-hands-press">
-                  <!-- Left Arm & Flat Palm on Wall -->
-                  <path d="M54 80 L30 76 L26 60" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="19" y="47" width="12" height="16" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
-                  <!-- Right Arm & Flat Palm on Wall -->
-                  <path d="M96 80 L120 76 L124 60" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="119" y="47" width="12" height="16" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
-                </g>
-              </svg>
-              <p id="mime-subnote" class="mime-subnote">Bruk kun kroppsspråk — ikke si et ord!</p>
+              <img src="mime-mascot.png" class="mime-character" alt="Mime Mascot" />
+              <p id="mime-subnote" class="mime-subnote">På tide å mime!</p>
             </div>
           </div>
         </article>
@@ -2143,6 +2147,15 @@
     </main>
 
 
+  </div>
+
+  <!-- =====================================================================
+       FULL-SCREEN BOMB EXPLOSION OVERLAY
+       ===================================================================== -->
+  <div id="bomb-explosion-overlay" class="hidden" aria-hidden="true">
+    <div class="bomb-flash"></div>
+    <canvas id="bomb-canvas"></canvas>
+    <div class="bomb-center-blast">💥</div>
   </div>
 
   <!-- =====================================================================
@@ -2209,10 +2222,10 @@
         adultOn: "ON",
         adultOff: "OFF",
         ruleClassicDesc: "Describe the word without saying any of the 5 forbidden words.",
-        rule3WordDesc: "You may only say 3 words total as clues!",
+        ruleWildcardDesc: "Play normal Taboo — random surprise rules pop up!",
         ruleBombDesc: "Hidden 30–120s timer! Pass the phone on every 'Got It'.",
         ruleClassic: "🎯 Classic Taboo",
-        rule3Word: "⚡ 3-Word Taboo",
+        ruleWildcard: "🃏 Wildcard",
         ruleBomb: "💣 Bomb (30–120s)",
         banner3Word: "⚡ 3-WORD TABOO — MAX 3 WORDS!",
         bannerBomb: "💣 PASS ON 'GOT IT' — RANDOM 30–120s!",
@@ -2227,7 +2240,7 @@
         nextTeamBtn: (n) => `Next Turn: Team ${n} →`,
         mimeHeader: "Mime Card — Silent!",
         mimeBadge: "🎭 MIME IT!",
-        mimeSubnote: "Act it out using only body language — no talking or sounds!",
+        mimeSubnote: "Time to mime!",
         gameFooterHint: 'Tap bottom buttons or swipe card <span class="hint-skip">← Skip</span> / <span class="hint-gotit">Got It →</span>',
         heroTitle: "Choose a Deck to Play",
         heroDesc: "Describe the bold word without saying any of the 5 forbidden clues.",
@@ -2271,10 +2284,10 @@
         adultOn: "PÅ",
         adultOff: "AV",
         ruleClassicDesc: "Forklar ordet uten å si noen av de 5 forbudte ordene.",
-        rule3WordDesc: "Du får kun si maks 3 ord som hint!",
+        ruleWildcardDesc: "Vanlig Tabu der ville spesialregler plutselig dukker opp!",
         ruleBombDesc: "Skjult 30–120s tid! Send mobilen videre ved 'Riktig'.",
         ruleClassic: "🎯 Klassisk Tabu",
-        rule3Word: "⚡ 3-ords Tabu",
+        ruleWildcard: "🃏 Wildcard",
         ruleBomb: "💣 Bombe (30–120s)",
         banner3Word: "⚡ 3-ORDS TABU — MAKS 3 ORD!",
         bannerBomb: "💣 SEND VIDERE VED 'RIKTIG' — 30–120s!",
@@ -2289,7 +2302,7 @@
         nextTeamBtn: (n) => `Neste tur: Lag ${n} →`,
         mimeHeader: "Mimekort — Stille!",
         mimeBadge: "🎭 MIM DET!",
-        mimeSubnote: "Bruk kun kroppsspråk — ingen ord eller lyder er lov!",
+        mimeSubnote: "På tide å mime!",
         gameFooterHint: 'Trykk på knappene under eller sveip <span class="hint-skip">← Hopp over</span> / <span class="hint-gotit">Riktig →</span>',
         heroTitle: "Velg en kortstokk",
         heroDesc: "Forklar det uthevede ordet uten å si noen av de 5 forbudte ordene.",
@@ -2313,6 +2326,29 @@
         playAgainBtn: "Spill igjen (samme kategori)",
         changeCatBtn: "Bytt kategori"
       }
+    };
+
+    const WILDCARD_RULES = {
+      en: [
+        "⚡ 3-WORD LIMIT: Say max 3 words total!",
+        "🤫 WHISPER: You must WHISPER all clues!",
+        "🎵 RHYME TIME: Speak ONLY in rhymes!",
+        "🔄 BACKWARDS: Say your first clue backwards!",
+        "🤖 ROBOT VOICE: Talk like a monotone robot!",
+        "🗿 STATUE: Zero hand gestures allowed!",
+        "🐢 SLOW-MO: Speak in super slow motion!",
+        "🎭 OPERA: SING your clues like an opera star!"
+      ],
+      no: [
+        "⚡ MAKS 3 ORD: Du får bare si 3 ord totalt!",
+        "🤫 HVISKING: Du må HVISKE alle hintene!",
+        "🎵 KUN RIM: Du kan bare prate i RIM!",
+        "🔄 BAKLENGS: Si det første hintet BAKLENGS!",
+        "🤖 ROBOTSTEMME: Snakk helt monotont som en robot!",
+        "🗿 STATUE: Ingen håndbevegelser — stå helt stille!",
+        "🐢 SAKTE FILM: Snakk i supersakte film!",
+        "🎭 OPERA: SYNG hintene som en operasanger!"
+      ]
     };
 
     /**
@@ -3754,6 +3790,8 @@
       adultMode: getSavedAdultMode(),
       difficultyFilter: "all",
       ruleMode: "classic",
+      cardsSinceWildcard: 0,
+      activeWildcard: null,
       bombTotalSeconds: 60,
       teamCount: 1,
       teamScores: [0],
@@ -3922,8 +3960,8 @@
       document.getElementById("setup-rule-label").textContent = strings.ruleLabel;
       document.getElementById("rule-classic-title").textContent = strings.ruleClassic;
       document.getElementById("rule-classic-desc").textContent = strings.ruleClassicDesc;
-      document.getElementById("rule-3word-title").textContent = strings.rule3Word;
-      document.getElementById("rule-3word-desc").textContent = strings.rule3WordDesc;
+      document.getElementById("rule-wildcard-title").textContent = strings.ruleWildcard;
+      document.getElementById("rule-wildcard-desc").textContent = strings.ruleWildcardDesc;
       document.getElementById("rule-bomb-title").textContent = strings.ruleBomb;
       document.getElementById("rule-bomb-desc").textContent = strings.ruleBombDesc;
       document.querySelectorAll(".rule-pill").forEach((btn) => {
@@ -3931,13 +3969,19 @@
       });
 
       const durSection = document.getElementById("modes-duration-section");
+      const teamsSection = document.getElementById("modes-teams-section");
+      const isBombMode = state.ruleMode === "bomb";
       if (durSection) {
-        durSection.style.opacity = state.ruleMode === "bomb" ? "0.45" : "1";
-        durSection.style.pointerEvents = state.ruleMode === "bomb" ? "none" : "auto";
+        durSection.style.opacity = isBombMode ? "0.4" : "1";
+        durSection.style.pointerEvents = isBombMode ? "none" : "auto";
+      }
+      if (teamsSection) {
+        teamsSection.style.opacity = isBombMode ? "0.4" : "1";
+        teamsSection.style.pointerEvents = isBombMode ? "none" : "auto";
       }
 
       // Update Home Mode Summary Banner
-      const ruleName = state.ruleMode === "3word" ? strings.rule3Word : state.ruleMode === "bomb" ? strings.ruleBomb : strings.ruleClassic;
+      const ruleName = state.ruleMode === "wildcard" ? strings.ruleWildcard : state.ruleMode === "bomb" ? strings.ruleBomb : strings.ruleClassic;
       const teamText = state.teamCount === 1 ? strings.modeSolo : strings.modeTeams(state.teamCount);
       const timeText = state.ruleMode === "bomb" ? "30–120s" : (state.roundDuration === 0 ? "∞" : `${state.roundDuration}s`);
       const diffText = state.difficultyFilter === "all" ? strings.diffAll : state.difficultyFilter === "easy" ? strings.diffEasy : state.difficultyFilter === "medium" ? strings.diffMedium : strings.diffHard;
@@ -4003,7 +4047,10 @@
       state.selectedCategory = categoryId;
       state.screen = "game";
 
-      state.teamScores = Array(state.teamCount).fill(0);
+      state.cardsSinceWildcard = 0;
+      state.activeWildcard = null;
+      const effTeams = state.ruleMode === "bomb" ? 1 : state.teamCount;
+      state.teamScores = Array(effTeams).fill(0);
       state.activeTeam = 0;
       renderTeamStrip();
       resetRoundStats();
@@ -4145,10 +4192,23 @@
 
       const isMime = card.category === "mime";
       const ruleBanner = document.getElementById("rule-banner");
+      if (state.ruleMode === "wildcard" && !isMime) {
+        state.cardsSinceWildcard += 1;
+        if (state.cardsSinceWildcard >= 3 || Math.random() < 0.34) {
+          const pool = WILDCARD_RULES[state.lang] || WILDCARD_RULES.en;
+          state.activeWildcard = pool[Math.floor(Math.random() * pool.length)];
+          state.cardsSinceWildcard = 0;
+        } else {
+          state.activeWildcard = null;
+        }
+      } else {
+        state.activeWildcard = null;
+      }
+
       if (ruleBanner) {
-        if (state.ruleMode === "3word" && !isMime) {
-          ruleBanner.textContent = t().banner3Word;
-          ruleBanner.className = "rule-banner rule-banner-3word";
+        if (state.ruleMode === "wildcard" && state.activeWildcard) {
+          ruleBanner.textContent = state.activeWildcard;
+          ruleBanner.className = "rule-banner rule-banner-wildcard";
         } else if (state.ruleMode === "bomb") {
           ruleBanner.textContent = t().bannerBomb;
           ruleBanner.className = "rule-banner rule-banner-bomb";
@@ -4229,7 +4289,7 @@
       if (delta !== 0) {
         spawnCardScorePopup(delta);
       }
-      if (state.teamCount > 1) {
+      if (state.ruleMode !== "bomb" && state.teamCount > 1) {
         renderTeamStrip();
       }
     }
@@ -4347,7 +4407,7 @@
         state.timerSeconds -= 1;
 
         if (isBomb) {
-          if (state.timerSeconds > 0 && (state.timerSeconds <= 8 || state.timerSeconds % 2 === 0)) {
+          if (state.timerSeconds > 0 && state.timerSeconds <= 10) {
             sfx.playBombTick();
           }
         } else if (state.timerSeconds > 0 && state.timerSeconds <= 5) {
@@ -4359,10 +4419,11 @@
           pauseTimer();
           if (isBomb) {
             sfx.playExplosion();
+            triggerBombExplosionAnimation(() => showTimesUpModal());
           } else {
             sfx.playBuzzer();
+            showTimesUpModal();
           }
-          showTimesUpModal();
         }
 
         updateTimerUI();
@@ -4399,7 +4460,7 @@
     function renderTeamStrip() {
       const strip = document.getElementById("team-strip");
       if (!strip) return;
-      if (state.teamCount <= 1) {
+      if (state.ruleMode === "bomb" || state.teamCount <= 1) {
         strip.classList.add("hidden");
         strip.innerHTML = "";
         return;
@@ -4414,6 +4475,70 @@
         chip.innerHTML = `<span class="team-chip-name">${strings.teamName(i + 1)}</span><span class="team-chip-score">${liveScore}</span>`;
         strip.appendChild(chip);
       }
+    }
+
+    function triggerBombExplosionAnimation(onDone) {
+      const overlay = document.getElementById("bomb-explosion-overlay");
+      const canvas = document.getElementById("bomb-canvas");
+      elGameScreen.classList.remove("screen-shake");
+      void elGameScreen.offsetWidth;
+      elGameScreen.classList.add("screen-shake");
+
+      if (!overlay || !canvas) {
+        setTimeout(onDone, 450);
+        return;
+      }
+
+      overlay.classList.remove("hidden");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const colors = ["#FDE047", "#F97316", "#EF4444", "#FB7185", "#FFFFFF", "#94A3B8"];
+      const particles = Array.from({ length: 65 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 14;
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 4 + Math.random() * 9,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.018
+        };
+      });
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25;
+          p.alpha -= p.decay;
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        frame++;
+        if (alive && frame < 55) {
+          requestAnimationFrame(draw);
+        } else {
+          overlay.classList.add("hidden");
+          onDone();
+        }
+      }
+      requestAnimationFrame(draw);
     }
 
     function showTimesUpModal() {
@@ -4442,7 +4567,8 @@
         modalSub.textContent = t().timesUpSubtitle;
       }
       const roundNet = getNetScore();
-      if (state.teamCount > 1) {
+      const useTeams = !isBomb && state.teamCount > 1;
+      if (useTeams) {
         state.teamScores[state.activeTeam] += roundNet;
         renderTeamStrip();
       }
@@ -4452,7 +4578,7 @@
 
       const standingsEl = document.getElementById("modal-team-standings");
       const playAgainBtn = document.getElementById("modal-play-again-btn");
-      if (state.teamCount > 1 && standingsEl) {
+      if (useTeams && standingsEl) {
         const strings = t();
         standingsEl.classList.remove("hidden");
         standingsEl.innerHTML = "";
