@@ -1589,7 +1589,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 46px;
+      padding-bottom: 28px;
       box-shadow:
         0 22px 58px -6px rgba(16, 185, 129, 0.72),
         inset 0 6px 14px rgba(255, 255, 255, 0.35),
@@ -1608,7 +1608,7 @@
     .play-hero-label {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 2.35rem;
+      font-size: 2.1rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       line-height: 1;
@@ -1635,10 +1635,10 @@
     .golden-padlock {
       position: absolute;
       left: 50%;
-      top: 33%;
+      top: 44%;
       transform: translate(-50%, -50%);
-      width: 74px;
-      height: 86px;
+      width: 84px;
+      height: 100px;
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
       transition: transform 0.15s ease;
     }
@@ -2136,82 +2136,148 @@
             <span id="home-play-label" class="play-hero-label">Play</span>
           </button>
 
-          <!-- U-Neck Golden Chain & Padlock Overlay -->
+          <!-- Fine U-Neck Golden Chain & Great Gatsby Art Deco Padlock -->
           <div class="chains-overlay" aria-hidden="true">
             <svg class="chain-svg" viewBox="0 0 280 280">
               <defs>
-                <linearGradient id="goldOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF9C3"/>
-                  <stop offset="28%" stop-color="#FACC15"/>
-                  <stop offset="65%" stop-color="#D97706"/>
-                  <stop offset="100%" stop-color="#FDE047"/>
+                <linearGradient id="gatsbyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF3C7"/>
+                  <stop offset="30%" stop-color="#D4AF37"/>
+                  <stop offset="70%" stop-color="#8A6612"/>
+                  <stop offset="100%" stop-color="#FDE68A"/>
                 </linearGradient>
-                <linearGradient id="goldPin" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#92400E"/>
-                  <stop offset="50%" stop-color="#FEF08A"/>
-                  <stop offset="100%" stop-color="#B45309"/>
+                <linearGradient id="gatsbyPin" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5C4008"/>
+                  <stop offset="50%" stop-color="#FDE68A"/>
+                  <stop offset="100%" stop-color="#78560C"/>
                 </linearGradient>
-                <linearGradient id="lockBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="brassBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E6C667"/>
+                  <stop offset="35%" stop-color="#B8922E"/>
+                  <stop offset="75%" stop-color="#715310"/>
+                  <stop offset="100%" stop-color="#C9A23F"/>
+                </linearGradient>
+                <linearGradient id="brassBevel" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#FEF08A"/>
-                  <stop offset="40%" stop-color="#F59E0B"/>
-                  <stop offset="85%" stop-color="#B45309"/>
-                  <stop offset="100%" stop-color="#FBBF24"/>
+                  <stop offset="50%" stop-color="#A17C1E"/>
+                  <stop offset="100%" stop-color="#4A3506"/>
                 </linearGradient>
               </defs>
 
-              <!-- Left U-Neck Chain Draping into Padlock Shackle -->
-              <g class="chain-link" style="--d:160ms; --sx:-14px; --ex:-32px; --sr:-18deg; --er:-50deg">
-                <rect x="8" y="42" width="26" height="14" rx="7" transform="rotate(38 21 49)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <!-- Fine Left U-Chain -->
+              <g class="chain-link" style="--d:170ms; --sx:-16.0px; --ex:-40.0px; --sr:-22.0deg; --er:-58.0deg">
+                <rect x="7.0" y="44.0" width="14" height="8" rx="4" transform="rotate(42.0 14.0 48.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:130ms; --sx:-11px; --ex:-26px; --sr:-14deg; --er:-42deg">
-                <rect x="28" y="57" width="18" height="7" rx="3.5" transform="rotate(32 37 60.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              <g class="chain-link" style="--d:155ms; --sx:-14.8px; --ex:-37.2px; --sr:-20.5deg; --er:-54.0deg">
+                <rect x="17.7" y="51.7" width="11" height="4" rx="2" transform="rotate(39.2 23.2 53.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
               </g>
-              <g class="chain-link" style="--d:100ms; --sx:-8px; --ex:-20px; --sr:-12deg; --er:-34deg">
-                <rect x="42" y="64" width="26" height="14" rx="7" transform="rotate(26 55 71)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <g class="chain-link" style="--d:141ms; --sx:-13.7px; --ex:-34.3px; --sr:-19.0deg; --er:-50.0deg">
+                <rect x="25.3" y="55.4" width="14" height="8" rx="4" transform="rotate(36.3 32.3 59.4)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:70ms; --sx:-5px; --ex:-14px; --sr:-8deg; --er:-24deg">
-                <rect x="64" y="75" width="18" height="7" rx="3.5" transform="rotate(20 73 78.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              <g class="chain-link" style="--d:127ms; --sx:-12.5px; --ex:-31.5px; --sr:-17.5deg; --er:-46.0deg">
+                <rect x="36.0" y="62.8" width="11" height="4" rx="2" transform="rotate(33.5 41.5 64.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
               </g>
-              <g class="chain-link" style="--d:40ms; --sx:-3px; --ex:-8px; --sr:-4deg; --er:-16deg">
-                <rect x="80" y="78" width="26" height="14" rx="7" transform="rotate(14 93 85)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <g class="chain-link" style="--d:113ms; --sx:-11.3px; --ex:-28.7px; --sr:-16.0deg; --er:-42.0deg">
+                <rect x="43.7" y="66.0" width="14" height="8" rx="4" transform="rotate(30.7 50.7 70.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:15ms; --sx:-1px; --ex:-4px; --sr:4deg; --er:12deg">
-                <rect x="104" y="83" width="22" height="12" rx="6" transform="rotate(6 115 89)" fill="none" stroke="url(#goldOuter)" stroke-width="5"/>
+              <g class="chain-link" style="--d:99ms; --sx:-10.2px; --ex:-25.8px; --sr:-14.5deg; --er:-38.0deg">
+                <rect x="54.3" y="72.8" width="11" height="4" rx="2" transform="rotate(27.8 59.8 74.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:85ms; --sx:-9.0px; --ex:-23.0px; --sr:-13.0deg; --er:-34.0deg">
+                <rect x="62.0" y="75.1" width="14" height="8" rx="4" transform="rotate(25.0 69.0 79.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:-7.8px; --ex:-20.2px; --sr:-11.5deg; --er:-30.0deg">
+                <rect x="72.7" y="80.9" width="11" height="4" rx="2" transform="rotate(22.2 78.2 82.9)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:56ms; --sx:-6.7px; --ex:-17.3px; --sr:-10.0deg; --er:-26.0deg">
+                <rect x="80.3" y="82.1" width="14" height="8" rx="4" transform="rotate(19.3 87.3 86.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:42ms; --sx:-5.5px; --ex:-14.5px; --sr:-8.5deg; --er:-22.0deg">
+                <rect x="91.0" y="86.7" width="11" height="4" rx="2" transform="rotate(16.5 96.5 88.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:28ms; --sx:-4.3px; --ex:-11.7px; --sr:-7.0deg; --er:-18.0deg">
+                <rect x="98.7" y="86.5" width="14" height="8" rx="4" transform="rotate(13.7 105.7 90.5)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:14ms; --sx:-3.2px; --ex:-8.8px; --sr:-5.5deg; --er:-14.0deg">
+                <rect x="109.3" y="89.6" width="11" height="4" rx="2" transform="rotate(10.8 114.8 91.6)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:0ms; --sx:-2.0px; --ex:-6.0px; --sr:-4.0deg; --er:-10.0deg">
+                <rect x="117.0" y="88.0" width="14" height="8" rx="4" transform="rotate(8.0 124.0 92.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
 
-              <!-- Right U-Neck Chain Draping into Padlock Shackle -->
-              <g class="chain-link" style="--d:160ms; --sx:14px; --ex:32px; --sr:18deg; --er:50deg">
-                <rect x="246" y="42" width="26" height="14" rx="7" transform="rotate(-38 259 49)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <!-- Fine Right U-Chain -->
+              <g class="chain-link" style="--d:170ms; --sx:16.0px; --ex:40.0px; --sr:22.0deg; --er:58.0deg">
+                <rect x="259.0" y="44.0" width="14" height="8" rx="4" transform="rotate(-42.0 266.0 48.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:130ms; --sx:11px; --ex:26px; --sr:14deg; --er:42deg">
-                <rect x="234" y="57" width="18" height="7" rx="3.5" transform="rotate(-32 243 60.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              <g class="chain-link" style="--d:155ms; --sx:14.8px; --ex:37.2px; --sr:20.5deg; --er:54.0deg">
+                <rect x="251.3" y="51.7" width="11" height="4" rx="2" transform="rotate(-39.2 256.8 53.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
               </g>
-              <g class="chain-link" style="--d:100ms; --sx:8px; --ex:20px; --sr:12deg; --er:34deg">
-                <rect x="212" y="64" width="26" height="14" rx="7" transform="rotate(-26 225 71)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <g class="chain-link" style="--d:141ms; --sx:13.7px; --ex:34.3px; --sr:19.0deg; --er:50.0deg">
+                <rect x="240.7" y="55.4" width="14" height="8" rx="4" transform="rotate(-36.3 247.7 59.4)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:70ms; --sx:5px; --ex:14px; --sr:8deg; --er:24deg">
-                <rect x="198" y="75" width="18" height="7" rx="3.5" transform="rotate(-20 207 78.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              <g class="chain-link" style="--d:127ms; --sx:12.5px; --ex:31.5px; --sr:17.5deg; --er:46.0deg">
+                <rect x="233.0" y="62.8" width="11" height="4" rx="2" transform="rotate(-33.5 238.5 64.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
               </g>
-              <g class="chain-link" style="--d:40ms; --sx:3px; --ex:8px; --sr:4deg; --er:16deg">
-                <rect x="174" y="78" width="26" height="14" rx="7" transform="rotate(-14 187 85)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              <g class="chain-link" style="--d:113ms; --sx:11.3px; --ex:28.7px; --sr:16.0deg; --er:42.0deg">
+                <rect x="222.3" y="66.0" width="14" height="8" rx="4" transform="rotate(-30.7 229.3 70.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
-              <g class="chain-link" style="--d:15ms; --sx:1px; --ex:4px; --sr:-4deg; --er:-12deg">
-                <rect x="154" y="83" width="22" height="12" rx="6" transform="rotate(-6 165 89)" fill="none" stroke="url(#goldOuter)" stroke-width="5"/>
+              <g class="chain-link" style="--d:99ms; --sx:10.2px; --ex:25.8px; --sr:14.5deg; --er:38.0deg">
+                <rect x="214.7" y="72.8" width="11" height="4" rx="2" transform="rotate(-27.8 220.2 74.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:85ms; --sx:9.0px; --ex:23.0px; --sr:13.0deg; --er:34.0deg">
+                <rect x="204.0" y="75.1" width="14" height="8" rx="4" transform="rotate(-25.0 211.0 79.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:7.8px; --ex:20.2px; --sr:11.5deg; --er:30.0deg">
+                <rect x="196.3" y="80.9" width="11" height="4" rx="2" transform="rotate(-22.2 201.8 82.9)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:56ms; --sx:6.7px; --ex:17.3px; --sr:10.0deg; --er:26.0deg">
+                <rect x="185.7" y="82.1" width="14" height="8" rx="4" transform="rotate(-19.3 192.7 86.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:42ms; --sx:5.5px; --ex:14.5px; --sr:8.5deg; --er:22.0deg">
+                <rect x="178.0" y="86.7" width="11" height="4" rx="2" transform="rotate(-16.5 183.5 88.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:28ms; --sx:4.3px; --ex:11.7px; --sr:7.0deg; --er:18.0deg">
+                <rect x="167.3" y="86.5" width="14" height="8" rx="4" transform="rotate(-13.7 174.3 90.5)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
+              </g>
+              <g class="chain-link" style="--d:14ms; --sx:3.2px; --ex:8.8px; --sr:5.5deg; --er:14.0deg">
+                <rect x="159.7" y="89.6" width="11" height="4" rx="2" transform="rotate(-10.8 165.2 91.6)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
+              </g>
+              <g class="chain-link" style="--d:0ms; --sx:2.0px; --ex:6.0px; --sr:4.0deg; --er:10.0deg">
+                <rect x="149.0" y="88.0" width="14" height="8" rx="4" transform="rotate(-8.0 156.0 92.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
               </g>
             </svg>
 
-            <!-- Ornate Golden Padlock Positioned Higher in U-Dip -->
-            <svg class="golden-padlock" viewBox="0 0 64 78">
-              <path class="padlock-shackle" d="M19 35 V20 A13 13 0 0 1 45 20 V35" fill="none" stroke="url(#goldOuter)" stroke-width="7" stroke-linecap="round"/>
-              <rect x="9" y="33" width="46" height="39" rx="10" fill="url(#lockBody)" stroke="#FEF9C3" stroke-width="2"/>
-              <rect x="13" y="37" width="38" height="31" rx="7" fill="none" stroke="#92400E" stroke-opacity="0.35" stroke-width="1.5"/>
-              <circle cx="16" cy="40" r="1.5" fill="#FEF08A"/>
-              <circle cx="48" cy="40" r="1.5" fill="#FEF08A"/>
-              <circle cx="16" cy="65" r="1.5" fill="#FEF08A"/>
-              <circle cx="48" cy="65" r="1.5" fill="#FEF08A"/>
-              <!-- Matching Keyhole -->
-              <circle cx="32" cy="47.5" r="4.8" fill="#451A03"/>
-              <path d="M28.8 50.5 L25.5 62.5 L38.5 62.5 L35.2 50.5 Z" fill="#451A03"/>
+            <!-- Great Gatsby / Jazz Age Art Deco Brass Padlock -->
+            <svg class="golden-padlock" viewBox="0 0 80 96">
+              <!-- Brushed Brass Shackle -->
+              <path class="padlock-shackle" d="M24 41 V24 A16 16 0 0 1 56 24 V41" fill="none" stroke="url(#gatsbyGold)" stroke-width="8" stroke-linecap="round"/>
+              <path class="padlock-shackle" d="M24 41 V24 A16 16 0 0 1 56 24 V41" fill="none" stroke="#FEF9C3" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Shackle Shoulders & Rivets -->
+              <path d="M16 40 H29 V36 C29 33 19 33 19 38 Z" fill="url(#brassBody)" stroke="#4A3506" stroke-width="1"/>
+              <path d="M51 40 H64 V38 C64 33 51 33 51 36 Z" fill="url(#brassBody)" stroke="#4A3506" stroke-width="1"/>
+              <circle cx="24" cy="39" r="2.2" fill="#FEF08A" stroke="#5C4008" stroke-width="0.8"/>
+              <circle cx="56" cy="39" r="2.2" fill="#FEF08A" stroke="#5C4008" stroke-width="0.8"/>
+
+              <!-- Main Rectangular Art Deco Body -->
+              <rect x="13" y="40" width="54" height="48" rx="4" fill="url(#brassBody)" stroke="#4A3506" stroke-width="1.5"/>
+              <!-- Outer Stepped Art Deco Border -->
+              <rect x="16.5" y="43.5" width="47" height="41" rx="2" fill="#3B2A06" fill-opacity="0.28" stroke="#FDE68A" stroke-opacity="0.65" stroke-width="1.2"/>
+
+              <!-- Art Deco Stepped Diamond & Greek-Key Filigree -->
+              <polygon points="40,45 58,64 40,83 22,64" fill="#2A1D03" fill-opacity="0.35" stroke="#FDE68A" stroke-width="1.4"/>
+              <polygon points="40,49 54,64 40,79 26,64" fill="none" stroke="#D4AF37" stroke-width="1"/>
+              <!-- Stepped Deco Corners -->
+              <path d="M19 49 H24 V46 M61 49 H56 V46 M19 79 H24 V82 M61 79 H56 V82" fill="none" stroke="#FDE68A" stroke-opacity="0.75" stroke-width="1.1"/>
+              <!-- Corner Rosettes -->
+              <circle cx="21" cy="48" r="1.4" fill="#FEF08A"/>
+              <circle cx="59" cy="48" r="1.4" fill="#FEF08A"/>
+              <circle cx="21" cy="80" r="1.4" fill="#FEF08A"/>
+              <circle cx="59" cy="80" r="1.4" fill="#FEF08A"/>
+
+              <!-- Matching Logo Keyhole in Center -->
+              <circle cx="40" cy="59" r="5" fill="#1C1202" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="0.8"/>
+              <path d="M36.6 62 L33.2 74.5 L46.8 74.5 L43.4 62 Z" fill="#1C1202" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="0.8"/>
             </svg>
           </div>
         </div>
