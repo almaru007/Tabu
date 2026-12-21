@@ -1254,101 +1254,134 @@
       hyphens: none;
     }
 
-    /* Two Large Bottom Action Buttons (Red X & Green Checkmark) */
+/* Animated Mime Character Stage (shown only on Mime cards) */
+    .mime-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .mime-character {
+      width: 112px;
+      height: 112px;
+      animation: mimeBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes mimeBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .mime-arm-left {
+      transform-origin: 36px 58px;
+      animation: mimeWaveLeft 1.6s ease-in-out infinite;
+    }
+
+    .mime-arm-right {
+      transform-origin: 64px 58px;
+      animation: mimeWaveRight 1.6s ease-in-out infinite;
+    }
+
+    @keyframes mimeWaveLeft {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    @keyframes mimeWaveRight {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    .mime-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+      color: #FB923C;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mime-subnote {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      max-width: 240px;
+      line-height: 1.35;
+    }
+
+    /* Two Large Bottom Action Buttons (Icon-Only Red X & Green Checkmark, No Box) */
     .bottom-actions {
       width: 100%;
       max-width: 540px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 24px;
+      padding: 4px 12px;
       flex-shrink: 0;
     }
 
-    .action-btn-big {
-      height: 64px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 14px;
-      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .action-btn-big {
-        height: 70px;
-        border-radius: 20px;
-      }
-    }
-
-    .action-btn-big:active {
-      transform: scale(0.96);
-    }
-
-    .action-btn-skip {
-      background: linear-gradient(180deg, rgba(244, 63, 94, 0.18) 0%, rgba(225, 29, 72, 0.24) 100%);
-      border: 2px solid rgba(244, 63, 94, 0.65);
-      color: #FB7185;
-      box-shadow: 0 10px 24px -8px rgba(244, 63, 94, 0.35);
-    }
-
-    .action-btn-skip:hover {
-      background: rgba(244, 63, 94, 0.28);
-      border-color: #F43F5E;
-    }
-
-    .action-btn-gotit {
-      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
-      border: 2px solid #34D399;
-      color: #FFFFFF;
-      box-shadow: 0 12px 26px -6px rgba(16, 185, 129, 0.48);
-    }
-
-    .action-btn-gotit:hover {
-      background: linear-gradient(180deg, #059669 0%, #047857 100%);
-    }
-
-    .action-icon-circle {
-      width: 36px;
-      height: 36px;
+    .action-btn-icon-only {
+      position: relative;
+      width: 72px;
+      height: 72px;
       border-radius: 999px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
     }
 
-    .action-btn-skip .action-icon-circle {
-      background: #F43F5E;
-      color: #FFFFFF;
+    .action-btn-icon-only:hover {
+      transform: scale(1.1);
     }
 
-    .action-btn-gotit .action-icon-circle {
-      background: rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
+    .action-btn-icon-only:active {
+      transform: scale(0.88);
     }
 
-    .action-btn-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.1;
+    .action-btn-skip-icon {
+      color: #F43F5E;
+      filter: drop-shadow(0 6px 16px rgba(244, 63, 94, 0.42));
     }
 
-    .action-btn-label {
+    .action-btn-gotit-icon {
+      color: #10B981;
+      filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.45));
+    }
+
+    .btn-delta-float {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, 0);
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      font-size: 1.8rem;
+      pointer-events: none;
+      z-index: 40;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      animation: floatBtnDelta 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .action-btn-pts {
-      font-size: 0.72rem;
-      font-weight: 800;
-      opacity: 0.85;
-      margin-top: 2px;
+    @keyframes floatBtnDelta {
+      0% { opacity: 1; transform: translate(-50%, 4px) scale(0.75); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.25); }
     }
 
     /* Card Entrance & Exit Animations */
@@ -1796,44 +1829,66 @@
             </div>
 
             <ul id="forbidden-list" class="forbidden-list"></ul>
+
+            <!-- Animated Mime Character Stage (shown only for Mime cards) -->
+            <div id="mime-stage" class="mime-stage hidden">
+              <svg class="mime-character" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Beret -->
+                <ellipse cx="52" cy="20" rx="18" ry="7" transform="rotate(-12 52 20)" fill="#1E293B" stroke="#F8FAFC" stroke-width="2"/>
+                <line x1="50" y1="13" x2="52" y2="10" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="50" cy="34" r="14" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
+                <!-- Eyes & Smile -->
+                <circle cx="45" cy="32" r="2" fill="#0F172A"/>
+                <circle cx="55" cy="32" r="2" fill="#0F172A"/>
+                <path d="M45 39 Q50 43 55 39" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <!-- Striped Mime Shirt -->
+                <rect x="36" y="49" width="28" height="30" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+                <line x1="37" y1="56" x2="63" y2="56" stroke="#0F172A" stroke-width="3"/>
+                <line x1="37" y1="63" x2="63" y2="63" stroke="#0F172A" stroke-width="3"/>
+                <line x1="37" y1="70" x2="63" y2="70" stroke="#0F172A" stroke-width="3"/>
+                <!-- Red Scarf -->
+                <path d="M42 49 L50 56 L58 49" fill="#F43F5E"/>
+                <!-- Waving Left Arm & White Glove -->
+                <g class="mime-arm-left">
+                  <path d="M36 55 L18 44" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="16" cy="43" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                </g>
+                <!-- Waving Right Arm & White Glove -->
+                <g class="mime-arm-right">
+                  <path d="M64 55 L82 44" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="84" cy="43" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                </g>
+              </svg>
+              <span id="mime-badge-pill" class="mime-badge-pill">🎭 MIME IT!</span>
+              <p id="mime-subnote" class="mime-subnote">Act it out using only body language — no talking or sounds!</p>
+            </div>
           </div>
         </article>
       </div>
 
-      <!-- BIG BOTTOM ACTION BUTTONS (RED X & GREEN CHECKMARK) -->
+      <!-- ICON-ONLY BOTTOM ACTIONS (RED X & GREEN CHECKMARK, NO BOX) -->
       <div class="bottom-actions">
         <button
           id="btn-skip"
           type="button"
-          class="action-btn-big action-btn-skip"
+          class="action-btn-icon-only action-btn-skip-icon"
           aria-label="Skip card (-1 point)"
         >
-          <span class="action-icon-circle">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </span>
-          <span class="action-btn-text">
-            <span id="btn-skip-label" class="action-btn-label">Skip</span>
-            <span class="action-btn-pts">-1</span>
-          </span>
+          <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="3.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
 
         <button
           id="btn-got-it"
           type="button"
-          class="action-btn-big action-btn-gotit"
+          class="action-btn-icon-only action-btn-gotit-icon"
           aria-label="Got It (+1 point)"
         >
-          <span class="action-icon-circle">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </span>
-          <span class="action-btn-text">
-            <span id="btn-got-it-label" class="action-btn-label">Got It</span>
-            <span class="action-btn-pts">+1</span>
-          </span>
+          <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="3.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </button>
       </div>
     </main>
@@ -1914,7 +1969,9 @@
         teamName: (n) => `Team ${n}`,
         teamTurnToast: (n) => `Team ${n}'s turn!`,
         nextTeamBtn: (n) => `Next Turn: Team ${n} →`,
-        mimeHeader: "No Talking — Act It Out!",
+        mimeHeader: "Mime Card — Silent!",
+        mimeBadge: "🎭 MIME IT!",
+        mimeSubnote: "Act it out using only body language — no talking or sounds!",
         gameFooterHint: 'Tap bottom buttons or swipe card <span class="hint-skip">← Skip</span> / <span class="hint-gotit">Got It →</span>',
         heroTitle: "Choose a Deck to Play",
         heroDesc: "Describe the bold word without saying any of the 5 forbidden clues.",
@@ -1962,7 +2019,9 @@
         teamName: (n) => `Lag ${n}`,
         teamTurnToast: (n) => `Lag ${n} sin tur!`,
         nextTeamBtn: (n) => `Neste tur: Lag ${n} →`,
-        mimeHeader: "Ikke snakk — kun miming!",
+        mimeHeader: "Mimekort — Stille!",
+        mimeBadge: "🎭 MIM DET!",
+        mimeSubnote: "Bruk kun kroppsspråk — ingen ord eller lyder er lov!",
         gameFooterHint: 'Trykk på knappene under eller sveip <span class="hint-skip">← Hopp over</span> / <span class="hint-gotit">Riktig →</span>',
         heroTitle: "Velg en kortstokk",
         heroDesc: "Forklar det uthevede ordet uten å si noen av de 5 forbudte ordene.",
@@ -3557,8 +3616,14 @@
 
       document.getElementById("game-back-label").textContent = strings.categoriesBtn;
       document.getElementById("game-score-label").textContent = strings.scoreLabel;
-      document.getElementById("btn-skip-label").textContent = strings.skipBtn;
-      document.getElementById("btn-got-it-label").textContent = strings.gotItBtn;
+      const skipBtnEl = document.getElementById("btn-skip");
+      const gotItBtnEl = document.getElementById("btn-got-it");
+      if (skipBtnEl) skipBtnEl.setAttribute("aria-label", strings.skipBtn);
+      if (gotItBtnEl) gotItBtnEl.setAttribute("aria-label", strings.gotItBtn);
+      const mimeBadgeEl = document.getElementById("mime-badge-pill");
+      const mimeSubEl = document.getElementById("mime-subnote");
+      if (mimeBadgeEl) mimeBadgeEl.textContent = strings.mimeBadge;
+      if (mimeSubEl) mimeSubEl.textContent = strings.mimeSubnote;
       document.getElementById("forbidden-header-label").textContent = strings.forbiddenHeader;
       document.getElementById("game-footer-hint").innerHTML = strings.gameFooterHint;
       elStampSkip.textContent = strings.stampSkip;
@@ -3792,16 +3857,25 @@
         forbHeader.classList.toggle("mime-title", isMime);
       }
 
+      const mimeStage = document.getElementById("mime-stage");
+      const isMimeCard = card.category === "mime";
       elForbiddenList.innerHTML = "";
-      card.taboo.forEach((word) => {
-        const li = document.createElement("li");
-        li.className = "forbidden-pill";
-        const span = document.createElement("span");
-        span.className = "forbidden-word-text";
-        span.textContent = word;
-        li.appendChild(span);
-        elForbiddenList.appendChild(li);
-      });
+      if (isMimeCard) {
+        elForbiddenList.classList.add("hidden");
+        if (mimeStage) mimeStage.classList.remove("hidden");
+      } else {
+        elForbiddenList.classList.remove("hidden");
+        if (mimeStage) mimeStage.classList.add("hidden");
+        card.taboo.forEach((word) => {
+          const li = document.createElement("li");
+          li.className = "forbidden-pill";
+          const span = document.createElement("span");
+          span.className = "forbidden-word-text";
+          span.textContent = word;
+          li.appendChild(span);
+          elForbiddenList.appendChild(li);
+        });
+      }
 
       fitAllCardTexts();
 
@@ -3819,12 +3893,15 @@
 
     function spawnCardScorePopup(delta) {
       if (delta === 0) return;
-      const pop = document.createElement("span");
-      pop.className = "card-score-float";
-      pop.textContent = delta > 0 ? "+1" : "-1";
-      pop.style.color = delta > 0 ? "#10B981" : "#F43F5E";
-      elTabooCard.appendChild(pop);
-      setTimeout(() => pop.remove(), 560);
+      const targetBtn = document.getElementById(delta > 0 ? "btn-got-it" : "btn-skip");
+      if (targetBtn) {
+        const btnPop = document.createElement("span");
+        btnPop.className = "btn-delta-float";
+        btnPop.textContent = delta > 0 ? "+1" : "-1";
+        btnPop.style.color = delta > 0 ? "#34D399" : "#FB7185";
+        targetBtn.appendChild(btnPop);
+        setTimeout(() => btnPop.remove(), 560);
+      }
     }
 
     function updateScoreUI(delta = 0) {
