@@ -357,10 +357,16 @@
       gap: 22px;
     }
 
+    .home-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
     @media (min-width: 860px) {
       #home-screen {
         padding: 28px 24px;
-        justify-content: center;
         gap: 26px;
       }
     }
@@ -1552,14 +1558,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 0 12px;
-      min-height: 270px;
+      padding: 44px 0 28px;
+      min-height: 310px;
     }
 
     .play-circle-wrap {
       position: relative;
-      width: 224px;
-      height: 224px;
+      width: 226px;
+      height: 226px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1567,8 +1573,8 @@
 
     .play-hero-btn {
       position: relative;
-      width: 214px;
-      height: 214px;
+      width: 216px;
+      height: 216px;
       border-radius: 999px;
       background: radial-gradient(circle at 35% 30%, #34D399 0%, #10B981 48%, #047857 100%);
       border: 4px solid #6EE7B7;
@@ -1579,7 +1585,7 @@
       justify-content: center;
       gap: 6px;
       box-shadow:
-        0 20px 50px -8px rgba(16, 185, 129, 0.65),
+        0 20px 55px -6px rgba(16, 185, 129, 0.7),
         inset 0 6px 14px rgba(255, 255, 255, 0.35),
         inset 0 -10px 18px rgba(0, 0, 0, 0.25);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -1589,7 +1595,7 @@
     .play-hero-btn:hover {
       transform: scale(1.04);
       box-shadow:
-        0 24px 60px -6px rgba(16, 185, 129, 0.8),
+        0 24px 62px -4px rgba(16, 185, 129, 0.85),
         inset 0 6px 14px rgba(255, 255, 255, 0.4);
     }
 
@@ -1614,10 +1620,10 @@
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* Golden Chains & Padlock Overlay */
+    /* Fancier Golden Chains & Padlock Overlay */
     .chains-overlay {
       position: absolute;
-      inset: -14px;
+      inset: -16px;
       pointer-events: none;
       z-index: 20;
     }
@@ -1628,7 +1634,7 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
     }
 
     .golden-padlock {
@@ -1636,13 +1642,12 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -46%);
-      width: 66px;
-      height: 76px;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+      width: 72px;
+      height: 84px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
       transition: transform 0.15s ease;
     }
 
-    /* Idle subtle jiggle */
     .play-circle-wrap:hover .golden-padlock {
       animation: lockRattle 0.35s ease-in-out infinite;
     }
@@ -1653,9 +1658,9 @@
       75% { transform: translate(-50%, -46%) rotate(6deg); }
     }
 
-    /* Unlocking + Falling Apart Sequence */
+    /* Unlocking + Rope-Like Chain Drop */
     .play-circle-wrap.unlocking .play-hero-btn {
-      animation: buttonJiggle 0.32s ease-in-out;
+      animation: buttonJiggle 0.34s ease-in-out;
     }
 
     @keyframes buttonJiggle {
@@ -1667,35 +1672,44 @@
     }
 
     .play-circle-wrap.unlocking .padlock-shackle {
-      transform: translateY(-9px) rotate(-18deg);
-      transform-origin: 20px 30px;
+      transform: translateY(-10px) rotate(-22deg);
+      transform-origin: 20px 34px;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .play-circle-wrap.chains-falling .chain-piece-1 {
-      animation: chainFallLeft 0.62s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+    .chain-link {
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .play-circle-wrap.chains-falling .chain-piece-2 {
-      animation: chainFallRight 0.62s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+    .play-circle-wrap.chains-falling .chain-link {
+      animation: ropeLinkFall 0.62s cubic-bezier(0.45, 0, 0.9, 0.55) forwards;
+      animation-delay: var(--d, 0ms);
     }
 
     .play-circle-wrap.chains-falling .golden-padlock {
-      animation: lockFallDown 0.58s cubic-bezier(0.45, 0, 0.85, 0.6) forwards;
+      animation: lockFallDown 0.56s cubic-bezier(0.45, 0, 0.9, 0.55) forwards;
     }
 
-    @keyframes chainFallLeft {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate(-75px, 340px) rotate(-42deg); opacity: 0; }
-    }
-
-    @keyframes chainFallRight {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate(75px, 350px) rotate(45deg); opacity: 0; }
+    @keyframes ropeLinkFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      30% {
+        transform: translate(var(--sx, 12px), 46px) rotate(var(--sr, 16deg));
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--ex, 24px), 380px) rotate(var(--er, 52deg));
+        opacity: 0;
+      }
     }
 
     @keyframes lockFallDown {
       0% { transform: translate(-50%, -46%) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, 340px) rotate(26deg) scale(0.85); opacity: 0; }
+    }
       100% { transform: translate(-50%, 310px) rotate(28deg) scale(0.85); opacity: 0; }
     }
 
@@ -2057,7 +2071,7 @@
        VIEW 1: HOME SCREEN (CATEGORY PICKER)
        ===================================================================== -->
   <div id="home-screen">
-    <div>
+    <div class="home-inner">
       <!-- Top Bar -->
       <header class="home-header">
         <div class="brand-group">
@@ -2132,61 +2146,102 @@
 
           <!-- Golden Chains & Padlock Overlay -->
           <div class="chains-overlay" aria-hidden="true">
-            <svg class="chain-svg" viewBox="0 0 240 240">
+            <svg class="chain-svg" viewBox="0 0 256 256">
               <defs>
-                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF08A"/>
-                  <stop offset="38%" stop-color="#F59E0B"/>
-                  <stop offset="72%" stop-color="#D97706"/>
+                <linearGradient id="goldOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF9C3"/>
+                  <stop offset="28%" stop-color="#FACC15"/>
+                  <stop offset="65%" stop-color="#D97706"/>
                   <stop offset="100%" stop-color="#FDE047"/>
                 </linearGradient>
-                <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FBBF24"/>
-                  <stop offset="100%" stop-color="#92400E"/>
+                <linearGradient id="goldPin" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#92400E"/>
+                  <stop offset="50%" stop-color="#FEF08A"/>
+                  <stop offset="100%" stop-color="#B45309"/>
+                </linearGradient>
+                <linearGradient id="lockBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="40%" stop-color="#F59E0B"/>
+                  <stop offset="85%" stop-color="#B45309"/>
+                  <stop offset="100%" stop-color="#FBBF24"/>
                 </linearGradient>
               </defs>
 
-              <!-- Diagonal Chain 1 (Top-Left to Bottom-Right) -->
-              <g class="chain-piece-1" stroke="url(#goldGrad)" stroke-width="5.5" fill="none">
-                <rect x="20" y="24" width="26" height="14" rx="7" transform="rotate(45 33 31)"/>
-                <rect x="42" y="46" width="26" height="14" rx="7" transform="rotate(45 55 53)"/>
-                <rect x="64" y="68" width="26" height="14" rx="7" transform="rotate(45 77 75)"/>
-                <rect x="86" y="90" width="26" height="14" rx="7" transform="rotate(45 99 97)"/>
-                <rect x="130" y="134" width="26" height="14" rx="7" transform="rotate(45 143 141)"/>
-                <rect x="152" y="156" width="26" height="14" rx="7" transform="rotate(45 165 163)"/>
-                <rect x="174" y="178" width="26" height="14" rx="7" transform="rotate(45 187 185)"/>
-                <rect x="196" y="200" width="26" height="14" rx="7" transform="rotate(45 209 207)"/>
+              <!-- Chain 1 (Top-Left to Bottom-Right, hugging the circle, staggered rope drop) -->
+              <g class="chain-link" style="--d:160ms; --sx:-10px; --ex:-28px; --sr:-12deg; --er:-38deg">
+                <rect x="36" y="34" width="26" height="14" rx="7" transform="rotate(42 49 41)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:130ms; --sx:-8px; --ex:-22px; --sr:-10deg; --er:-30deg">
+                <rect x="52" y="54" width="18" height="7" rx="3.5" transform="rotate(44 61 57.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:100ms; --sx:-6px; --ex:-16px; --sr:-8deg; --er:-24deg">
+                <rect x="64" y="64" width="26" height="14" rx="7" transform="rotate(45 77 71)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:-4px; --ex:-10px; --sr:-6deg; --er:-18deg">
+                <rect x="82" y="84" width="18" height="7" rx="3.5" transform="rotate(45 91 87.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:35ms; --sx:-2px; --ex:-6px; --sr:4deg; --er:12deg">
+                <rect x="94" y="94" width="26" height="14" rx="7" transform="rotate(45 107 101)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:35ms; --sx:4px; --ex:12px; --sr:8deg; --er:20deg">
+                <rect x="136" y="140" width="26" height="14" rx="7" transform="rotate(45 149 147)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:8px; --ex:18px; --sr:12deg; --er:28deg">
+                <rect x="156" y="160" width="18" height="7" rx="3.5" transform="rotate(45 165 163.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:105ms; --sx:12px; --ex:24px; --sr:16deg; --er:36deg">
+                <rect x="168" y="170" width="26" height="14" rx="7" transform="rotate(44 181 177)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:140ms; --sx:14px; --ex:30px; --sr:18deg; --er:44deg">
+                <rect x="190" y="194" width="26" height="14" rx="7" transform="rotate(42 203 201)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
               </g>
 
-              <!-- Diagonal Chain 2 (Top-Right to Bottom-Left) -->
-              <g class="chain-piece-2" stroke="url(#goldGrad)" stroke-width="5.5" fill="none">
-                <rect x="194" y="24" width="26" height="14" rx="7" transform="rotate(-45 207 31)"/>
-                <rect x="172" y="46" width="26" height="14" rx="7" transform="rotate(-45 185 53)"/>
-                <rect x="150" y="68" width="26" height="14" rx="7" transform="rotate(-45 163 75)"/>
-                <rect x="128" y="90" width="26" height="14" rx="7" transform="rotate(-45 141 97)"/>
-                <rect x="84" y="134" width="26" height="14" rx="7" transform="rotate(-45 97 141)"/>
-                <rect x="62" y="156" width="26" height="14" rx="7" transform="rotate(-45 75 163)"/>
-                <rect x="40" y="178" width="26" height="14" rx="7" transform="rotate(-45 53 185)"/>
-                <rect x="18" y="200" width="26" height="14" rx="7" transform="rotate(-45 31 207)"/>
+              <!-- Chain 2 (Top-Right to Bottom-Left, hugging the circle, staggered rope drop) -->
+              <g class="chain-link" style="--d:160ms; --sx:10px; --ex:28px; --sr:12deg; --er:38deg">
+                <rect x="194" y="34" width="26" height="14" rx="7" transform="rotate(-42 207 41)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:130ms; --sx:8px; --ex:22px; --sr:10deg; --er:30deg">
+                <rect x="186" y="54" width="18" height="7" rx="3.5" transform="rotate(-44 195 57.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:100ms; --sx:6px; --ex:16px; --sr:8deg; --er:24deg">
+                <rect x="166" y="64" width="26" height="14" rx="7" transform="rotate(-45 179 71)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:4px; --ex:10px; --sr:6deg; --er:18deg">
+                <rect x="156" y="84" width="18" height="7" rx="3.5" transform="rotate(-45 165 87.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:35ms; --sx:2px; --ex:6px; --sr:-4deg; --er:-12deg">
+                <rect x="136" y="94" width="26" height="14" rx="7" transform="rotate(-45 149 101)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:35ms; --sx:-4px; --ex:-12px; --sr:-8deg; --er:-20deg">
+                <rect x="94" y="140" width="26" height="14" rx="7" transform="rotate(-45 107 147)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:70ms; --sx:-8px; --ex:-18px; --sr:-12deg; --er:-28deg">
+                <rect x="82" y="160" width="18" height="7" rx="3.5" transform="rotate(-45 91 163.5)" fill="url(#goldPin)" stroke="#78350F" stroke-width="1"/>
+              </g>
+              <g class="chain-link" style="--d:105ms; --sx:-12px; --ex:-24px; --sr:-16deg; --er:-36deg">
+                <rect x="62" y="170" width="26" height="14" rx="7" transform="rotate(-44 75 177)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
+              </g>
+              <g class="chain-link" style="--d:140ms; --sx:-14px; --ex:-30px; --sr:-18deg; --er:-44deg">
+                <rect x="40" y="194" width="26" height="14" rx="7" transform="rotate(-42 53 201)" fill="none" stroke="url(#goldOuter)" stroke-width="5.5"/>
               </g>
             </svg>
 
-            <!-- Golden Padlock in Center -->
-            <svg class="golden-padlock" viewBox="0 0 64 76">
-              <defs>
-                <linearGradient id="lockBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF08A"/>
-                  <stop offset="45%" stop-color="#F59E0B"/>
-                  <stop offset="100%" stop-color="#B45309"/>
-                </linearGradient>
-              </defs>
-              <!-- Shackle -->
-              <path class="padlock-shackle" d="M20 34 V20 A12 12 0 0 1 44 20 V34" fill="none" stroke="#FDE047" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- Ornate Golden Padlock with Matching Logo Keyhole -->
+            <svg class="golden-padlock" viewBox="0 0 64 78">
+              <!-- Thick Shackle with Collars -->
+              <path class="padlock-shackle" d="M19 35 V20 A13 13 0 0 1 45 20 V35" fill="none" stroke="url(#goldOuter)" stroke-width="7" stroke-linecap="round"/>
               <!-- Lock Body -->
-              <rect x="10" y="32" width="44" height="36" rx="9" fill="url(#lockBody)" stroke="#FEF9C3" stroke-width="2"/>
-              <!-- Keyhole -->
-              <circle cx="32" cy="47" r="4.5" fill="#451A03"/>
-              <path d="M30 49 L29 58 L35 58 L34 49 Z" fill="#451A03"/>
+              <rect x="9" y="33" width="46" height="39" rx="10" fill="url(#lockBody)" stroke="#FEF9C3" stroke-width="2"/>
+              <!-- Inner Bevel Frame -->
+              <rect x="13" y="37" width="38" height="31" rx="7" fill="none" stroke="#92400E" stroke-opacity="0.35" stroke-width="1.5"/>
+              <!-- Corner Rivets -->
+              <circle cx="16" cy="40" r="1.5" fill="#FEF08A"/>
+              <circle cx="48" cy="40" r="1.5" fill="#FEF08A"/>
+              <circle cx="16" cy="65" r="1.5" fill="#FEF08A"/>
+              <circle cx="48" cy="65" r="1.5" fill="#FEF08A"/>
+              <!-- Exact Matching Keyhole from TABOO! Logo -->
+              <circle cx="32" cy="47.5" r="4.8" fill="#451A03"/>
+              <path d="M28.8 50.5 L25.5 62.5 L38.5 62.5 L35.2 50.5 Z" fill="#451A03"/>
             </svg>
           </div>
         </div>
