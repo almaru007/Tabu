@@ -681,6 +681,205 @@
       flex-shrink: 0;
     }
 
+    /* Active Mode Summary Bar on Home Screen */
+    .mode-summary-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .mode-summary-btn:hover {
+      border-color: #F43F5E;
+      transform: translateY(-1px);
+    }
+
+    .mode-summary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .mode-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mode-summary-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .mode-summary-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .mode-summary-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .mode-summary-cta {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* VIEW: DEDICATED GAME MODES & SETTINGS SCREEN */
+    #modes-screen {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modes-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .modes-section {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modes-section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .rule-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .rule-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rule-card-btn {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-pill);
+      border: 2px solid var(--border-subtle);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .rule-card-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .rule-card-btn.active-rule-card {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #F59E0B;
+      box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.35);
+    }
+
+    .rule-card-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .rule-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .modes-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modes-pills-row .segmented-pill {
+      width: 100%;
+      display: flex;
+    }
+
+    .modes-pills-row .seg-btn {
+      flex: 1;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .modes-done-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1rem;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #F43F5E, #9333EA);
+      box-shadow: 0 12px 24px -6px rgba(244, 63, 94, 0.45);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .modes-done-btn:active {
+      transform: scale(0.985);
+    }
+
     .home-footer {
       text-align: center;
       font-size: 0.78rem;
@@ -1595,37 +1794,11 @@
         </div>
 
         <div class="controls-cluster">
-          <!-- Duration Selector (60s | 90s | ∞) -->
-          <div class="segmented-pill" role="group" aria-label="Round Duration">
-            <button type="button" data-duration="60" class="seg-btn duration-pill active-dur">60s</button>
-            <button type="button" data-duration="90" class="seg-btn duration-pill">90s</button>
-            <button
-              type="button"
-              data-duration="0"
-              class="seg-btn duration-pill infinity-btn"
-              title="Unlimited Time"
-              aria-label="Unlimited Time"
-            >∞</button>
-          </div>
-
           <!-- Language Toggle (EN | NO) -->
           <div class="segmented-pill" role="group" aria-label="Language Selector">
             <button type="button" data-lang="en" class="seg-btn lang-pill active-lang">EN</button>
             <button type="button" data-lang="no" class="seg-btn lang-pill">NO</button>
           </div>
-
-          <!-- Adult Mode Toggle (18+) -->
-          <button
-            id="adult-mode-btn"
-            type="button"
-            class="adult-toggle-btn"
-            aria-pressed="false"
-            title="Toggle 18+ Adult Mode"
-            aria-label="Toggle 18+ Adult Mode"
-          >
-            <span aria-hidden="true">🔞</span>
-            <span id="adult-mode-label">18+</span>
-          </button>
 
           <!-- Audio Toggle -->
           <button
@@ -1657,37 +1830,17 @@
         <p id="home-hero-desc">Describe the bold word without saying any of the 5 forbidden clues.</p>
       </div>
 
-      <!-- Difficulty & Team Mode Setup Bar -->
-      <div class="setup-bar">
-        <div class="setup-group">
-          <span id="setup-diff-label" class="setup-label">Difficulty</span>
-          <div class="segmented-pill" role="group" aria-label="Difficulty Filter">
-            <button type="button" data-diff="all" class="seg-btn diff-pill active-diff">All</button>
-            <button type="button" data-diff="easy" class="seg-btn diff-pill">Easy</button>
-            <button type="button" data-diff="medium" class="seg-btn diff-pill">Medium</button>
-            <button type="button" data-diff="hard" class="seg-btn diff-pill">Hard</button>
+      <!-- Active Game Mode Summary Banner (Opens Dedicated Modes Screen) -->
+      <button id="open-modes-btn" type="button" class="mode-summary-btn">
+        <div class="mode-summary-left">
+          <div class="mode-summary-icon" aria-hidden="true">🎮</div>
+          <div>
+            <div id="mode-summary-title" class="mode-summary-title">Klassisk Tabu • Solo • 60s</div>
+            <div id="mode-summary-sub" class="mode-summary-sub">Alle vanskelighetsgrader</div>
           </div>
         </div>
-
-        <div class="setup-group">
-          <span id="setup-rule-label" class="setup-label">Rules</span>
-          <div class="segmented-pill" role="group" aria-label="Rule Mode">
-            <button type="button" data-rule="classic" class="seg-btn rule-pill active-rule">Classic</button>
-            <button type="button" data-rule="3word" class="seg-btn rule-pill">3-Word</button>
-            <button type="button" data-rule="bomb" class="seg-btn rule-pill">💣 Bomb</button>
-          </div>
-        </div>
-
-        <div class="setup-group">
-          <span id="setup-team-label" class="setup-label">Teams</span>
-          <div class="segmented-pill" role="group" aria-label="Game Mode">
-            <button type="button" data-teams="1" class="seg-btn team-pill active-team">Solo</button>
-            <button type="button" data-teams="2" class="seg-btn team-pill">2 Teams</button>
-            <button type="button" data-teams="3" class="seg-btn team-pill">3 Teams</button>
-            <button type="button" data-teams="4" class="seg-btn team-pill">4 Teams</button>
-          </div>
-        </div>
-      </div>
+        <span id="mode-summary-cta" class="mode-summary-cta">Endre modus →</span>
+      </button>
 
       <!-- Category Cards Grid -->
       <div id="category-grid" class="category-grid"></div>
@@ -1696,6 +1849,102 @@
     <footer id="home-footer-text" class="home-footer">
       Tap any category to shuffle &amp; start immediately
     </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1B: DEDICATED GAME MODES & SETTINGS SCREEN
+       ===================================================================== -->
+  <div id="modes-screen" class="hidden">
+    <header class="modes-header">
+      <button id="modes-back-btn" type="button" class="back-btn" aria-label="Back">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span id="modes-back-label">Tilbake</span>
+      </button>
+      <h2 id="modes-screen-title" class="modes-title">Spillmodus &amp; Regler</h2>
+      <div style="width: 68px;"></div>
+    </header>
+
+    <!-- 1. Rule Mode Cards -->
+    <section class="modes-section">
+      <h3 id="setup-rule-label" class="modes-section-title">Regler</h3>
+      <div class="rule-cards-grid">
+        <button type="button" data-rule="classic" class="rule-card-btn rule-pill active-rule-card">
+          <span id="rule-classic-title" class="rule-card-title">🎯 Klassisk Tabu</span>
+          <span id="rule-classic-desc" class="rule-card-desc">Forklar ordet uten å si de 5 forbudte ordene.</span>
+        </button>
+        <button type="button" data-rule="3word" class="rule-card-btn rule-pill">
+          <span id="rule-3word-title" class="rule-card-title">⚡ 3-ords Tabu</span>
+          <span id="rule-3word-desc" class="rule-card-desc">Du får kun si maks 3 ord som hint!</span>
+        </button>
+        <button type="button" data-rule="bomb" class="rule-card-btn rule-pill">
+          <span id="rule-bomb-title" class="rule-card-title">💣 Bombe (30–120s)</span>
+          <span id="rule-bomb-desc" class="rule-card-desc">Skjult tid! Send mobilen videre når dere gjetter riktig.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Teams -->
+    <section class="modes-section">
+      <h3 id="setup-team-label" class="modes-section-title">Lag</h3>
+      <div class="modes-pills-row">
+        <div class="segmented-pill" role="group" aria-label="Game Mode">
+          <button type="button" data-teams="1" class="seg-btn team-pill active-team">Solo</button>
+          <button type="button" data-teams="2" class="seg-btn team-pill">2 lag</button>
+          <button type="button" data-teams="3" class="seg-btn team-pill">3 lag</button>
+          <button type="button" data-teams="4" class="seg-btn team-pill">4 lag</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Round Duration -->
+    <section id="modes-duration-section" class="modes-section">
+      <h3 id="setup-dur-label" class="modes-section-title">Tid per runde</h3>
+      <div class="modes-pills-row">
+        <div class="segmented-pill" role="group" aria-label="Round Duration">
+          <button type="button" data-duration="60" class="seg-btn duration-pill active-dur">60s</button>
+          <button type="button" data-duration="90" class="seg-btn duration-pill">90s</button>
+          <button type="button" data-duration="0" class="seg-btn duration-pill infinity-btn" aria-label="Unlimited Time">∞</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Difficulty -->
+    <section class="modes-section">
+      <h3 id="setup-diff-label" class="modes-section-title">Vanskelighetsgrad</h3>
+      <div class="modes-pills-row">
+        <div class="segmented-pill" role="group" aria-label="Difficulty Filter">
+          <button type="button" data-diff="all" class="seg-btn diff-pill active-diff">Alle</button>
+          <button type="button" data-diff="easy" class="seg-btn diff-pill">Lett</button>
+          <button type="button" data-diff="medium" class="seg-btn diff-pill">Middels</button>
+          <button type="button" data-diff="hard" class="seg-btn diff-pill">Vanskelig</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 18+ Adult Mode -->
+    <section class="modes-section" style="flex-direction: row; align-items: center; justify-content: space-between;">
+      <div>
+        <div id="adult-section-title" class="rule-card-title">🔞 18+ Voksenversjon</div>
+        <div id="adult-section-desc" class="rule-card-desc">Legg til 50 drøye festkort</div>
+      </div>
+      <button
+        id="adult-mode-btn"
+        type="button"
+        class="adult-toggle-btn"
+        aria-pressed="false"
+        title="Toggle 18+ Adult Mode"
+        aria-label="Toggle 18+ Adult Mode"
+      >
+        <span aria-hidden="true">🔞</span>
+        <span id="adult-mode-label">AV</span>
+      </button>
+    </section>
+
+    <button id="modes-done-btn" type="button" class="modes-done-btn">
+      ✓ Ferdig — Velg kategori
+    </button>
   </div>
 
   <!-- =====================================================================
@@ -1893,12 +2142,7 @@
       </div>
     </main>
 
-    <!-- Bottom Gesture Hint -->
-    <footer class="game-footer">
-      <p id="game-footer-hint">
-        Tap side buttons or swipe card <span class="hint-skip">← Skip</span> / <span class="hint-gotit">Got It →</span>
-      </p>
-    </footer>
+
   </div>
 
   <!-- =====================================================================
@@ -1955,9 +2199,21 @@
         diffMedium: "Medium",
         diffHard: "Hard",
         ruleLabel: "Rules",
-        ruleClassic: "Classic",
-        rule3Word: "3-Word",
-        ruleBomb: "💣 Bomb",
+        modesTitle: "Game Modes & Rules",
+        modesBack: "Back",
+        modesDone: "✓ Done — Pick a Deck",
+        modesCta: "Change Mode →",
+        durLabel: "Round Timer",
+        adultTitle: "🔞 18+ Adult Deck",
+        adultDesc: "Include 50 spicy late-night cards",
+        adultOn: "ON",
+        adultOff: "OFF",
+        ruleClassicDesc: "Describe the word without saying any of the 5 forbidden words.",
+        rule3WordDesc: "You may only say 3 words total as clues!",
+        ruleBombDesc: "Hidden 30–120s timer! Pass the phone on every 'Got It'.",
+        ruleClassic: "🎯 Classic Taboo",
+        rule3Word: "⚡ 3-Word Taboo",
+        ruleBomb: "💣 Bomb (30–120s)",
         banner3Word: "⚡ 3-WORD TABOO — MAX 3 WORDS!",
         bannerBomb: "💣 PASS ON 'GOT IT' — RANDOM 30–120s!",
         bombTimesUpTitle: "BOOM! 💥",
@@ -2005,9 +2261,21 @@
         diffMedium: "Middels",
         diffHard: "Vanskelig",
         ruleLabel: "Regler",
-        ruleClassic: "Klassisk",
-        rule3Word: "3-ords",
-        ruleBomb: "💣 Bombe",
+        modesTitle: "Spillmodus & Regler",
+        modesBack: "Tilbake",
+        modesDone: "✓ Ferdig — Velg kategori",
+        modesCta: "Endre modus →",
+        durLabel: "Tid per runde",
+        adultTitle: "🔞 18+ Voksenversjon",
+        adultDesc: "Legg til 50 drøye festkort",
+        adultOn: "PÅ",
+        adultOff: "AV",
+        ruleClassicDesc: "Forklar ordet uten å si noen av de 5 forbudte ordene.",
+        rule3WordDesc: "Du får kun si maks 3 ord som hint!",
+        ruleBombDesc: "Skjult 30–120s tid! Send mobilen videre ved 'Riktig'.",
+        ruleClassic: "🎯 Klassisk Tabu",
+        rule3Word: "⚡ 3-ords Tabu",
+        ruleBomb: "💣 Bombe (30–120s)",
         banner3Word: "⚡ 3-ORDS TABU — MAKS 3 ORD!",
         bannerBomb: "💣 SEND VIDERE VED 'RIKTIG' — 30–120s!",
         bombTimesUpTitle: "BOOM! 💥",
@@ -3625,7 +3893,6 @@
       if (mimeBadgeEl) mimeBadgeEl.textContent = strings.mimeBadge;
       if (mimeSubEl) mimeSubEl.textContent = strings.mimeSubnote;
       document.getElementById("forbidden-header-label").textContent = strings.forbiddenHeader;
-      document.getElementById("game-footer-hint").innerHTML = strings.gameFooterHint;
       elStampSkip.textContent = strings.stampSkip;
       elStampGotIt.textContent = strings.stampGotIt;
 
@@ -3644,12 +3911,40 @@
         btn.classList.toggle("active-diff", d === state.difficultyFilter);
       });
 
+      document.getElementById("modes-screen-title").textContent = strings.modesTitle;
+      document.getElementById("modes-back-label").textContent = strings.modesBack;
+      document.getElementById("modes-done-btn").textContent = strings.modesDone;
+      document.getElementById("setup-dur-label").textContent = strings.durLabel;
+      document.getElementById("adult-section-title").textContent = strings.adultTitle;
+      document.getElementById("adult-section-desc").textContent = strings.adultDesc;
+      document.getElementById("adult-mode-label").textContent = state.adultMode ? strings.adultOn : strings.adultOff;
+
       document.getElementById("setup-rule-label").textContent = strings.ruleLabel;
+      document.getElementById("rule-classic-title").textContent = strings.ruleClassic;
+      document.getElementById("rule-classic-desc").textContent = strings.ruleClassicDesc;
+      document.getElementById("rule-3word-title").textContent = strings.rule3Word;
+      document.getElementById("rule-3word-desc").textContent = strings.rule3WordDesc;
+      document.getElementById("rule-bomb-title").textContent = strings.ruleBomb;
+      document.getElementById("rule-bomb-desc").textContent = strings.ruleBombDesc;
       document.querySelectorAll(".rule-pill").forEach((btn) => {
-        const r = btn.dataset.rule;
-        btn.textContent = r === "classic" ? strings.ruleClassic : r === "3word" ? strings.rule3Word : strings.ruleBomb;
-        btn.classList.toggle("active-rule", r === state.ruleMode);
+        btn.classList.toggle("active-rule-card", btn.dataset.rule === state.ruleMode);
       });
+
+      const durSection = document.getElementById("modes-duration-section");
+      if (durSection) {
+        durSection.style.opacity = state.ruleMode === "bomb" ? "0.45" : "1";
+        durSection.style.pointerEvents = state.ruleMode === "bomb" ? "none" : "auto";
+      }
+
+      // Update Home Mode Summary Banner
+      const ruleName = state.ruleMode === "3word" ? strings.rule3Word : state.ruleMode === "bomb" ? strings.ruleBomb : strings.ruleClassic;
+      const teamText = state.teamCount === 1 ? strings.modeSolo : strings.modeTeams(state.teamCount);
+      const timeText = state.ruleMode === "bomb" ? "30–120s" : (state.roundDuration === 0 ? "∞" : `${state.roundDuration}s`);
+      const diffText = state.difficultyFilter === "all" ? strings.diffAll : state.difficultyFilter === "easy" ? strings.diffEasy : state.difficultyFilter === "medium" ? strings.diffMedium : strings.diffHard;
+      const adultTag = state.adultMode ? " • 🔞 18+" : "";
+      document.getElementById("mode-summary-title").textContent = `${ruleName} • ${teamText} • ${timeText}`;
+      document.getElementById("mode-summary-sub").textContent = `${strings.diffLabel}: ${diffText}${adultTag}`;
+      document.getElementById("mode-summary-cta").textContent = strings.modesCta;
 
       document.getElementById("setup-team-label").textContent = strings.modeLabel;
       document.querySelectorAll(".team-pill").forEach((btn) => {
@@ -3685,12 +3980,23 @@
      * 8. VIEW ROUTING & HOME CATEGORY GRID
      * =========================================================================
      */
+    const elModesScreen = document.getElementById("modes-screen");
+
     function showHomeScreen() {
       pauseTimer();
       hideTimesUpModal();
       state.screen = "home";
       elGameScreen.classList.add("hidden");
+      if (elModesScreen) elModesScreen.classList.add("hidden");
       elHomeScreen.classList.remove("hidden");
+    }
+
+    function showModesScreen() {
+      state.screen = "modes";
+      elHomeScreen.classList.add("hidden");
+      if (elModesScreen) elModesScreen.classList.add("hidden");
+      elGameScreen.classList.add("hidden");
+      if (elModesScreen) elModesScreen.classList.remove("hidden");
     }
 
     function launchCategoryGame(categoryId) {
@@ -4230,6 +4536,22 @@
         setRoundDuration(Number(btn.dataset.duration));
         sfx.playClick();
       });
+    });
+
+    // Dedicated Game Modes Screen Navigation
+    document.getElementById("open-modes-btn").addEventListener("click", () => {
+      sfx.init();
+      sfx.playClick();
+      showModesScreen();
+    });
+
+    [document.getElementById("modes-back-btn"), document.getElementById("modes-done-btn")].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener("click", () => {
+          sfx.playClick();
+          showHomeScreen();
+        });
+      }
     });
 
     // Rule Mode Pills (Classic | 3-Word | Bomb)
