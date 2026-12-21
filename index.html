@@ -1445,7 +1445,7 @@
     .forbidden-word-text {
       display: inline-block;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 21px;
       color: var(--text-primary);
       letter-spacing: 0.01em;
       text-align: center;
@@ -1502,10 +1502,10 @@
 
     .mime-subnote {
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-secondary);
-      max-width: 260px;
+      max-width: 280px;
       line-height: 1.35;
     }
 
@@ -3842,11 +3842,11 @@
       const isDesktop = window.innerWidth >= 640;
       fitSingleLineText(elTargetWord, elTargetWordBox, isDesktop ? 40 : 34, 14);
 
-      const clueMax = isDesktop ? 18 : 16;
+      const clueMax = isDesktop ? 24 : 21;
       elForbiddenList.querySelectorAll(".forbidden-pill").forEach((pill) => {
         const span = pill.querySelector(".forbidden-word-text");
         if (span) {
-          fitSingleLineText(span, pill, clueMax, 11);
+          fitSingleLineText(span, pill, clueMax, 13);
         }
       });
     }
