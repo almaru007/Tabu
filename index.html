@@ -1527,6 +1527,58 @@
       text-align: center;
     }
 
+    .mime-emoji-display {
+      font-size: 6.2rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+      animation: mimeMascotFloat 2.4s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .play-hero-btn {
+      width: 100%;
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border: 2px solid #34D399;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: 0 18px 38px -8px rgba(16, 185, 129, 0.5);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .play-hero-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px -8px rgba(16, 185, 129, 0.62);
+    }
+
+    .play-hero-btn:active {
+      transform: scale(0.98);
+    }
+
+    .play-hero-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .play-hero-label {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
     .mime-character {
       width: 168px;
       height: 168px;
@@ -1892,7 +1944,6 @@
           <div class="brand-logo" aria-hidden="true">T!</div>
           <div>
             <h1 class="brand-title">TABOO!</h1>
-            <p id="home-subtitle-count" class="brand-subtitle">148 Party Word Cards</p>
           </div>
         </div>
 
@@ -1927,31 +1978,30 @@
         </div>
       </header>
 
-      <!-- Hero Prompt -->
-      <div class="hero-prompt">
-        <h2 id="home-hero-title">Choose a Deck to Play</h2>
-        <p id="home-hero-desc">Describe the bold word without saying any of the 5 forbidden clues.</p>
-      </div>
-
-      <!-- Active Game Mode Summary Banner (Opens Dedicated Modes Screen) -->
+      <!-- Settings / Regler Button with Rule Book Icon -->
       <button id="open-modes-btn" type="button" class="mode-summary-btn">
         <div class="mode-summary-left">
-          <div class="mode-summary-icon" aria-hidden="true">🎮</div>
+          <div class="mode-summary-icon" aria-hidden="true">📖</div>
           <div>
-            <div id="mode-summary-title" class="mode-summary-title">Klassisk Tabu • Solo • 60s</div>
-            <div id="mode-summary-sub" class="mode-summary-sub">Alle vanskelighetsgrader</div>
+            <div id="mode-summary-title" class="mode-summary-title">Settings</div>
+            <div id="mode-summary-sub" class="mode-summary-sub">Classic Taboo • Solo • 60s</div>
           </div>
         </div>
-        <span id="mode-summary-cta" class="mode-summary-cta">Endre modus →</span>
+        <span id="mode-summary-cta" class="mode-summary-cta">→</span>
       </button>
 
-      <!-- Category Cards Grid -->
-      <div id="category-grid" class="category-grid"></div>
-    </div>
+      <!-- Big Play / Spill Button (Replaces All Categories & Category Grid) -->
+      <button id="home-play-btn" type="button" class="play-hero-btn">
+        <span class="play-hero-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span id="home-play-label" class="play-hero-label">Play</span>
+      </button>
 
-    <footer id="home-footer-text" class="home-footer">
-      Tap any category to shuffle &amp; start immediately
-    </footer>
+      <div id="category-grid" class="hidden"></div>
+    </div>
   </div>
 
   <!-- =====================================================================
@@ -2032,8 +2082,9 @@
       <div id="cat-toggles-grid" class="cat-toggles-grid"></div>
     </section>
 
-    <button id="modes-done-btn" type="button" class="modes-done-btn">
-      ✓ Ferdig — Velg kategori
+    <button id="modes-done-btn" type="button" class="play-hero-btn" style="padding: 16px 20px;">
+      <span class="play-hero-icon" style="width: 38px; height: 38px;" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><path d="M8 5v14l11-7z" /></svg></span>
+      <span id="modes-play-label" class="play-hero-label" style="font-size: 1.25rem;">Spill</span>
     </button>
   </div>
 
@@ -2161,7 +2212,8 @@
 
             <!-- Mime Mascot Stage (shown only for Mime cards) -->
             <div id="mime-stage" class="mime-stage hidden">
-              <img src="mime-mascot.png" class="mime-character" alt="Mime Mascot" />
+              <img id="mime-mascot-img" src="mime-mascot.png" class="mime-character" alt="Mime Mascot" />
+              <div id="mime-emoji-display" class="mime-emoji-display hidden" aria-hidden="true"></div>
               <p id="mime-subnote" class="mime-subnote">På tide å mime!</p>
             </div>
           </div>
@@ -2260,7 +2312,8 @@
         diffMedium: "Medium",
         diffHard: "Hard",
         ruleLabel: "Rules",
-        modesTitle: "Game Modes & Rules",
+        modesTitle: "Settings",
+        playBtn: "Play",
         modesBack: "Back",
         modesDone: "✓ Done — Pick a Deck",
         modesCta: "Change Mode →",
@@ -2324,7 +2377,8 @@
         diffMedium: "Middels",
         diffHard: "Vanskelig",
         ruleLabel: "Regler",
-        modesTitle: "Spillmodus & Regler",
+        modesTitle: "Regler",
+        playBtn: "Spill",
         modesBack: "Tilbake",
         modesDone: "✓ Ferdig — Velg kategori",
         modesCta: "Endre modus →",
@@ -3983,12 +4037,9 @@
         }
       });
 
-      const activeCount = getActiveCards().length;
-      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount(activeCount, isCategoryEnabled("adult"));
-      
-      document.getElementById("home-hero-title").textContent = strings.heroTitle;
-      document.getElementById("home-hero-desc").textContent = strings.heroDesc;
-      document.getElementById("home-footer-text").textContent = strings.footerHint;
+      document.getElementById("home-play-label").textContent = strings.playBtn;
+      const modesPlayLbl = document.getElementById("modes-play-label");
+      if (modesPlayLbl) modesPlayLbl.textContent = strings.playBtn;
 
       document.getElementById("game-back-label").textContent = strings.categoriesBtn;
       document.getElementById("game-score-label").textContent = strings.scoreLabel;
@@ -4021,7 +4072,6 @@
 
       document.getElementById("modes-screen-title").textContent = strings.modesTitle;
       document.getElementById("modes-back-label").textContent = strings.modesBack;
-      document.getElementById("modes-done-btn").textContent = strings.modesDone;
       document.getElementById("setup-dur-label").textContent = strings.durLabel;
       const catsLabelEl = document.getElementById("setup-cats-label");
       if (catsLabelEl) catsLabelEl.textContent = strings.catsLabel;
@@ -4056,9 +4106,9 @@
       const timeText = state.ruleMode === "bomb" ? "30–120s" : (state.roundDuration === 0 ? "∞" : `${state.roundDuration}s`);
       const diffText = state.difficultyFilter === "all" ? strings.diffAll : state.difficultyFilter === "easy" ? strings.diffEasy : state.difficultyFilter === "medium" ? strings.diffMedium : strings.diffHard;
       const adultTag = isCategoryEnabled("adult") ? " • 🔞 18+" : "";
-      document.getElementById("mode-summary-title").textContent = `${ruleName} • ${teamText} • ${timeText}`;
-      document.getElementById("mode-summary-sub").textContent = `${strings.diffLabel}: ${diffText}${adultTag}`;
-      document.getElementById("mode-summary-cta").textContent = strings.modesCta;
+      document.getElementById("mode-summary-title").textContent = strings.modesTitle;
+      document.getElementById("mode-summary-sub").textContent = `${ruleName} • ${teamText} • ${timeText} • ${diffText}${adultTag}`;
+      document.getElementById("mode-summary-cta").textContent = "→";
 
       document.getElementById("setup-team-label").textContent = strings.modeLabel;
       document.querySelectorAll(".team-pill").forEach((btn) => {
@@ -4239,6 +4289,64 @@
       elStampSkip.style.opacity = "0";
     }
 
+    const MIME_EMOJI_RULES = [
+      [/cow|ku\b/i, "🐄"],
+      [/teeth|tenner/i, "🪥"],
+      [/guitar|gitar/i, "🎸"],
+      [/dog|hund/i, "🐕"],
+      [/spaghetti|spagetti/i, "🍝"],
+      [/swim|svømme/i, "🏊"],
+      [/selfie/i, "🤳"],
+      [/egg/i, "🍳"],
+      [/roller coaster|berg-og-dal/i, "🎢"],
+      [/ski/i, "⛷️"],
+      [/ladder|stige/i, "🪜"],
+      [/balloon|ballong/i, "🎈"],
+      [/fish|fiske/i, "🎣"],
+      [/bowl/i, "🎳"],
+      [/sleepwalk|søvne/i, "😴"],
+      [/jar|syltetøy/i, "🫙"],
+      [/window|vindu/i, "🪟"],
+      [/boat|båt|row|ro\b/i, "🚣"],
+      [/diaper|bleie/i, "👶"],
+      [/park/i, "🅿️"],
+      [/onion|løk/i, "🧅"],
+      [/wind|motvind/i, "💨"],
+      [/jeans/i, "👖"],
+      [/juggl|sjongler/i, "🤹"],
+      [/dj/i, "🎧"],
+      [/archery|bueskyting/i, "🏹"],
+      [/treadmill|tredemølle/i, "🏃"],
+      [/surf/i, "🏄"],
+      [/lego/i, "🧱"],
+      [/bomb/i, "💣"],
+      [/golf/i, "⛳"],
+      [/sneak|snike/i, "🤫"],
+      [/box(?:ing|ekamp)/i, "🥊"],
+      [/\bbox\b|boks/i, "📦"],
+      [/cake|kake/i, "🎂"],
+      [/tightrope|line/i, "🤸"],
+      [/mosquito|mygg/i, "🦟"],
+      [/skat|skøyt/i, "⛸️"],
+      [/waiter|servitør/i, "🍽️"],
+      [/haircut|frisør/i, "💇"],
+      [/orchestra|orkester|dirigent/i, "🎻"],
+      [/scuba|dykke/i, "🤿"],
+      [/bull|tyrefekt/i, "🐂"],
+      [/brain freeze|brainfreeze/i, "🥶"],
+      [/cat|katt/i, "🐱"],
+      [/flirt|flørte/i, "😘"],
+      [/astronaut|moon|månen/i, "🧑‍🚀"],
+      [/octopus|blekksprut/i, "🐙"]
+    ];
+
+    function getMimeEmoji(word) {
+      for (const [regex, emoji] of MIME_EMOJI_RULES) {
+        if (regex.test(word)) return emoji;
+      }
+      return null;
+    }
+
     function renderCard(transitionType = "enter") {
       const card = state.deck[state.currentIndex];
       if (!card) return;
@@ -4305,6 +4413,17 @@
       if (isMimeCard) {
         elForbiddenList.classList.add("hidden");
         if (mimeStage) mimeStage.classList.remove("hidden");
+        const mascotImg = document.getElementById("mime-mascot-img");
+        const emojiEl = document.getElementById("mime-emoji-display");
+        const emoji = getMimeEmoji(card.word);
+        if (emoji && emojiEl && mascotImg) {
+          emojiEl.textContent = emoji;
+          emojiEl.classList.remove("hidden");
+          mascotImg.classList.add("hidden");
+        } else if (emojiEl && mascotImg) {
+          emojiEl.classList.add("hidden");
+          mascotImg.classList.remove("hidden");
+        }
       } else {
         elForbiddenList.classList.remove("hidden");
         if (mimeStage) mimeStage.classList.add("hidden");
@@ -4741,13 +4860,21 @@
       showModesScreen();
     });
 
-    [document.getElementById("modes-back-btn"), document.getElementById("modes-done-btn")].forEach((btn) => {
-      if (btn) {
-        btn.addEventListener("click", () => {
-          sfx.playClick();
-          showHomeScreen();
-        });
-      }
+    document.getElementById("home-play-btn").addEventListener("click", () => {
+      sfx.init();
+      sfx.playClick();
+      launchCategoryGame("all");
+    });
+
+    document.getElementById("modes-back-btn").addEventListener("click", () => {
+      sfx.playClick();
+      showHomeScreen();
+    });
+
+    document.getElementById("modes-done-btn").addEventListener("click", () => {
+      sfx.init();
+      sfx.playClick();
+      launchCategoryGame("all");
     });
 
     // Rule Mode Pills (Classic | 3-Word | Bomb)
