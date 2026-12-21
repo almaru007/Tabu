@@ -51,6 +51,179 @@
     }
 
     /* =====================================================================
+       1B. GREAT GATSBY / JAZZ AGE ART DECO THEME (html.gatsby)
+       ===================================================================== */
+    html.gatsby {
+      --bg-page: #090806;
+      --bg-radial-1: rgba(212, 175, 55, 0.14);
+      --bg-radial-2: rgba(180, 130, 30, 0.10);
+      --surface-card: #12100C;
+      --surface-stack: #0D0B08;
+      --surface-pill: #1A1610;
+      --surface-control: #15120D;
+      --surface-hover: #241E14;
+      --border-subtle: rgba(212, 175, 55, 0.34);
+      --border-strong: rgba(245, 208, 97, 0.68);
+      --text-primary: #FDF6E3;
+      --text-secondary: #D4AF37;
+      --text-muted: #9E8232;
+      --shadow-card: 0 24px 52px -10px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(212, 175, 55, 0.55), inset 0 0 0 4px #12100C, inset 0 0 0 5px rgba(212, 175, 55, 0.32);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.55);
+      --radius-card: 10px;
+      --radius-control: 6px;
+      --radius-pill: 6px;
+      --font-display: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+    }
+
+    /* Art Deco Geometric Sunburst & Skyline Pattern Background */
+    html.gatsby body {
+      background-color: #090806;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.16), transparent 58%),
+        repeating-conic-gradient(from 0deg at 50% 120%, rgba(212, 175, 55, 0.035) 0deg 6deg, transparent 6deg 18deg),
+        linear-gradient(180deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Art Deco Double-Line Gold Frame & Corner Accents */
+    html.gatsby .brand-logo {
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2A200B 0%, #7A5A17 50%, #1C1507 100%);
+      border: 2px solid #D4AF37;
+      color: #FEF3C7;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35), inset 0 0 0 2px rgba(254, 243, 199, 0.25);
+    }
+
+    html.gatsby .brand-title {
+      color: #FDE68A;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+    }
+
+    html.gatsby .seg-btn.active-lang,
+    html.gatsby .seg-btn.active-dur,
+    html.gatsby .seg-btn.active-diff,
+    html.gatsby .seg-btn.active-team {
+      background: linear-gradient(135deg, #D4AF37, #9A7214);
+      color: #090806;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+    }
+
+    html.gatsby .mode-summary-btn,
+    html.gatsby .modes-section,
+    html.gatsby .modal-card {
+      border-radius: 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      box-shadow: inset 0 0 0 3px #12100C, inset 0 0 0 4px rgba(212, 175, 55, 0.24), 0 14px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    html.gatsby .mode-summary-icon {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 6px;
+    }
+
+    html.gatsby .mode-summary-cta {
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #FDE68A;
+    }
+
+    html.gatsby .rule-card-btn,
+    html.gatsby .cat-toggle-chip {
+      border-radius: 6px;
+    }
+
+    html.gatsby .rule-card-btn.active-rule-card {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: #FACC15;
+    }
+
+    html.gatsby .cat-toggle-chip.cat-enabled {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    html.gatsby .cat-toggle-chip.cat-enabled .cat-toggle-status {
+      background: #D4AF37;
+      border-color: #D4AF37;
+      color: #090806;
+    }
+
+    /* Gatsby Play Medallion */
+    html.gatsby .play-hero-btn {
+      background: radial-gradient(circle at 35% 30%, #2B210B 0%, #17130A 62%, #0B0905 100%);
+      border: 4px solid #D4AF37;
+      color: #FDE68A;
+      box-shadow:
+        0 20px 58px -6px rgba(212, 175, 55, 0.45),
+        inset 0 0 0 4px #12100C,
+        inset 0 0 0 6px rgba(212, 175, 55, 0.45);
+    }
+
+    html.gatsby .play-hero-label {
+      color: #FEF08A;
+      letter-spacing: 0.12em;
+    }
+
+    /* Gatsby Card Styling */
+    html.gatsby .taboo-card {
+      border: 2px solid #D4AF37;
+    }
+
+    html.gatsby .card-header {
+      background: linear-gradient(135deg, #1E180B 0%, #5B4311 50%, #171208 100%) !important;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.65);
+    }
+
+    html.gatsby .target-word {
+      color: #FEF3C7;
+      letter-spacing: 0.04em;
+    }
+
+    html.gatsby .forbidden-title {
+      color: #D4AF37;
+    }
+
+    html.gatsby .forbidden-pill {
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.06));
+    }
+
+    html.gatsby .action-btn-skip-icon {
+      background: linear-gradient(180deg, #9F1239 0%, #4C0519 100%);
+      border: 2px solid #D4AF37;
+      box-shadow: 0 10px 24px -4px rgba(212, 175, 55, 0.35);
+    }
+
+    html.gatsby .action-btn-gotit-icon {
+      background: linear-gradient(180deg, #D4AF37 0%, #8A6612 100%);
+      border: 2px solid #FEF3C7;
+      color: #090806;
+      box-shadow: 0 10px 24px -4px rgba(212, 175, 55, 0.48);
+    }
+
+    /* Gatsby Skyline Silhouette Accent at Bottom of Home */
+    .gatsby-skyline {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    html.gatsby .gatsby-skyline {
+      display: block;
+    }
+
+    .seg-btn.active-style {
+      background: linear-gradient(135deg, #D4AF37, #9A7214);
+      color: #090806;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+    }
+
+    /* =====================================================================
        2. GLOBAL RESET & BASE LAYOUT
        ===================================================================== */
     *, *::before, *::after {
@@ -2284,6 +2457,13 @@
       </div>
 
       <div id="category-grid" class="hidden"></div>
+
+      <!-- Subtle Art Deco Skyline Accent (Visible in Great Gatsby Mode) -->
+      <svg class="gatsby-skyline" viewBox="0 0 600 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 88 H600 M20 88 V52 H50 V88 M65 88 V35 L80 20 L95 35 V88 M110 88 V45 H145 V88 M165 88 V28 H185 V14 L200 4 L215 14 V28 H235 V88 M255 88 V40 H285 V88 M300 88 V18 L320 6 L340 18 V88 M360 88 V44 H395 V88 M415 88 V26 H445 V12 L460 3 L475 12 V26 H500 V88 M520 88 V48 H555 V88" stroke="#D4AF37" stroke-width="1.5"/>
+        <circle cx="200" cy="24" r="5" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="320" cy="24" r="5" stroke="#D4AF37" stroke-width="1.2"/>
+      </svg>
     </div>
   </div>
 
@@ -2301,6 +2481,17 @@
       <h2 id="modes-screen-title" class="modes-title">Spillmodus &amp; Regler</h2>
       <div style="width: 68px;"></div>
     </header>
+
+    <!-- 0. Visual Style (Modern vs Great Gatsby Art Deco) -->
+    <section class="modes-section">
+      <h3 id="setup-style-label" class="modes-section-title">Stil</h3>
+      <div class="modes-pills-row">
+        <div class="segmented-pill" role="group" aria-label="Visual Style">
+          <button type="button" data-style="modern" class="seg-btn style-pill active-style">✨ Modern</button>
+          <button type="button" data-style="gatsby" class="seg-btn style-pill">🎩 Great Gatsby</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 1. Rule Mode Cards -->
     <section class="modes-section">
@@ -2601,6 +2792,9 @@
         modesDone: "✓ Done — Pick a Deck",
         modesCta: "Change Mode →",
         durLabel: "Round Timer",
+        styleLabel: "Style",
+        styleModern: "✨ Modern",
+        styleGatsby: "🎩 Great Gatsby",
         catsLabel: "Included Categories",
         catMinOneToast: "At least 1 category must stay active!",
         adultTitle: "🔞 18+ Adult Deck",
@@ -2666,6 +2860,9 @@
         modesDone: "✓ Ferdig — Velg kategori",
         modesCta: "Endre modus →",
         durLabel: "Tid per runde",
+        styleLabel: "Stil",
+        styleModern: "✨ Moderne",
+        styleGatsby: "🎩 Great Gatsby",
         catsLabel: "Kategorier som er med",
         catMinOneToast: "Minst 1 kategori må være aktiv!",
         adultTitle: "🔞 18+ Voksenversjon",
@@ -4175,6 +4372,14 @@
       }
     }
 
+    function getSavedStyle() {
+      try {
+        return localStorage.getItem("taboo_style") === "gatsby" ? "gatsby" : "modern";
+      } catch (err) {
+        return "modern";
+      }
+    }
+
     function getSavedDisabledCategories() {
       try {
         const raw = localStorage.getItem("taboo_disabled_cats");
@@ -4205,6 +4410,7 @@
       timerInterval: null,
       isAnimating: false,
       darkMode: true,
+      styleMode: getSavedStyle(),
       disabledCategories: getSavedDisabledCategories(),
       difficultyFilter: "all",
       ruleMode: "classic",
@@ -4361,6 +4567,13 @@
       });
 
       document.getElementById("modes-screen-title").textContent = strings.modesTitle;
+      const styleLbl = document.getElementById("setup-style-label");
+      if (styleLbl) styleLbl.textContent = strings.styleLabel;
+      document.querySelectorAll(".style-pill").forEach((btn) => {
+        const s = btn.dataset.style;
+        btn.textContent = s === "gatsby" ? strings.styleGatsby : strings.styleModern;
+        btn.classList.toggle("active-style", s === state.styleMode);
+      });
       document.getElementById("modes-back-label").textContent = strings.modesBack;
       document.getElementById("setup-dur-label").textContent = strings.durLabel;
       const catsLabelEl = document.getElementById("setup-cats-label");
@@ -5102,6 +5315,7 @@
       } else {
         document.documentElement.classList.remove("dark");
       }
+      document.documentElement.classList.toggle("gatsby", state.styleMode === "gatsby");
       document.querySelectorAll(".theme-icon-display").forEach((el) => {
         el.textContent = state.darkMode ? "☀️" : "🌙";
       });
@@ -5191,6 +5405,22 @@
       sfx.init();
       sfx.playClick();
       launchCategoryGame("all");
+    });
+
+    // Visual Style Pills (Modern | Great Gatsby)
+    document.querySelectorAll(".style-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.init();
+        state.styleMode = btn.dataset.style === "gatsby" ? "gatsby" : "modern";
+        try {
+          localStorage.setItem("taboo_style", state.styleMode);
+        } catch (err) {
+          // Ignore storage errors
+        }
+        applyTheme();
+        applyLanguageUI();
+        sfx.playClick();
+      });
     });
 
     // Rule Mode Pills (Classic | 3-Word | Bomb)
