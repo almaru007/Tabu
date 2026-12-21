@@ -863,6 +863,67 @@
       text-align: center;
     }
 
+    .cat-toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .cat-toggles-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cat-toggle-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-pill);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .cat-toggle-chip.cat-enabled {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: var(--text-primary);
+    }
+
+    .cat-toggle-chip.cat-enabled.cat-adult-chip {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+
+    .cat-toggle-status {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .cat-toggle-chip.cat-enabled .cat-toggle-status {
+      background: #10B981;
+      border-color: #10B981;
+      color: #FFFFFF;
+    }
+
+    .cat-toggle-chip.cat-enabled.cat-adult-chip .cat-toggle-status {
+      background: #E11D48;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
     .modes-done-btn {
       width: 100%;
       padding: 15px 18px;
@@ -1965,23 +2026,10 @@
       </div>
     </section>
 
-    <!-- 5. 18+ Adult Mode -->
-    <section class="modes-section" style="flex-direction: row; align-items: center; justify-content: space-between;">
-      <div>
-        <div id="adult-section-title" class="rule-card-title">🔞 18+ Voksenversjon</div>
-        <div id="adult-section-desc" class="rule-card-desc">Legg til 50 drøye festkort</div>
-      </div>
-      <button
-        id="adult-mode-btn"
-        type="button"
-        class="adult-toggle-btn"
-        aria-pressed="false"
-        title="Toggle 18+ Adult Mode"
-        aria-label="Toggle 18+ Adult Mode"
-      >
-        <span aria-hidden="true">🔞</span>
-        <span id="adult-mode-label">AV</span>
-      </button>
+    <!-- 5. Active Categories (Toggle any category on/off, incl. Mime & 18+) -->
+    <section class="modes-section">
+      <h3 id="setup-cats-label" class="modes-section-title">Kategorier</h3>
+      <div id="cat-toggles-grid" class="cat-toggles-grid"></div>
     </section>
 
     <button id="modes-done-btn" type="button" class="modes-done-btn">
@@ -2217,6 +2265,8 @@
         modesDone: "✓ Done — Pick a Deck",
         modesCta: "Change Mode →",
         durLabel: "Round Timer",
+        catsLabel: "Included Categories",
+        catMinOneToast: "At least 1 category must stay active!",
         adultTitle: "🔞 18+ Adult Deck",
         adultDesc: "Include 50 spicy late-night cards",
         adultOn: "ON",
@@ -2279,6 +2329,8 @@
         modesDone: "✓ Ferdig — Velg kategori",
         modesCta: "Endre modus →",
         durLabel: "Tid per runde",
+        catsLabel: "Kategorier som er med",
+        catMinOneToast: "Minst 1 kategori må være aktiv!",
         adultTitle: "🔞 18+ Voksenversjon",
         adultDesc: "Legg til 50 drøye festkort",
         adultOn: "PÅ",
@@ -3779,11 +3831,17 @@
       }
     }
 
-    function getSavedAdultMode() {
+    function getSavedDisabledCategories() {
       try {
-        return localStorage.getItem("taboo_adult") === "true";
+        const raw = localStorage.getItem("taboo_disabled_cats");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return new Set(parsed);
+        }
+        const legacyAdult = localStorage.getItem("taboo_adult") === "true";
+        return legacyAdult ? new Set() : new Set(["adult"]);
       } catch (err) {
-        return false;
+        return new Set(["adult"]);
       }
     }
 
@@ -3803,7 +3861,7 @@
       timerInterval: null,
       isAnimating: false,
       darkMode: true,
-      adultMode: getSavedAdultMode(),
+      disabledCategories: getSavedDisabledCategories(),
       difficultyFilter: "all",
       ruleMode: "classic",
       cardsSinceWildcard: 0,
@@ -3841,11 +3899,14 @@
     const elModalSkippedValue = document.getElementById("modal-skipped-value");
     const elModalScoreValue = document.getElementById("modal-score-value");
 
+    function isCategoryEnabled(catId) {
+      return !state.disabledCategories.has(catId);
+    }
+
     function getActiveCards() {
-      let cards = TABOO_CARDS_BY_LANG[state.lang] || TABOO_CARDS_BY_LANG.en;
-      if (!state.adultMode) {
-        cards = cards.filter((c) => c.category !== "adult");
-      }
+      let cards = (TABOO_CARDS_BY_LANG[state.lang] || TABOO_CARDS_BY_LANG.en).filter(
+        (c) => isCategoryEnabled(c.category)
+      );
       if (state.difficultyFilter !== "all") {
         cards = cards.filter((c) => c.difficulty === state.difficultyFilter);
       }
@@ -3923,15 +3984,8 @@
       });
 
       const activeCount = getActiveCards().length;
-      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount(activeCount, state.adultMode);
-      const adultBtn = document.getElementById("adult-mode-btn");
-      if (adultBtn) {
-        adultBtn.title = strings.adultTooltip;
-        adultBtn.setAttribute("aria-label", strings.adultTooltip);
-        adultBtn.setAttribute("aria-pressed", state.adultMode ? "true" : "false");
-        adultBtn.classList.toggle("active-adult", state.adultMode);
-        document.getElementById("adult-mode-label").textContent = strings.adultBtn;
-      }
+      document.getElementById("home-subtitle-count").textContent = strings.subtitleCount(activeCount, isCategoryEnabled("adult"));
+      
       document.getElementById("home-hero-title").textContent = strings.heroTitle;
       document.getElementById("home-hero-desc").textContent = strings.heroDesc;
       document.getElementById("home-footer-text").textContent = strings.footerHint;
@@ -3969,9 +4023,9 @@
       document.getElementById("modes-back-label").textContent = strings.modesBack;
       document.getElementById("modes-done-btn").textContent = strings.modesDone;
       document.getElementById("setup-dur-label").textContent = strings.durLabel;
-      document.getElementById("adult-section-title").textContent = strings.adultTitle;
-      document.getElementById("adult-section-desc").textContent = strings.adultDesc;
-      document.getElementById("adult-mode-label").textContent = state.adultMode ? strings.adultOn : strings.adultOff;
+      const catsLabelEl = document.getElementById("setup-cats-label");
+      if (catsLabelEl) catsLabelEl.textContent = strings.catsLabel;
+      renderCategoryToggles();
 
       document.getElementById("setup-rule-label").textContent = strings.ruleLabel;
       document.getElementById("rule-classic-title").textContent = strings.ruleClassic;
@@ -4001,7 +4055,7 @@
       const teamText = state.teamCount === 1 ? strings.modeSolo : strings.modeTeams(state.teamCount);
       const timeText = state.ruleMode === "bomb" ? "30–120s" : (state.roundDuration === 0 ? "∞" : `${state.roundDuration}s`);
       const diffText = state.difficultyFilter === "all" ? strings.diffAll : state.difficultyFilter === "easy" ? strings.diffEasy : state.difficultyFilter === "medium" ? strings.diffMedium : strings.diffHard;
-      const adultTag = state.adultMode ? " • 🔞 18+" : "";
+      const adultTag = isCategoryEnabled("adult") ? " • 🔞 18+" : "";
       document.getElementById("mode-summary-title").textContent = `${ruleName} • ${teamText} • ${timeText}`;
       document.getElementById("mode-summary-sub").textContent = `${strings.diffLabel}: ${diffText}${adultTag}`;
       document.getElementById("mode-summary-cta").textContent = strings.modesCta;
@@ -4090,7 +4144,7 @@
       const strings = t();
 
       CATEGORIES.forEach((cat) => {
-        if (cat.adultOnly && !state.adultMode) return;
+        if (cat.id !== "all" && !isCategoryEnabled(cat.id)) return;
         const count =
           cat.id === "all"
             ? cards.length
@@ -4727,19 +4781,48 @@
       });
     });
 
-    // Adult Mode Toggle (18+)
-    document.getElementById("adult-mode-btn").addEventListener("click", () => {
-      sfx.init();
-      state.adultMode = !state.adultMode;
-      try {
-        localStorage.setItem("taboo_adult", String(state.adultMode));
-      } catch (err) {
-        // Ignore storage errors
-      }
-      applyLanguageUI();
-      renderCategoryGrid();
-      sfx.playClick();
-    });
+    function renderCategoryToggles() {
+      const grid = document.getElementById("cat-toggles-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      const strings = t();
+
+      CATEGORIES.forEach((cat) => {
+        if (cat.id === "all") return;
+        const enabled = isCategoryEnabled(cat.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-toggle-chip ${enabled ? "cat-enabled" : ""} ${cat.id === "adult" ? "cat-adult-chip" : ""}`;
+        btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+        const name = cat.name[state.lang] || cat.name.en;
+        btn.innerHTML = `
+          <span>${cat.icon} ${name}</span>
+          <span class="cat-toggle-status">${enabled ? strings.adultOn : strings.adultOff}</span>
+        `;
+        btn.addEventListener("click", () => {
+          sfx.init();
+          if (enabled) {
+            const activeOtherCount = CATEGORIES.filter((c) => c.id !== "all" && c.id !== cat.id && isCategoryEnabled(c.id)).length;
+            if (activeOtherCount === 0) {
+              triggerToast(strings.catMinOneToast);
+              return;
+            }
+            state.disabledCategories.add(cat.id);
+          } else {
+            state.disabledCategories.delete(cat.id);
+          }
+          try {
+            localStorage.setItem("taboo_disabled_cats", JSON.stringify([...state.disabledCategories]));
+          } catch (err) {
+            // Ignore storage errors
+          }
+          applyLanguageUI();
+          renderCategoryGrid();
+          sfx.playClick();
+        });
+        grid.appendChild(btn);
+      });
+    }
 
     // Theme & Sound Toggles
     document.getElementById("home-theme-btn").addEventListener("click", () => {
