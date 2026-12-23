@@ -457,6 +457,8 @@
     html.gatsby .card-header.grad-science { background: linear-gradient(135deg, #0D2D3E 0%, #1A5E7A 50%, #081E2B 100%) !important; }
     html.gatsby .card-header.grad-hard { background: linear-gradient(135deg, #361327 0%, #701E49 50%, #210B17 100%) !important; }
     html.gatsby .card-header.grad-mime { background: linear-gradient(135deg, #4A2409 0%, #9C4E12 50%, #2C1404 100%) !important; }
+    html.gatsby .card-header.grad-phrases { background: linear-gradient(135deg, #093532 0%, #11665F 50%, #05201E 100%) !important; }
+    html.gatsby .card-header.grad-slogans { background: linear-gradient(135deg, #470E2B 0%, #8E1A55 50%, #2A0719 100%) !important; }
     html.gatsby .card-header.grad-adult { background: linear-gradient(135deg, #4C091B 0%, #991337 50%, #2E0410 100%) !important; }
 
     html.gatsby .target-word {
@@ -559,6 +561,8 @@
     .grad-hard { background: linear-gradient(135deg, #6D28D9 0%, #581C87 52%, #9F1239 100%); }
     .grad-adult { background: linear-gradient(135deg, #E11D48 0%, #BE123C 52%, #881337 100%); }
     .grad-mime { background: linear-gradient(135deg, #F97316 0%, #EA580C 52%, #C2410C 100%); }
+    .grad-phrases { background: linear-gradient(135deg, #14B8A6 0%, #0F766E 52%, #115E59 100%); }
+    .grad-slogans { background: linear-gradient(135deg, #EC4899 0%, #DB2777 52%, #9D174D 100%); }
 
     .accent-everyday { background: rgba(245, 158, 11, 0.14); color: #F59E0B; border-color: rgba(245, 158, 11, 0.28); }
     .accent-popculture { background: rgba(192, 38, 211, 0.14); color: #D946EF; border-color: rgba(192, 38, 211, 0.28); }
@@ -1890,14 +1894,17 @@
 
     .target-word {
       display: inline-block;
+      max-width: 100%;
       font-family: var(--font-display);
       font-weight: 900;
       font-size: 38px;
       line-height: 1.15;
       letter-spacing: -0.02em;
       text-transform: uppercase;
+      text-align: center;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
+      text-wrap: balance;
       hyphens: none;
     }
 
@@ -3552,6 +3559,29 @@
         accentClass: "accent-mime"
       },
       {
+        id: "phrases",
+        name: { en: "Phrases & Sayings", no: "Uttrykk & Ordtak" },
+        subtitle: {
+          en: "Famous idioms, proverbs & expressions",
+          no: "Kjente ordtak, uttrykk og munnhell"
+        },
+        icon: "💬",
+        gradClass: "grad-phrases",
+        accentClass: "accent-food"
+      },
+      {
+        id: "slogans",
+        name: { en: "Famous Slogans", no: "Kjente slagord" },
+        subtitle: {
+          en: "Iconic brand taglines & commercials",
+          no: "Ikoniske slagord fra kjente merkevarer"
+        },
+        icon: "📣",
+        gradClass: "grad-slogans",
+        accentClass: "accent-popculture",
+        enOnly: true
+      },
+      {
         id: "adult",
         name: { en: "18+ Adult Party", no: "18+ Voksenversjon" },
         subtitle: {
@@ -4038,7 +4068,106 @@
         { category: "mime", difficulty: "hard", word: "Slow Motion Running", taboo: ["No talking!", "Lift knees super slowly", "Dramatic hair flip", "Pump arms in slow-mo", "Intense Baywatch face"] },
         { category: "mime", difficulty: "hard", word: "Flirting at a Bar", taboo: ["No talking!", "Lean on bar counter", "Fix hair", "Wink & raise glass", "Get rejected awkwardly"] },
         { category: "mime", difficulty: "hard", word: "Astronaut on the Moon", taboo: ["No talking!", "Put on heavy helmet", "Floaty slow bounces", "Plant a flag", "Wave to Earth"] },
-        { category: "mime", difficulty: "hard", word: "Wrestling an Octopus", taboo: ["No talking!", "Peel tentacles off arms", "Pull one off your face", "Spin around", "Toss it away"] }
+        { category: "mime", difficulty: "hard", word: "Wrestling an Octopus", taboo: ["No talking!", "Peel tentacles off arms", "Pull one off your face", "Spin around", "Toss it away"] },
+
+        // PHRASES & SAYINGS (50 Cards)
+        { category: "phrases", difficulty: "easy", word: "It's raining cats and dogs", taboo: ["Rain", "Storm", "Wet", "Animals", "Pouring"] },
+        { category: "phrases", difficulty: "easy", word: "Piece of cake", taboo: ["Easy", "Simple", "Dessert", "Sweet", "Slice"] },
+        { category: "phrases", difficulty: "easy", word: "Break a leg", taboo: ["Luck", "Stage", "Theater", "Bone", "Fracture"] },
+        { category: "phrases", difficulty: "easy", word: "Better late than never", taboo: ["Time", "Delay", "Slow", "Arrive", "Wait"] },
+        { category: "phrases", difficulty: "easy", word: "Time flies", taboo: ["Fast", "Clock", "Quick", "Hours", "Wing"] },
+        { category: "phrases", difficulty: "easy", word: "Actions speak louder than words", taboo: ["Do", "Talk", "Prove", "Show", "Say"] },
+        { category: "phrases", difficulty: "easy", word: "Home sweet home", taboo: ["House", "Back", "Family", "Return", "Cozy"] },
+        { category: "phrases", difficulty: "easy", word: "Practice makes perfect", taboo: ["Repeat", "Train", "Skill", "Better", "Learn"] },
+        { category: "phrases", difficulty: "easy", word: "Love is blind", taboo: ["Heart", "See", "Partner", "Ignore", "Flaws"] },
+        { category: "phrases", difficulty: "easy", word: "Kill two birds with one stone", taboo: ["Two", "Task", "Rock", "Single", "Efficient"] },
+        { category: "phrases", difficulty: "easy", word: "Cold feet", taboo: ["Nervous", "Wedding", "Scared", "Cancel", "Toes"] },
+        { category: "phrases", difficulty: "easy", word: "Under the weather", taboo: ["Sick", "Ill", "Flu", "Tired", "Rain"] },
+        { category: "phrases", difficulty: "easy", word: "Spill the beans", taboo: ["Secret", "Tell", "Gossip", "Reveal", "Talk"] },
+        { category: "phrases", difficulty: "easy", word: "Hit the sack", taboo: ["Sleep", "Bed", "Tired", "Night", "Pillow"] },
+        { category: "phrases", difficulty: "easy", word: "Cost an arm and a leg", taboo: ["Expensive", "Money", "Price", "Pay", "Body"] },
+        { category: "phrases", difficulty: "easy", word: "Once in a blue moon", taboo: ["Rare", "Seldom", "Sky", "Night", "Time"] },
+        { category: "phrases", difficulty: "easy", word: "Don't judge a book by its cover", taboo: ["Look", "Read", "Appear", "Inside", "Outside"] },
+        { category: "phrases", difficulty: "medium", word: "Bite the bullet", taboo: ["Brave", "Endure", "Pain", "Gun", "Hard"] },
+        { category: "phrases", difficulty: "medium", word: "A blessing in disguise", taboo: ["Good", "Luck", "Bad", "Hidden", "Turn"] },
+        { category: "phrases", difficulty: "medium", word: "The ball is in your court", taboo: ["Turn", "Decide", "Next", "Tennis", "Choice"] },
+        { category: "phrases", difficulty: "medium", word: "Barking up the wrong tree", taboo: ["Dog", "Mistake", "Blame", "Wrong", "Search"] },
+        { category: "phrases", difficulty: "medium", word: "Burn the midnight oil", taboo: ["Late", "Work", "Night", "Study", "Awake"] },
+        { category: "phrases", difficulty: "medium", word: "Beat around the bush", taboo: ["Avoid", "Direct", "Point", "Talk", "Shrub"] },
+        { category: "phrases", difficulty: "medium", word: "Every cloud has a silver lining", taboo: ["Hope", "Bright", "Rain", "Good", "Bad"] },
+        { category: "phrases", difficulty: "medium", word: "When pigs fly", taboo: ["Never", "Impossible", "Animal", "Sky", "Wings"] },
+        { category: "phrases", difficulty: "medium", word: "Let the cat out of the bag", taboo: ["Secret", "Reveal", "Animal", "Surprise", "Tell"] },
+        { category: "phrases", difficulty: "medium", word: "No pain, no gain", taboo: ["Work", "Gym", "Effort", "Hurt", "Reward"] },
+        { category: "phrases", difficulty: "medium", word: "The early bird catches the worm", taboo: ["Morning", "Wake", "First", "Breakfast", "Win"] },
+        { category: "phrases", difficulty: "medium", word: "Bite off more than you can chew", taboo: ["Too Much", "Eat", "Overwhelm", "Mouth", "Big"] },
+        { category: "phrases", difficulty: "medium", word: "Caught between a rock and a hard place", taboo: ["Choice", "Stuck", "Dilemma", "Difficult", "Two"] },
+        { category: "phrases", difficulty: "medium", word: "Don't put all your eggs in one basket", taboo: ["Risk", "Spread", "Safe", "Chicken", "Lose"] },
+        { category: "phrases", difficulty: "medium", word: "Cut corners", taboo: ["Cheap", "Fast", "Skip", "Quality", "Shortcut"] },
+        { category: "phrases", difficulty: "medium", word: "Pull someone's leg", taboo: ["Joke", "Tease", "Trick", "Kid", "Fool"] },
+        { category: "phrases", difficulty: "medium", word: "See eye to eye", taboo: ["Agree", "Same", "Opinion", "Look", "View"] },
+        { category: "phrases", difficulty: "medium", word: "Sit on the fence", taboo: ["Undecided", "Choose", "Side", "Wait", "Neutral"] },
+        { category: "phrases", difficulty: "hard", word: "A penny for your thoughts", taboo: ["Thinking", "Ask", "Mind", "Coin", "Quiet"] },
+        { category: "phrases", difficulty: "hard", word: "Curiosity killed the cat", taboo: ["Ask", "Trouble", "Nosey", "Wonder", "Pet"] },
+        { category: "phrases", difficulty: "hard", word: "Devil's advocate", taboo: ["Argue", "Opposite", "Debate", "Side", "Test"] },
+        { category: "phrases", difficulty: "hard", word: "Cry over spilled milk", taboo: ["Regret", "Past", "Mistake", "Upset", "Dairy"] },
+        { category: "phrases", difficulty: "hard", word: "A bird in the hand is worth two in the bush", taboo: ["Keep", "Safe", "Risk", "Greedy", "Better"] },
+        { category: "phrases", difficulty: "hard", word: "Throw in the towel", taboo: ["Quit", "Give Up", "Surrender", "Boxing", "Lose"] },
+        { category: "phrases", difficulty: "hard", word: "Read between the lines", taboo: ["Hidden", "Meaning", "Subtext", "Imply", "Page"] },
+        { category: "phrases", difficulty: "hard", word: "Jump on the bandwagon", taboo: ["Trend", "Popular", "Join", "Follow", "Crowd"] },
+        { category: "phrases", difficulty: "hard", word: "Take it with a grain of salt", taboo: ["Doubt", "Careful", "Believe", "Literal", "True"] },
+        { category: "phrases", difficulty: "hard", word: "Cross that bridge when we come to it", taboo: ["Future", "Worry", "Later", "Problem", "Plan"] },
+        { category: "phrases", difficulty: "hard", word: "A taste of your own medicine", taboo: ["Revenge", "Same", "Treat", "Doctor", "Karma"] },
+        { category: "phrases", difficulty: "hard", word: "Burn bridges", taboo: ["Destroy", "Relationship", "Return", "Never", "End"] },
+        { category: "phrases", difficulty: "hard", word: "Steal someone's thunder", taboo: ["Attention", "Credit", "Spotlight", "Storm", "Idea"] },
+        { category: "phrases", difficulty: "hard", word: "Through thick and thin", taboo: ["Loyal", "Always", "Good", "Bad", "Together"] },
+        { category: "phrases", difficulty: "hard", word: "A watched pot never boils", taboo: ["Wait", "Impatient", "Water", "Slow", "Cook"] },
+
+        // FAMOUS SLOGANS (45 Cards, English Only)
+        { category: "slogans", difficulty: "easy", word: "I'm Lovin' It", taboo: ["McDonald's", "Burger", "Fries", "Golden Arches", "Fast Food"] },
+        { category: "slogans", difficulty: "easy", word: "Just Do It", taboo: ["Nike", "Swoosh", "Shoes", "Sports", "Run"] },
+        { category: "slogans", difficulty: "easy", word: "Think Different", taboo: ["Apple", "iPhone", "Mac", "Steve Jobs", "Computer"] },
+        { category: "slogans", difficulty: "easy", word: "Have a Break, Have a KitKat", taboo: ["Chocolate", "Wafer", "Snap", "Candy", "Nestle"] },
+        { category: "slogans", difficulty: "easy", word: "Finger Lickin' Good", taboo: ["KFC", "Chicken", "Fried", "Colonel", "Bucket"] },
+        { category: "slogans", difficulty: "easy", word: "Red Bull Gives You Wings", taboo: ["Energy", "Drink", "Can", "Caffeine", "Fly"] },
+        { category: "slogans", difficulty: "easy", word: "Because You're Worth It", taboo: ["L'Oreal", "Makeup", "Hair", "Shampoo", "Beauty"] },
+        { category: "slogans", difficulty: "easy", word: "The Happiest Place on Earth", taboo: ["Disneyland", "Mickey", "Theme Park", "Magic", "Castle"] },
+        { category: "slogans", difficulty: "easy", word: "Taste the Rainbow", taboo: ["Skittles", "Candy", "Fruit", "Colorful", "Sweet"] },
+        { category: "slogans", difficulty: "easy", word: "Snap! Crackle! Pop!", taboo: ["Rice Krispies", "Cereal", "Kellogg's", "Milk", "Breakfast"] },
+        { category: "slogans", difficulty: "easy", word: "Melts in Your Mouth, Not in Your Hands", taboo: ["M&M's", "Chocolate", "Candy", "Shell", "Colors"] },
+        { category: "slogans", difficulty: "easy", word: "Open Happiness", taboo: ["Coca-Cola", "Soda", "Drink", "Bottle", "Red"] },
+        { category: "slogans", difficulty: "easy", word: "Eat Fresh", taboo: ["Subway", "Sandwich", "Bread", "Footlong", "Subs"] },
+        { category: "slogans", difficulty: "easy", word: "Gotta Catch 'Em All", taboo: ["Pokemon", "Pikachu", "Ash", "Ball", "Game"] },
+        { category: "slogans", difficulty: "easy", word: "You're in Good Hands", taboo: ["Allstate", "Insurance", "Car", "Protect", "Safe"] },
+        { category: "slogans", difficulty: "medium", word: "The Best a Man Can Get", taboo: ["Gillette", "Razor", "Shave", "Beard", "Blades"] },
+        { category: "slogans", difficulty: "medium", word: "What's in Your Wallet?", taboo: ["Capital One", "Credit Card", "Bank", "Money", "Cash"] },
+        { category: "slogans", difficulty: "medium", word: "Once You Pop, You Can't Stop", taboo: ["Pringles", "Chips", "Can", "Potato", "Mustache"] },
+        { category: "slogans", difficulty: "medium", word: "Betcha Can't Eat Just One", taboo: ["Lay's", "Potato Chips", "Bag", "Salty", "Snack"] },
+        { category: "slogans", difficulty: "medium", word: "Is It In You?", taboo: ["Gatorade", "Sports Drink", "Sweat", "Electrolytes", "Bottle"] },
+        { category: "slogans", difficulty: "medium", word: "There Are Some Things Money Can't Buy", taboo: ["Mastercard", "Priceless", "Credit Card", "Pay", "Shop"] },
+        { category: "slogans", difficulty: "medium", word: "Save Money. Live Better.", taboo: ["Walmart", "Store", "Shop", "Grocery", "Cheap"] },
+        { category: "slogans", difficulty: "medium", word: "Have It Your Way", taboo: ["Burger King", "Whopper", "Crown", "Fast Food", "Flame"] },
+        { category: "slogans", difficulty: "medium", word: "Can You Hear Me Now?", taboo: ["Verizon", "Phone", "Signal", "Cell", "Network"] },
+        { category: "slogans", difficulty: "medium", word: "A Diamond Is Forever", taboo: ["De Beers", "Ring", "Engagement", "Jewelry", "Wedding"] },
+        { category: "slogans", difficulty: "medium", word: "The Ultimate Driving Machine", taboo: ["BMW", "Car", "German", "Luxury", "Auto"] },
+        { category: "slogans", difficulty: "medium", word: "Impossible Is Nothing", taboo: ["Adidas", "Stripes", "Sneakers", "Sportswear", "German"] },
+        { category: "slogans", difficulty: "medium", word: "The Quicker Picker Upper", taboo: ["Bounty", "Paper Towel", "Spill", "Clean", "Kitchen"] },
+        { category: "slogans", difficulty: "medium", word: "They're Gr-r-reat!", taboo: ["Frosted Flakes", "Tony the Tiger", "Cereal", "Kellogg's", "Breakfast"] },
+        { category: "slogans", difficulty: "medium", word: "America Runs on Dunkin'", taboo: ["Dunkin' Donuts", "Coffee", "Donuts", "Morning", "Pink"] },
+        { category: "slogans", difficulty: "hard", word: "Connecting People", taboo: ["Nokia", "Phone", "Finland", "Mobile", "Ringtone"] },
+        { category: "slogans", difficulty: "hard", word: "Good to the Last Drop", taboo: ["Maxwell House", "Coffee", "Cup", "Roast", "Blue"] },
+        { category: "slogans", difficulty: "hard", word: "Breakfast of Champions", taboo: ["Wheaties", "Cereal", "Orange", "Box", "Athletes"] },
+        { category: "slogans", difficulty: "hard", word: "The King of Beers", taboo: ["Budweiser", "Beer", "Brew", "Clydesdale", "Can"] },
+        { category: "slogans", difficulty: "hard", word: "Built Ford Tough", taboo: ["Ford", "Truck", "F-150", "Car", "Pickup"] },
+        { category: "slogans", difficulty: "hard", word: "Don't Leave Home Without It", taboo: ["American Express", "Amex", "Credit Card", "Travel", "Charge"] },
+        { category: "slogans", difficulty: "hard", word: "Where's the Beef?", taboo: ["Wendy's", "Burger", "Square", "Fast Food", "Commercial"] },
+        { category: "slogans", difficulty: "hard", word: "Like a Good Neighbor", taboo: ["State Farm", "Insurance", "Jake", "Red", "Policy"] },
+        { category: "slogans", difficulty: "hard", word: "The Freshmaker", taboo: ["Mentos", "Mint", "Candy", "Chewy", "Soda"] },
+        { category: "slogans", difficulty: "hard", word: "Think Outside the Bun", taboo: ["Taco Bell", "Taco", "Mexican", "Fast Food", "Chihuahua"] },
+        { category: "slogans", difficulty: "hard", word: "It Keeps Going and Going and Going", taboo: ["Energizer", "Battery", "Bunny", "Pink", "Power"] },
+        { category: "slogans", difficulty: "hard", word: "Expect More. Pay Less.", taboo: ["Target", "Store", "Bullseye", "Red", "Shop"] },
+        { category: "slogans", difficulty: "hard", word: "Vorsprung durch Technik", taboo: ["Audi", "Car", "German", "Four Rings", "Luxury"] },
+        { category: "slogans", difficulty: "hard", word: "Belong Anywhere", taboo: ["Airbnb", "Rent", "House", "Travel", "Stay"] },
+        { category: "slogans", difficulty: "hard", word: "Imagination at Work", taboo: ["General Electric", "GE", "Appliances", "Jet", "Energy"] }
       ],
       no: [
         // 1. HVERDAG & TING (42 Kort)
@@ -4707,7 +4836,59 @@
         { category: "mime", difficulty: "hard", word: "Løpe i sakte film", taboo: ["Ingen prat!", "Løft knærne supersakte", "Dramatisk hårkast", "Pump armene i slow-mo", "Intens Baywatch-mine"] },
         { category: "mime", difficulty: "hard", word: "Flørte i baren", taboo: ["Ingen prat!", "Len deg på bardisken", "Fiks håret", "Blunk og hev glasset", "Bli kleint avvist"] },
         { category: "mime", difficulty: "hard", word: "Astronaut på månen", taboo: ["Ingen prat!", "Ta på tung hjelm", "Svevende sakte hopp", "Plant et flagg", "Vink til jorden"] },
-        { category: "mime", difficulty: "hard", word: "Slåss med en blekksprut", taboo: ["Ingen prat!", "Riv sugekopper av armene", "Dra én av ansiktet", "Snurr rundt", "Kast den bort"] }
+        { category: "mime", difficulty: "hard", word: "Slåss med en blekksprut", taboo: ["Ingen prat!", "Riv sugekopper av armene", "Dra én av ansiktet", "Snurr rundt", "Kast den bort"] },
+
+        // UTTRYKK & ORDTAK (50 Kort)
+        { category: "phrases", difficulty: "easy", word: "Borte bra, hjemme best", taboo: ["Reise", "Hus", "Ferie", "Tilbake", "Trives"] },
+        { category: "phrases", difficulty: "easy", word: "Ingen røyk uten ild", taboo: ["Brann", "Rykte", "Sannhet", "Grunn", "Flamme"] },
+        { category: "phrases", difficulty: "easy", word: "Bedre sent enn aldri", taboo: ["Tid", "Forsinket", "Komme", "Vente", "Sent"] },
+        { category: "phrases", difficulty: "easy", word: "Gresset er grønnere på den andre siden", taboo: ["Plen", "Nabo", "Misunnelig", "Side", "Farge"] },
+        { category: "phrases", difficulty: "easy", word: "Den som ler sist, ler best", taboo: ["Vinner", "Humor", "Morsom", "Slutt", "Smil"] },
+        { category: "phrases", difficulty: "easy", word: "Øvelse gjør mester", taboo: ["Trene", "Gjenta", "Flink", "Lære", "Skill"] },
+        { category: "phrases", difficulty: "easy", word: "Morgenstund har gull i munn", taboo: ["Tidlig", "Våkne", "Dag", "Frokost", "Gull"] },
+        { category: "phrases", difficulty: "easy", word: "Kjærlighet gjør blind", taboo: ["Elsker", "Se", "Feil", "Hjerte", "Forelsket"] },
+        { category: "phrases", difficulty: "easy", word: "To fluer i én smekk", taboo: ["Samtidig", "To", "Oppgave", "Effektiv", "Insekt"] },
+        { category: "phrases", difficulty: "easy", word: "Stille før stormen", taboo: ["Uvær", "Rolig", "Vind", "Vente", "Kaos"] },
+        { category: "phrases", difficulty: "easy", word: "Eplet faller ikke langt fra stammen", taboo: ["Tre", "Foreldre", "Barn", "Lik", "Familie"] },
+        { category: "phrases", difficulty: "easy", word: "Å gå over bekken etter vann", taboo: ["Unødvendig", "Elv", "Drikke", "Omvei", "Tørst"] },
+        { category: "phrases", difficulty: "easy", word: "Hastverk er lastverk", taboo: ["Fort", "Feil", "Stresse", "Tid", "Sakte"] },
+        { category: "phrases", difficulty: "easy", word: "Man høster som man sår", taboo: ["Gård", "Korn", "Konsekvens", "Innsats", "Belønning"] },
+        { category: "phrases", difficulty: "easy", word: "Ikke selg skinnet før bjørnen er skutt", taboo: ["Dyr", "Jakt", "Tidlig", "Sikker", "Feire"] },
+        { category: "phrases", difficulty: "easy", word: "Smaken er som baken", taboo: ["Delt", "Mening", "Ulik", "Liker", "Kropp"] },
+        { category: "phrases", difficulty: "easy", word: "Tomme tønner ramler mest", taboo: ["Bråk", "Snakke", "Høylytt", "Lite", "Innhold"] },
+        { category: "phrases", difficulty: "medium", word: "Ugler i mosen", taboo: ["Fugl", "Skog", "Mistenkelig", "Hemmelig", "Skjult"] },
+        { category: "phrases", difficulty: "medium", word: "Å hoppe etter Wirkola", taboo: ["Skihopp", "Forbilde", "Press", "Vanskelig", "Overgå"] },
+        { category: "phrases", difficulty: "medium", word: "Å ha svin på skogen", taboo: ["Gris", "Hemmelighet", "Skyldig", "Skjule", "Galt"] },
+        { category: "phrases", difficulty: "medium", word: "Å kjøpe katta i sekken", taboo: ["Katt", "Lurt", "Usett", "Betale", "Pose"] },
+        { category: "phrases", difficulty: "medium", word: "Å kaste bensin på bålet", taboo: ["Brann", "Verre", "Krangel", "Sint", "Flamme"] },
+        { category: "phrases", difficulty: "medium", word: "Midt i smørøyet", taboo: ["Grøt", "Perfekt", "Plass", "Sentrum", "Beste"] },
+        { category: "phrases", difficulty: "medium", word: "Å gå som katten rundt den varme grøten", taboo: ["Unngå", "Poeng", "Snakke", "Vente", "Katt"] },
+        { category: "phrases", difficulty: "medium", word: "Å legge hodet i bløt", taboo: ["Tenke", "Gruble", "Idé", "Hjerne", "Løsning"] },
+        { category: "phrases", difficulty: "medium", word: "Å ta tyren ved hornene", taboo: ["Okse", "Modig", "Problem", "Møte", "Starte"] },
+        { category: "phrases", difficulty: "medium", word: "Å slå på stortromma", taboo: ["Feire", "Skryte", "Musikk", "Stor", "Bråk"] },
+        { category: "phrases", difficulty: "medium", word: "Som hånd i hanske", taboo: ["Passe", "Perfekt", "Finger", "Vinter", "Vott"] },
+        { category: "phrases", difficulty: "medium", word: "Det er håp i hengende snøre", taboo: ["Fiske", "Vente", "Sjanse", "Gi opp", "Tråd"] },
+        { category: "phrases", difficulty: "medium", word: "Å se gjennom fingrene med noe", taboo: ["Tilgi", "Ignorere", "Feil", "Hånd", "Streng"] },
+        { category: "phrases", difficulty: "medium", word: "Å sette skapet på plass", taboo: ["Bestemme", "Møbel", "Orden", "Sjef", "Rydde"] },
+        { category: "phrases", difficulty: "medium", word: "Å bite i det sure eplet", taboo: ["Frukt", "Ubehagelig", "Innrømme", "Godta", "Smak"] },
+        { category: "phrases", difficulty: "medium", word: "Å ha bein i nesa", taboo: ["Tøff", "Modig", "Bestemt", "Ansikt", "Skjelett"] },
+        { category: "phrases", difficulty: "medium", word: "Å dra alle over én kam", taboo: ["Hår", "Generalisere", "Lik", "Urettferdig", "Gruppe"] },
+        { category: "phrases", difficulty: "medium", word: "Snakker om sola", taboo: ["Skinner", "Dukke opp", "Person", "Nevne", "Lys"] },
+        { category: "phrases", difficulty: "hard", word: "Den som intet våger, intet vinner", taboo: ["Risiko", "Satse", "Modig", "Tap", "Premie"] },
+        { category: "phrases", difficulty: "hard", word: "Brent barn skyr ilden", taboo: ["Erfaring", "Skadet", "Redd", "Flamme", "Lære"] },
+        { category: "phrases", difficulty: "hard", word: "Mange bekker små gjør en stor å", taboo: ["Vann", "Elv", "Spare", "Sammen", "Liten"] },
+        { category: "phrases", difficulty: "hard", word: "Ulv i fåreklær", taboo: ["Dyr", "Sau", "Skummel", "Falsk", "Forkledning"] },
+        { category: "phrases", difficulty: "hard", word: "Å lese mellom linjene", taboo: ["Skjult", "Mening", "Tekst", "Bok", "Forstå"] },
+        { category: "phrases", difficulty: "hard", word: "Å gjøre en fjær til fem høns", taboo: ["Overdrive", "Fugl", "Kylling", "Liten", "Rykte"] },
+        { category: "phrases", difficulty: "hard", word: "Å male fanden på veggen", taboo: ["Pessimist", "Djevel", "Kunst", "Verst", "Skremme"] },
+        { category: "phrases", difficulty: "hard", word: "Når krybben er tom, bites hestene", taboo: ["Mat", "Penger", "Krangel", "Stall", "Sulten"] },
+        { category: "phrases", difficulty: "hard", word: "Å kaste perler for svin", taboo: ["Gris", "Smykke", "Bortkastet", "Verdifull", "Gi"] },
+        { category: "phrases", difficulty: "hard", word: "Bedre med én fugl i hånden enn ti på taket", taboo: ["Sikker", "Grådig", "Beholde", "Risiko", "Tall"] },
+        { category: "phrases", difficulty: "hard", word: "Å tale for døve ører", taboo: ["Lytte", "Høre", "Ignorere", "Nyttesløst", "Snakke"] },
+        { category: "phrases", difficulty: "hard", word: "Skinn bedrar", taboo: ["Utseende", "Falsk", "Lure", "Overflate", "Ekte"] },
+        { category: "phrases", difficulty: "hard", word: "Liten tue kan velte stort lass", taboo: ["Detalj", "Traktor", "Ødelegge", "Gress", "Uventet"] },
+        { category: "phrases", difficulty: "hard", word: "En svale gjør ingen sommer", taboo: ["Fugl", "Vår", "Varm", "Tegn", "Én"] },
+        { category: "phrases", difficulty: "hard", word: "Å gå over lik", taboo: ["Skruppelløs", "Død", "Mål", "Alt", "Ofre"] }
       ]
     };
 
@@ -5006,10 +5187,53 @@
       el.style.fontSize = `${best}px`;
     }
 
+    function fitTitleText(el, containerEl, maxPx) {
+      if (!el || !containerEl) return;
+      const availableWidth = containerEl.clientWidth - 6;
+      if (availableWidth <= 10) return;
+
+      // Try single-line down to 20px first
+      el.style.whiteSpace = "nowrap";
+      let low = 20;
+      let high = maxPx;
+      let best = 0;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        el.style.fontSize = `${mid}px`;
+        if (el.scrollWidth <= availableWidth) {
+          best = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      if (best >= 20) {
+        el.style.fontSize = `${best}px`;
+        return;
+      }
+
+      // For multi-word phrases & slogans, allow clean 2-line balanced wrap
+      el.style.whiteSpace = "normal";
+      low = 14;
+      high = isFinite(maxPx) ? Math.min(maxPx, 26) : 26;
+      best = 14;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        el.style.fontSize = `${mid}px`;
+        if (el.scrollWidth <= availableWidth && el.scrollHeight <= 82) {
+          best = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      el.style.fontSize = `${best}px`;
+    }
+
     function fitAllCardTexts() {
       if (state.screen !== "game") return;
       const isDesktop = window.innerWidth >= 640;
-      fitSingleLineText(elTargetWord, elTargetWordBox, isDesktop ? 40 : 34, 14);
+      fitTitleText(elTargetWord, elTargetWordBox, isDesktop ? 40 : 34);
 
       const clueMax = isDesktop ? 24 : 21;
       elForbiddenList.querySelectorAll(".forbidden-pill").forEach((pill) => {
@@ -5995,6 +6219,7 @@
 
       CATEGORIES.forEach((cat) => {
         if (cat.id === "all") return;
+        if (cat.enOnly && state.lang !== "en") return;
         const enabled = isCategoryEnabled(cat.id);
         const btn = document.createElement("button");
         btn.type = "button";
