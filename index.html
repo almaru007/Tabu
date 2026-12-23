@@ -244,11 +244,21 @@
     }
 
     .deco-wing {
-      width: 24vw;
-      min-width: 72px;
-      max-width: 310px;
+      width: 26vw;
+      min-width: 76px;
+      max-width: 360px;
       height: 100%;
-      opacity: 0.72;
+      opacity: 0.88;
+    }
+
+    .icon-btn.music-playing {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+
+    html.gatsby .icon-btn.music-playing {
+      border-color: #FDE68A;
+      background: rgba(212, 175, 55, 0.18);
     }
 
     .deco-wing-right {
@@ -2555,7 +2565,7 @@
   </div>
 
   <!-- =====================================================================
-       GRAND ART DECO DOUBLE DOORS (Opens on Play in Gatsby Mode)
+       GRAND ART DECO DOUBLE DOORS (Heavy Brass Linework, Opens on Play)
        ===================================================================== -->
   <div id="gatsby-doors" class="gatsby-doors" aria-hidden="true">
     <!-- Left Door Leaf -->
@@ -2563,104 +2573,137 @@
       <svg class="door-svg" viewBox="0 0 400 900" preserveAspectRatio="none" fill="none">
         <defs>
           <linearGradient id="doorGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.75"/>
-            <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.58"/>
-            <stop offset="100%" stop-color="#78560C" stop-opacity="0.45"/>
+            <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.88"/>
+            <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#78560C" stop-opacity="0.55"/>
           </linearGradient>
         </defs>
-        <!-- Outer Beaded Door Border -->
-        <rect x="20" y="24" width="364" height="852" stroke="url(#doorGold)" stroke-width="2.5"/>
-        <rect x="34" y="38" width="336" height="824" stroke="url(#doorGold)" stroke-width="1.2" stroke-dasharray="3 6"/>
-        <!-- Upper Sunburst Semicircle Half (meets right door at x=400) -->
-        <path d="M400 180 A180 180 0 0 1 220 0" stroke="url(#doorGold)" stroke-width="2.5"/>
-        <path d="M400 150 A150 150 0 0 1 250 0" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 120 A120 120 0 0 1 280 0" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 0 L240 60 M400 0 L260 110 M400 0 L300 145 M400 0 L350 170" stroke="url(#doorGold)" stroke-width="1.2" opacity="0.65"/>
-        <!-- Tall Arched Art Deco Door Panels (Inspired by Ref Image 2) -->
-        <path d="M72 720 V260 A110 110 0 0 1 292 260 V720" stroke="url(#doorGold)" stroke-width="2.4"/>
-        <path d="M92 720 V270 A90 90 0 0 1 272 270 V720" stroke="url(#doorGold)" stroke-width="1.5"/>
-        <path d="M114 720 V282 A68 68 0 0 1 250 282 V720" stroke="url(#doorGold)" stroke-width="1.3"/>
-        <path d="M138 720 V296 A44 44 0 0 1 226 296 V720" stroke="url(#doorGold)" stroke-width="1.2"/>
-        <!-- Fluted Vertical Ribs Inside Arch -->
-        <line x1="160" y1="265" x2="160" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <line x1="182" y1="256" x2="182" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <line x1="204" y1="265" x2="204" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <!-- Center Chevron Door Seam Motifs -->
-        <path class="deco-flow-line" d="M400 260 L320 340 L400 420 L320 500 L400 580 L320 660 L400 740" stroke="#FDE68A" stroke-width="2" opacity="0.6"/>
-        <!-- Lower Sunburst Fan (meets right door at x=400, y=900) -->
-        <path d="M190 900 A210 210 0 0 1 400 690" stroke="url(#doorGold)" stroke-width="2.6"/>
-        <path d="M225 900 A175 175 0 0 1 400 725" stroke="url(#doorGold)" stroke-width="1.6"/>
-        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 900 L210 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="1.3" opacity="0.7"/>
+        <!-- Heavy Stepped Door Frame -->
+        <rect x="16" y="18" width="372" height="864" stroke="url(#doorGold)" stroke-width="6"/>
+        <rect x="32" y="34" width="340" height="832" stroke="url(#doorGold)" stroke-width="2" stroke-dasharray="4 6"/>
+        <!-- Heavy Upper Sunburst Semicircle Half -->
+        <path d="M400 185 A185 185 0 0 1 215 0" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M400 148 A148 148 0 0 1 252 0" stroke="url(#doorGold)" stroke-width="3"/>
+        <path d="M400 112 A112 112 0 0 1 288 0" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <path d="M400 0 L235 65 M400 0 L260 115 M400 0 L300 150 M400 0 L350 175" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.7"/>
+        <!-- Heavy Concentric Arched Door Panels -->
+        <path d="M68 725 V258 A114 114 0 0 1 296 258 V725" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M90 725 V268 A92 92 0 0 1 274 268 V725" stroke="url(#doorGold)" stroke-width="3.2"/>
+        <path d="M114 725 V282 A68 68 0 0 1 250 282 V725" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M140 725 V298 A42 42 0 0 1 224 298 V725" stroke="url(#doorGold)" stroke-width="2"/>
+        <line x1="162" y1="264" x2="162" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <line x1="182" y1="256" x2="182" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <line x1="202" y1="264" x2="202" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <!-- Bold Center Chevron Door Seam -->
+        <path class="deco-flow-line" d="M400 250 L312 340 L400 430 L312 520 L400 610 L312 700 L400 790" stroke="#FDE68A" stroke-width="4.5" opacity="0.75"/>
+        <!-- Heavy Lower Sunburst Fan -->
+        <path d="M185 900 A215 215 0 0 1 400 685" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M222 900 A178 178 0 0 1 400 722" stroke="url(#doorGold)" stroke-width="3.2"/>
+        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M400 900 L205 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="2.4" opacity="0.75"/>
       </svg>
     </div>
 
     <!-- Right Door Leaf (Mirrored) -->
     <div class="gatsby-door-leaf gatsby-door-right">
       <svg class="door-svg" viewBox="0 0 400 900" preserveAspectRatio="none" fill="none">
-        <rect x="20" y="24" width="364" height="852" stroke="url(#doorGold)" stroke-width="2.5"/>
-        <rect x="34" y="38" width="336" height="824" stroke="url(#doorGold)" stroke-width="1.2" stroke-dasharray="3 6"/>
-        <path d="M400 180 A180 180 0 0 1 220 0" stroke="url(#doorGold)" stroke-width="2.5"/>
-        <path d="M400 150 A150 150 0 0 1 250 0" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 120 A120 120 0 0 1 280 0" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 0 L240 60 M400 0 L260 110 M400 0 L300 145 M400 0 L350 170" stroke="url(#doorGold)" stroke-width="1.2" opacity="0.65"/>
-        <path d="M72 720 V260 A110 110 0 0 1 292 260 V720" stroke="url(#doorGold)" stroke-width="2.4"/>
-        <path d="M92 720 V270 A90 90 0 0 1 272 270 V720" stroke="url(#doorGold)" stroke-width="1.5"/>
-        <path d="M114 720 V282 A68 68 0 0 1 250 282 V720" stroke="url(#doorGold)" stroke-width="1.3"/>
-        <path d="M138 720 V296 A44 44 0 0 1 226 296 V720" stroke="url(#doorGold)" stroke-width="1.2"/>
-        <line x1="160" y1="265" x2="160" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <line x1="182" y1="256" x2="182" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <line x1="204" y1="265" x2="204" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
-        <path class="deco-flow-line" d="M400 260 L320 340 L400 420 L320 500 L400 580 L320 660 L400 740" stroke="#FDE68A" stroke-width="2" opacity="0.6"/>
-        <path d="M190 900 A210 210 0 0 1 400 690" stroke="url(#doorGold)" stroke-width="2.6"/>
-        <path d="M225 900 A175 175 0 0 1 400 725" stroke="url(#doorGold)" stroke-width="1.6"/>
-        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="1.4"/>
-        <path d="M400 900 L210 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="1.3" opacity="0.7"/>
+        <rect x="16" y="18" width="372" height="864" stroke="url(#doorGold)" stroke-width="6"/>
+        <rect x="32" y="34" width="340" height="832" stroke="url(#doorGold)" stroke-width="2" stroke-dasharray="4 6"/>
+        <path d="M400 185 A185 185 0 0 1 215 0" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M400 148 A148 148 0 0 1 252 0" stroke="url(#doorGold)" stroke-width="3"/>
+        <path d="M400 112 A112 112 0 0 1 288 0" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <path d="M400 0 L235 65 M400 0 L260 115 M400 0 L300 150 M400 0 L350 175" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.7"/>
+        <path d="M68 725 V258 A114 114 0 0 1 296 258 V725" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M90 725 V268 A92 92 0 0 1 274 268 V725" stroke="url(#doorGold)" stroke-width="3.2"/>
+        <path d="M114 725 V282 A68 68 0 0 1 250 282 V725" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M140 725 V298 A42 42 0 0 1 224 298 V725" stroke="url(#doorGold)" stroke-width="2"/>
+        <line x1="162" y1="264" x2="162" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <line x1="182" y1="256" x2="182" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <line x1="202" y1="264" x2="202" y2="715" stroke="url(#doorGold)" stroke-width="2.2" opacity="0.65"/>
+        <path class="deco-flow-line" d="M400 250 L312 340 L400 430 L312 520 L400 610 L312 700 L400 790" stroke="#FDE68A" stroke-width="4.5" opacity="0.75"/>
+        <path d="M185 900 A215 215 0 0 1 400 685" stroke="url(#doorGold)" stroke-width="6"/>
+        <path d="M222 900 A178 178 0 0 1 400 722" stroke="url(#doorGold)" stroke-width="3.2"/>
+        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M400 900 L205 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="2.4" opacity="0.75"/>
       </svg>
     </div>
   </div>
 
   <!-- =====================================================================
-       MIRRORED MOVING GOLDEN GEOMETRY FLANKING TABOO CARDS (Game Screen)
+       HEAVY-WEIGHT MIRRORED ART DECO WINGS FLANKING TABOO CARDS
+       (Inspired by Grand Brass & Obsidian Geometric Panels)
        ===================================================================== -->
   <div id="gatsby-game-wings" class="gatsby-game-wings" aria-hidden="true">
-    <!-- Left Geometric Wing -->
-    <svg class="deco-wing deco-wing-left" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
+    <!-- Left Heavy Architectural Wing -->
+    <svg class="deco-wing deco-wing-left" viewBox="0 0 260 900" preserveAspectRatio="none" fill="none">
       <defs>
-        <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.85"/>
-          <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.65"/>
-          <stop offset="100%" stop-color="#92400E" stop-opacity="0.3"/>
+        <linearGradient id="wingBrassHeavy" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FEF3C7"/>
+          <stop offset="35%" stop-color="#D4AF37"/>
+          <stop offset="70%" stop-color="#8A6612"/>
+          <stop offset="100%" stop-color="#FDE68A"/>
+        </linearGradient>
+        <linearGradient id="wingPanelFill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.38"/>
+          <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#78560C" stop-opacity="0.36"/>
         </linearGradient>
       </defs>
-      <!-- Vertical Fluted Side Columns -->
-      <line x1="18" y1="0" x2="18" y2="900" stroke="url(#wingGold)" stroke-width="2"/>
-      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.6"/>
-      <line x1="42" y1="0" x2="42" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.4"/>
-      <!-- Moving Flowing Diagonal & Chevron Art Deco Rays (Inspired by Ref Image 3 & 4) -->
-      <path class="wing-stream-1" d="M0 120 L150 270 L60 360 L190 450 L60 540 L150 630 L0 780" stroke="#FDE68A" stroke-width="2.4"/>
-      <path class="wing-stream-2" d="M0 60 L185 245 L90 340 L210 450 L90 560 L185 655 L0 840" stroke="#D4AF37" stroke-width="1.6"/>
-      <path class="wing-stream-1" d="M24 0 L120 140 L24 280 M24 620 L120 760 L24 900" stroke="#FACC15" stroke-width="1.5" opacity="0.7"/>
-      <!-- Glowing Geometric Diamond Anchors -->
+
+      <!-- Heavy Vertical Brass Pillars & Fluted Louvers -->
+      <line x1="14" y1="0" x2="14" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="10"/>
+      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="5"/>
+      <line x1="42" y1="0" x2="42" y2="900" stroke="#D4AF37" stroke-width="2" opacity="0.65"/>
+      <line x1="52" y1="0" x2="52" y2="900" stroke="#D4AF37" stroke-width="1.5" opacity="0.45"/>
+      <line x1="195" y1="0" x2="195" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="4" opacity="0.6"/>
+
+      <!-- Bold Filled Gold Chevron Wedges (Upper & Lower) -->
+      <polygon points="14,60 195,210 195,255 14,105" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <polygon points="14,840 195,690 195,645 14,795" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+
+      <!-- Giant Central Stepped Diamond & Inner Obsidian Cutout -->
+      <polygon points="96,340 196,450 96,560 -4,450" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="8"/>
+      <polygon points="96,374 164,450 96,526 28,450" fill="#0A0906" stroke="#FDE68A" stroke-width="5"/>
+      <polygon points="96,404 136,450 96,496 56,450" fill="url(#wingPanelFill)" stroke="#D4AF37" stroke-width="3"/>
+
+      <!-- Side Secondary Chevron Triangles (Top & Bottom) -->
+      <polygon points="210,190 258,240 210,290" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <polygon points="210,610 258,660 210,710" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+
+      <!-- Heavy Animated Flowing Gold Streams Gliding Along the Beams -->
+      <path class="wing-stream-1" d="M14 40 L205 205 L105 310 L235 450 L105 590 L205 695 L14 860" stroke="#FEF3C7" stroke-width="6"/>
+      <path class="wing-stream-2" d="M36 0 L170 155 L46 285 L180 450 L46 615 L170 745 L36 900" stroke="#F59E0B" stroke-width="4"/>
+      <path class="wing-stream-1" d="M195 0 V900" stroke="#FDE68A" stroke-width="3.5" opacity="0.75"/>
+
+      <!-- Glowing Heavy Diamond Nodes -->
       <g class="wing-node-glow">
-        <polygon points="90,270 112,292 90,314 68,292" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
-        <polygon points="145,450 172,450 145,478 118,450" fill="#12100B" stroke="#FDE68A" stroke-width="2.2" transform="rotate(45 145 450)"/>
-        <polygon points="90,586 112,608 90,630 68,608" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+        <polygon points="150,240 172,262 150,284 128,262" fill="#12100B" stroke="#FEF3C7" stroke-width="4"/>
+        <polygon points="96,426 118,450 96,474 74,450" fill="#FDE68A"/>
+        <polygon points="150,616 172,638 150,660 128,638" fill="#12100B" stroke="#FEF3C7" stroke-width="4"/>
       </g>
     </svg>
 
-    <!-- Right Geometric Wing (Exact Mirror of Left) -->
-    <svg class="deco-wing deco-wing-right" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
-      <line x1="18" y1="0" x2="18" y2="900" stroke="url(#wingGold)" stroke-width="2"/>
-      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.6"/>
-      <line x1="42" y1="0" x2="42" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.4"/>
-      <path class="wing-stream-1" d="M0 120 L150 270 L60 360 L190 450 L60 540 L150 630 L0 780" stroke="#FDE68A" stroke-width="2.4"/>
-      <path class="wing-stream-2" d="M0 60 L185 245 L90 340 L210 450 L90 560 L185 655 L0 840" stroke="#D4AF37" stroke-width="1.6"/>
-      <path class="wing-stream-1" d="M24 0 L120 140 L24 280 M24 620 L120 760 L24 900" stroke="#FACC15" stroke-width="1.5" opacity="0.7"/>
+    <!-- Right Heavy Architectural Wing (Exact Geometric Mirror) -->
+    <svg class="deco-wing deco-wing-right" viewBox="0 0 260 900" preserveAspectRatio="none" fill="none">
+      <line x1="14" y1="0" x2="14" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="10"/>
+      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="5"/>
+      <line x1="42" y1="0" x2="42" y2="900" stroke="#D4AF37" stroke-width="2" opacity="0.65"/>
+      <line x1="52" y1="0" x2="52" y2="900" stroke="#D4AF37" stroke-width="1.5" opacity="0.45"/>
+      <line x1="195" y1="0" x2="195" y2="900" stroke="url(#wingBrassHeavy)" stroke-width="4" opacity="0.6"/>
+      <polygon points="14,60 195,210 195,255 14,105" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <polygon points="14,840 195,690 195,645 14,795" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <polygon points="96,340 196,450 96,560 -4,450" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="8"/>
+      <polygon points="96,374 164,450 96,526 28,450" fill="#0A0906" stroke="#FDE68A" stroke-width="5"/>
+      <polygon points="96,404 136,450 96,496 56,450" fill="url(#wingPanelFill)" stroke="#D4AF37" stroke-width="3"/>
+      <polygon points="210,190 258,240 210,290" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <polygon points="210,610 258,660 210,710" fill="url(#wingPanelFill)" stroke="url(#wingBrassHeavy)" stroke-width="4"/>
+      <path class="wing-stream-1" d="M14 40 L205 205 L105 310 L235 450 L105 590 L205 695 L14 860" stroke="#FEF3C7" stroke-width="6"/>
+      <path class="wing-stream-2" d="M36 0 L170 155 L46 285 L180 450 L46 615 L170 745 L36 900" stroke="#F59E0B" stroke-width="4"/>
+      <path class="wing-stream-1" d="M195 0 V900" stroke="#FDE68A" stroke-width="3.5" opacity="0.75"/>
       <g class="wing-node-glow">
-        <polygon points="90,270 112,292 90,314 68,292" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
-        <polygon points="145,450 172,450 145,478 118,450" fill="#12100B" stroke="#FDE68A" stroke-width="2.2" transform="rotate(45 145 450)"/>
-        <polygon points="90,586 112,608 90,630 68,608" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+        <polygon points="150,240 172,262 150,284 128,262" fill="#12100B" stroke="#FEF3C7" stroke-width="4"/>
+        <polygon points="96,426 118,450 96,474 74,450" fill="#FDE68A"/>
+        <polygon points="150,616 172,638 150,660 128,638" fill="#12100B" stroke="#FEF3C7" stroke-width="4"/>
       </g>
     </svg>
   </div>
@@ -2693,6 +2736,17 @@
             <button type="button" data-lang="en" class="seg-btn lang-pill active-lang">EN</button>
             <button type="button" data-lang="no" class="seg-btn lang-pill">NO</button>
           </div>
+
+          <!-- Background Music Toggle -->
+          <button
+            id="home-music-btn"
+            type="button"
+            class="icon-btn"
+            title="Toggle Soundtrack Music"
+            aria-label="Toggle Soundtrack Music"
+          >
+            <span id="music-icon-display">🎵</span>
+          </button>
 
           <!-- Audio Toggle -->
           <button
@@ -3215,6 +3269,8 @@
       </div>
     </div>
   </div>
+
+  <audio id="bg-music" src="gatsby-theme.m4a" loop preload="auto"></audio>
 
   <script>
     /**
@@ -4858,6 +4914,7 @@
       isAnimating: false,
       darkMode: true,
       styleMode: getSavedStyle(),
+      musicEnabled: true,
       disabledCategories: getSavedDisabledCategories(),
       difficultyFilter: "all",
       ruleMode: "classic",
@@ -5113,6 +5170,7 @@
       if (elModesScreen) elModesScreen.classList.add("hidden");
       elHomeScreen.classList.remove("hidden", "doors-fading");
       syncGatsbyStageLayers();
+      syncBgMusic();
     }
 
     function showModesScreen() {
@@ -5122,6 +5180,7 @@
       elGameScreen.classList.add("hidden");
       if (elModesScreen) elModesScreen.classList.remove("hidden");
       syncGatsbyStageLayers();
+      syncBgMusic();
     }
 
     function launchCategoryGame(categoryId) {
@@ -5140,6 +5199,7 @@
       elHomeScreen.classList.add("hidden");
       elGameScreen.classList.remove("hidden");
       syncGatsbyStageLayers();
+      syncBgMusic();
 
       renderCard("enter");
       requestAnimationFrame(fitAllCardTexts);
@@ -5977,13 +6037,33 @@
       sfx.playClick();
     });
 
+    document.getElementById("home-music-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      sfx.init();
+      state.musicEnabled = !state.musicEnabled;
+      if (state.musicEnabled && !sfx.enabled) {
+        sfx.enabled = true;
+        updateSoundIcons();
+      }
+      syncBgMusic();
+      sfx.playClick();
+    });
+
     [document.getElementById("home-sound-btn"), document.getElementById("game-sound-btn")].forEach((btn) => {
       btn.addEventListener("click", () => {
         sfx.enabled = !sfx.enabled;
         updateSoundIcons();
+        syncBgMusic();
         if (sfx.enabled) sfx.playClick();
       });
     });
+
+    // Mobile & browser autoplay unlock: start Home soundtrack on first tap anywhere
+    document.addEventListener("pointerdown", () => {
+      if (state.screen !== "game" && state.musicEnabled && sfx.enabled && elBgMusic && elBgMusic.paused) {
+        syncBgMusic();
+      }
+    }, { passive: true });
 
     // Navigation & Timer Controls
     document.getElementById("back-to-home-btn").addEventListener("click", () => {
@@ -6146,6 +6226,33 @@
      * 12. INITIALIZATION
      * =========================================================================
      */
+    const elBgMusic = document.getElementById("bg-music");
+    if (elBgMusic) elBgMusic.volume = 0.35;
+
+    function updateMusicUI() {
+      const btn = document.getElementById("home-music-btn");
+      const icon = document.getElementById("music-icon-display");
+      const active = state.musicEnabled && sfx.enabled;
+      if (icon) icon.textContent = active ? "🎵" : "🔇";
+      if (btn) btn.classList.toggle("music-playing", active && elBgMusic && !elBgMusic.paused);
+    }
+
+    function syncBgMusic() {
+      if (!elBgMusic) return;
+      const shouldPlay = state.musicEnabled && sfx.enabled && state.screen !== "game";
+      if (shouldPlay) {
+        const p = elBgMusic.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => updateMusicUI()).catch(() => updateMusicUI());
+        } else {
+          updateMusicUI();
+        }
+      } else {
+        elBgMusic.pause();
+        updateMusicUI();
+      }
+    }
+
     function syncGatsbyStageLayers() {
       const doors = document.getElementById("gatsby-doors");
       const wings = document.getElementById("gatsby-game-wings");
