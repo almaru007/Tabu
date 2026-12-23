@@ -109,7 +109,11 @@
     /* Ensure app views sit cleanly above the Gatsby backdrop */
     #home-screen, #modes-screen, #game-screen {
       position: relative;
-      z-index: 2;
+      z-index: 5;
+    }
+    #home-screen.doors-fading {
+      opacity: 0;
+      transition: opacity 0.45s ease;
     }
 
     #gatsby-dust-canvas {
@@ -157,33 +161,128 @@
     .deco-corner-bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
     .deco-corner-br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
 
-    /* Multi-Layered Chrysler Metropolis Skyline */
-    .gatsby-skyline-wrap {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 22vh;
-      min-height: 130px;
-      max-height: 220px;
-      opacity: 0.52;
+    /* Grand Art Deco Double Doors (Gatsby Home Backdrop + Opening Reveal) */
+    .gatsby-doors {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
       pointer-events: none;
+      overflow: hidden;
     }
 
-    .gatsby-skyline-svg {
+    html.gatsby .gatsby-doors.doors-visible {
+      display: flex;
+    }
+
+    .gatsby-door-leaf {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      background: linear-gradient(180deg, #100D08 0%, #090805 55%, #120E08 100%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+      will-change: transform;
+    }
+
+    .gatsby-door-left {
+      border-right: 2px solid rgba(230, 198, 103, 0.72);
+      box-shadow: inset -12px 0 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .gatsby-door-right {
+      border-left: 2px solid rgba(230, 198, 103, 0.72);
+      box-shadow: inset 12px 0 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .gatsby-doors.doors-opening {
+      z-index: 25;
+    }
+
+    .gatsby-doors.doors-open .gatsby-door-left {
+      transform: translateX(-105%);
+    }
+
+    .gatsby-doors.doors-open .gatsby-door-right {
+      transform: translateX(105%);
+    }
+
+    .door-svg {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    @keyframes windowTwinkle {
-      0%, 100% { opacity: 0.22; }
-      50% { opacity: 0.92; }
+    .gatsby-door-right .door-svg {
+      transform: scaleX(-1);
     }
 
-    .win-twinkle-1 { animation: windowTwinkle 3.4s ease-in-out infinite; }
-    .win-twinkle-2 { animation: windowTwinkle 4.6s ease-in-out 1.1s infinite; }
-    .win-twinkle-3 { animation: windowTwinkle 5.2s ease-in-out 2.3s infinite; }
+    /* Animated shimmer on door linework */
+    @keyframes decoFlowSlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -120; }
+    }
+
+    .deco-flow-line {
+      stroke-dasharray: 28 12;
+      animation: decoFlowSlow 9s linear infinite;
+    }
+
+    /* Geometrically Mirrored Moving Golden Lines Flanking Taboo Cards */
+    .gatsby-game-wings {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html.gatsby .gatsby-game-wings.wings-visible {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    .deco-wing {
+      width: 24vw;
+      min-width: 72px;
+      max-width: 310px;
+      height: 100%;
+      opacity: 0.72;
+    }
+
+    .deco-wing-right {
+      transform: scaleX(-1);
+    }
+
+    @keyframes wingPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes wingStream {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -160; }
+    }
+
+    @keyframes wingStreamRev {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 160; }
+    }
+
+    .wing-stream-1 {
+      stroke-dasharray: 48 16;
+      animation: wingStream 5.5s linear infinite;
+    }
+
+    .wing-stream-2 {
+      stroke-dasharray: 26 14;
+      animation: wingStreamRev 7s linear infinite;
+    }
+
+    .wing-node-glow {
+      animation: wingPulse 3.2s ease-in-out infinite;
+    }
 
     /* Logo & Title in Gatsby Mode (Original rounded font + warm gold lustre) */
     html.gatsby .brand-logo {
@@ -2453,45 +2552,117 @@
       </svg>
     </div>
 
-    <!-- 3-Layer Chrysler Metropolis Art Deco Skyline -->
-    <div class="gatsby-skyline-wrap">
-      <svg class="gatsby-skyline-svg" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" fill="none">
-        <!-- Horizon Sunburst Aura -->
-        <circle cx="600" cy="220" r="240" fill="rgba(212,175,55,0.08)"/>
-        <!-- Back Layer Silhouette Towers -->
-        <path d="M0 220 V135 H55 V95 H85 V70 L100 50 L115 70 V95 H145 V220 M190 220 V85 H255 V220 M310 220 V65 H355 V40 L375 20 L395 40 V65 H440 V220 M510 220 V90 H575 V220 M625 220 V82 H690 V220 M760 220 V60 H805 V35 L825 16 L845 35 V60 H890 V220 M950 220 V88 H1015 V220 M1055 220 V98 H1100 V65 L1120 46 L1140 65 V98 H1200 V220" fill="#151109" stroke="rgba(212,175,55,0.28)" stroke-width="1.2"/>
+  </div>
 
-        <!-- Mid Layer Stepped Art Deco Skyscrapers with Chevron Spires -->
-        <path d="M35 220 V120 H95 V90 H130 V220 M240 220 V102 H275 V72 L305 46 L335 72 V102 H370 V220 M450 220 V110 H520 V220 M545 220 V75 H575 V45 H590 V18 L600 4 L610 18 V45 H625 V75 H655 V220 M680 220 V112 H750 V220 M830 220 V104 H865 V74 L895 48 L925 74 V104 H960 V220 M1045 220 V124 H1160 V220" fill="#0F0C07" stroke="rgba(212,175,55,0.52)" stroke-width="1.5"/>
-
-        <!-- Architectural Chevron & Fluted Lines on Central Chrysler Tower (x=600) -->
-        <path d="M565 220 V85 M580 220 V55 M600 220 V22 M620 220 V55 M635 220 V85" stroke="rgba(212,175,55,0.35)" stroke-width="1.3"/>
-        <path d="M560 115 L600 85 L640 115 M560 140 L600 110 L640 140 M560 165 L600 135 L640 165" stroke="rgba(230,198,103,0.45)" stroke-width="1.3"/>
-
-        <!-- Fluted Side Facades -->
-        <path d="M265 220 V105 M285 220 V82 M305 220 V55 M325 220 V82 M345 220 V105" stroke="rgba(212,175,55,0.3)" stroke-width="1.2"/>
-        <path d="M855 220 V107 M875 220 V84 M895 220 V57 M915 220 V84 M935 220 V107" stroke="rgba(212,175,55,0.3)" stroke-width="1.2"/>
-
-        <!-- Twinkling Art Deco Window Lights -->
-        <g fill="#FDE68A">
-          <rect class="win-twinkle-1" x="290" y="120" width="6" height="10"/>
-          <rect class="win-twinkle-2" x="314" y="120" width="6" height="10"/>
-          <rect class="win-twinkle-3" x="290" y="145" width="6" height="10"/>
-          <rect class="win-twinkle-1" x="314" y="168" width="6" height="10"/>
-          <rect class="win-twinkle-2" x="586" y="125" width="7" height="12"/>
-          <rect class="win-twinkle-1" x="607" y="125" width="7" height="12"/>
-          <rect class="win-twinkle-3" x="586" y="152" width="7" height="12"/>
-          <rect class="win-twinkle-2" x="607" y="176" width="7" height="12"/>
-          <rect class="win-twinkle-1" x="880" y="124" width="6" height="10"/>
-          <rect class="win-twinkle-3" x="904" y="124" width="6" height="10"/>
-          <rect class="win-twinkle-2" x="880" y="150" width="6" height="10"/>
-          <rect class="win-twinkle-1" x="1080" y="145" width="6" height="10"/>
-          <rect class="win-twinkle-2" x="95" y="140" width="6" height="10"/>
-          <rect class="win-twinkle-3" x="475" y="138" width="6" height="10"/>
-          <rect class="win-twinkle-1" x="710" y="142" width="6" height="10"/>
-        </g>
+  <!-- =====================================================================
+       GRAND ART DECO DOUBLE DOORS (Opens on Play in Gatsby Mode)
+       ===================================================================== -->
+  <div id="gatsby-doors" class="gatsby-doors" aria-hidden="true">
+    <!-- Left Door Leaf -->
+    <div class="gatsby-door-leaf gatsby-door-left">
+      <svg class="door-svg" viewBox="0 0 400 900" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="doorGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.75"/>
+            <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#78560C" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer Beaded Door Border -->
+        <rect x="20" y="24" width="364" height="852" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <rect x="34" y="38" width="336" height="824" stroke="url(#doorGold)" stroke-width="1.2" stroke-dasharray="3 6"/>
+        <!-- Upper Sunburst Semicircle Half (meets right door at x=400) -->
+        <path d="M400 180 A180 180 0 0 1 220 0" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <path d="M400 150 A150 150 0 0 1 250 0" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 120 A120 120 0 0 1 280 0" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 0 L240 60 M400 0 L260 110 M400 0 L300 145 M400 0 L350 170" stroke="url(#doorGold)" stroke-width="1.2" opacity="0.65"/>
+        <!-- Tall Arched Art Deco Door Panels (Inspired by Ref Image 2) -->
+        <path d="M72 720 V260 A110 110 0 0 1 292 260 V720" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M92 720 V270 A90 90 0 0 1 272 270 V720" stroke="url(#doorGold)" stroke-width="1.5"/>
+        <path d="M114 720 V282 A68 68 0 0 1 250 282 V720" stroke="url(#doorGold)" stroke-width="1.3"/>
+        <path d="M138 720 V296 A44 44 0 0 1 226 296 V720" stroke="url(#doorGold)" stroke-width="1.2"/>
+        <!-- Fluted Vertical Ribs Inside Arch -->
+        <line x1="160" y1="265" x2="160" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <line x1="182" y1="256" x2="182" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <line x1="204" y1="265" x2="204" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <!-- Center Chevron Door Seam Motifs -->
+        <path class="deco-flow-line" d="M400 260 L320 340 L400 420 L320 500 L400 580 L320 660 L400 740" stroke="#FDE68A" stroke-width="2" opacity="0.6"/>
+        <!-- Lower Sunburst Fan (meets right door at x=400, y=900) -->
+        <path d="M190 900 A210 210 0 0 1 400 690" stroke="url(#doorGold)" stroke-width="2.6"/>
+        <path d="M225 900 A175 175 0 0 1 400 725" stroke="url(#doorGold)" stroke-width="1.6"/>
+        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 900 L210 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="1.3" opacity="0.7"/>
       </svg>
     </div>
+
+    <!-- Right Door Leaf (Mirrored) -->
+    <div class="gatsby-door-leaf gatsby-door-right">
+      <svg class="door-svg" viewBox="0 0 400 900" preserveAspectRatio="none" fill="none">
+        <rect x="20" y="24" width="364" height="852" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <rect x="34" y="38" width="336" height="824" stroke="url(#doorGold)" stroke-width="1.2" stroke-dasharray="3 6"/>
+        <path d="M400 180 A180 180 0 0 1 220 0" stroke="url(#doorGold)" stroke-width="2.5"/>
+        <path d="M400 150 A150 150 0 0 1 250 0" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 120 A120 120 0 0 1 280 0" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 0 L240 60 M400 0 L260 110 M400 0 L300 145 M400 0 L350 170" stroke="url(#doorGold)" stroke-width="1.2" opacity="0.65"/>
+        <path d="M72 720 V260 A110 110 0 0 1 292 260 V720" stroke="url(#doorGold)" stroke-width="2.4"/>
+        <path d="M92 720 V270 A90 90 0 0 1 272 270 V720" stroke="url(#doorGold)" stroke-width="1.5"/>
+        <path d="M114 720 V282 A68 68 0 0 1 250 282 V720" stroke="url(#doorGold)" stroke-width="1.3"/>
+        <path d="M138 720 V296 A44 44 0 0 1 226 296 V720" stroke="url(#doorGold)" stroke-width="1.2"/>
+        <line x1="160" y1="265" x2="160" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <line x1="182" y1="256" x2="182" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <line x1="204" y1="265" x2="204" y2="710" stroke="url(#doorGold)" stroke-width="1.1" opacity="0.6"/>
+        <path class="deco-flow-line" d="M400 260 L320 340 L400 420 L320 500 L400 580 L320 660 L400 740" stroke="#FDE68A" stroke-width="2" opacity="0.6"/>
+        <path d="M190 900 A210 210 0 0 1 400 690" stroke="url(#doorGold)" stroke-width="2.6"/>
+        <path d="M225 900 A175 175 0 0 1 400 725" stroke="url(#doorGold)" stroke-width="1.6"/>
+        <path d="M260 900 A140 140 0 0 1 400 760" stroke="url(#doorGold)" stroke-width="1.4"/>
+        <path d="M400 900 L210 830 M400 900 L240 770 M400 900 L295 725 M400 900 L345 700" stroke="url(#doorGold)" stroke-width="1.3" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MIRRORED MOVING GOLDEN GEOMETRY FLANKING TABOO CARDS (Game Screen)
+       ===================================================================== -->
+  <div id="gatsby-game-wings" class="gatsby-game-wings" aria-hidden="true">
+    <!-- Left Geometric Wing -->
+    <svg class="deco-wing deco-wing-left" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="wingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.85"/>
+          <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#92400E" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+      <!-- Vertical Fluted Side Columns -->
+      <line x1="18" y1="0" x2="18" y2="900" stroke="url(#wingGold)" stroke-width="2"/>
+      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.6"/>
+      <line x1="42" y1="0" x2="42" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.4"/>
+      <!-- Moving Flowing Diagonal & Chevron Art Deco Rays (Inspired by Ref Image 3 & 4) -->
+      <path class="wing-stream-1" d="M0 120 L150 270 L60 360 L190 450 L60 540 L150 630 L0 780" stroke="#FDE68A" stroke-width="2.4"/>
+      <path class="wing-stream-2" d="M0 60 L185 245 L90 340 L210 450 L90 560 L185 655 L0 840" stroke="#D4AF37" stroke-width="1.6"/>
+      <path class="wing-stream-1" d="M24 0 L120 140 L24 280 M24 620 L120 760 L24 900" stroke="#FACC15" stroke-width="1.5" opacity="0.7"/>
+      <!-- Glowing Geometric Diamond Anchors -->
+      <g class="wing-node-glow">
+        <polygon points="90,270 112,292 90,314 68,292" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+        <polygon points="145,450 172,450 145,478 118,450" fill="#12100B" stroke="#FDE68A" stroke-width="2.2" transform="rotate(45 145 450)"/>
+        <polygon points="90,586 112,608 90,630 68,608" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <!-- Right Geometric Wing (Exact Mirror of Left) -->
+    <svg class="deco-wing deco-wing-right" viewBox="0 0 220 900" preserveAspectRatio="none" fill="none">
+      <line x1="18" y1="0" x2="18" y2="900" stroke="url(#wingGold)" stroke-width="2"/>
+      <line x1="30" y1="0" x2="30" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.6"/>
+      <line x1="42" y1="0" x2="42" y2="900" stroke="url(#wingGold)" stroke-width="1.2" opacity="0.4"/>
+      <path class="wing-stream-1" d="M0 120 L150 270 L60 360 L190 450 L60 540 L150 630 L0 780" stroke="#FDE68A" stroke-width="2.4"/>
+      <path class="wing-stream-2" d="M0 60 L185 245 L90 340 L210 450 L90 560 L185 655 L0 840" stroke="#D4AF37" stroke-width="1.6"/>
+      <path class="wing-stream-1" d="M24 0 L120 140 L24 280 M24 620 L120 760 L24 900" stroke="#FACC15" stroke-width="1.5" opacity="0.7"/>
+      <g class="wing-node-glow">
+        <polygon points="90,270 112,292 90,314 68,292" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+        <polygon points="145,450 172,450 145,478 118,450" fill="#12100B" stroke="#FDE68A" stroke-width="2.2" transform="rotate(45 145 450)"/>
+        <polygon points="90,586 112,608 90,630 68,608" fill="#12100B" stroke="#FDE68A" stroke-width="2"/>
+      </g>
+    </svg>
   </div>
 
   <!-- =====================================================================
@@ -2739,12 +2910,7 @@
 
       <div id="category-grid" class="hidden"></div>
 
-      <!-- Subtle Art Deco Skyline Accent (Visible in Great Gatsby Mode) -->
-      <svg class="gatsby-skyline" viewBox="0 0 600 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M0 88 H600 M20 88 V52 H50 V88 M65 88 V35 L80 20 L95 35 V88 M110 88 V45 H145 V88 M165 88 V28 H185 V14 L200 4 L215 14 V28 H235 V88 M255 88 V40 H285 V88 M300 88 V18 L320 6 L340 18 V88 M360 88 V44 H395 V88 M415 88 V26 H445 V12 L460 3 L475 12 V26 H500 V88 M520 88 V48 H555 V88" stroke="#D4AF37" stroke-width="1.5"/>
-        <circle cx="200" cy="24" r="5" stroke="#D4AF37" stroke-width="1.2"/>
-        <circle cx="320" cy="24" r="5" stroke="#D4AF37" stroke-width="1.2"/>
-      </svg>
+
     </div>
   </div>
 
@@ -4945,7 +5111,8 @@
       state.screen = "home";
       elGameScreen.classList.add("hidden");
       if (elModesScreen) elModesScreen.classList.add("hidden");
-      elHomeScreen.classList.remove("hidden");
+      elHomeScreen.classList.remove("hidden", "doors-fading");
+      syncGatsbyStageLayers();
     }
 
     function showModesScreen() {
@@ -4954,6 +5121,7 @@
       if (elModesScreen) elModesScreen.classList.add("hidden");
       elGameScreen.classList.add("hidden");
       if (elModesScreen) elModesScreen.classList.remove("hidden");
+      syncGatsbyStageLayers();
     }
 
     function launchCategoryGame(categoryId) {
@@ -4971,6 +5139,7 @@
 
       elHomeScreen.classList.add("hidden");
       elGameScreen.classList.remove("hidden");
+      syncGatsbyStageLayers();
 
       renderCard("enter");
       requestAnimationFrame(fitAllCardTexts);
@@ -5598,6 +5767,7 @@
       }
       document.documentElement.classList.toggle("gatsby", state.styleMode === "gatsby");
       syncGatsbyDustLoop();
+      syncGatsbyStageLayers();
       document.querySelectorAll(".theme-icon-display").forEach((el) => {
         el.textContent = state.darkMode ? "☀️" : "🌙";
       });
@@ -5662,6 +5832,9 @@
       sfx.playUnlock();
 
       const wrap = document.getElementById("play-circle-wrap");
+      const doors = document.getElementById("gatsby-doors");
+      const isGatsby = state.styleMode === "gatsby";
+
       if (!wrap) {
         launchCategoryGame("all");
         return;
@@ -5672,10 +5845,28 @@
         wrap.classList.add("chains-falling");
       }, 210);
 
-      setTimeout(() => {
-        resetPlayChains();
-        launchCategoryGame("all");
-      }, 760);
+      if (isGatsby && doors) {
+        // Put doors above the incoming Game Screen, hide Home, mount Game underneath, and part the doors open!
+        setTimeout(() => {
+          doors.classList.add("doors-visible", "doors-opening");
+          launchCategoryGame("all");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              doors.classList.add("doors-open");
+            });
+          });
+        }, 620);
+
+        setTimeout(() => {
+          doors.classList.remove("doors-visible", "doors-opening", "doors-open");
+          resetPlayChains();
+        }, 1520);
+      } else {
+        setTimeout(() => {
+          resetPlayChains();
+          launchCategoryGame("all");
+        }, 760);
+      }
     });
 
     document.getElementById("modes-back-btn").addEventListener("click", () => {
@@ -5955,6 +6146,25 @@
      * 12. INITIALIZATION
      * =========================================================================
      */
+    function syncGatsbyStageLayers() {
+      const doors = document.getElementById("gatsby-doors");
+      const wings = document.getElementById("gatsby-game-wings");
+      const isGatsby = state.styleMode === "gatsby";
+      if (doors) {
+        if (!isGatsby) {
+          doors.classList.remove("doors-visible", "doors-opening", "doors-open");
+        } else if (state.screen === "home") {
+          doors.classList.add("doors-visible");
+          doors.classList.remove("doors-opening", "doors-open");
+        } else if (state.screen === "modes") {
+          doors.classList.remove("doors-visible", "doors-opening", "doors-open");
+        }
+      }
+      if (wings) {
+        wings.classList.toggle("wings-visible", isGatsby && state.screen === "game");
+      }
+    }
+
     let dustRafId = null;
     function syncGatsbyDustLoop() {
       const canvas = document.getElementById("gatsby-dust-canvas");
