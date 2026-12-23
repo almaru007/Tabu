@@ -54,172 +54,344 @@
        1B. GREAT GATSBY / JAZZ AGE ART DECO THEME (html.gatsby)
        ===================================================================== */
     html.gatsby {
-      --bg-page: #090806;
-      --bg-radial-1: rgba(212, 175, 55, 0.14);
-      --bg-radial-2: rgba(180, 130, 30, 0.10);
-      --surface-card: #12100C;
-      --surface-stack: #0D0B08;
-      --surface-pill: #1A1610;
-      --surface-control: #15120D;
-      --surface-hover: #241E14;
-      --border-subtle: rgba(212, 175, 55, 0.34);
-      --border-strong: rgba(245, 208, 97, 0.68);
-      --text-primary: #FDF6E3;
-      --text-secondary: #D4AF37;
-      --text-muted: #9E8232;
-      --shadow-card: 0 24px 52px -10px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(212, 175, 55, 0.55), inset 0 0 0 4px #12100C, inset 0 0 0 5px rgba(212, 175, 55, 0.32);
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.55);
-      --radius-card: 10px;
-      --radius-control: 6px;
-      --radius-pill: 6px;
-      --font-display: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+      --bg-page: #080705;
+      --bg-radial-1: rgba(234, 179, 8, 0.16);
+      --bg-radial-2: rgba(180, 130, 30, 0.12);
+      --surface-card: #12100B;
+      --surface-stack: #0C0A07;
+      --surface-pill: #1A160E;
+      --surface-control: #15120B;
+      --surface-hover: #241E12;
+      --border-subtle: rgba(212, 175, 55, 0.36);
+      --border-strong: rgba(250, 204, 21, 0.68);
+      --text-primary: #FFFBEB;
+      --text-secondary: #E6C667;
+      --text-muted: #A88B38;
+      --shadow-card:
+        0 26px 56px -10px rgba(0, 0, 0, 0.94),
+        0 0 0 1.5px rgba(212, 175, 55, 0.72),
+        inset 0 0 0 4px #12100B,
+        inset 0 0 0 5.5px rgba(212, 175, 55, 0.38);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.6);
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --radius-pill: 10px;
+      /* Keep the original soft, legible rounded display font */
+      --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Art Deco Geometric Sunburst & Skyline Pattern Background */
+    html.gatsby button:focus-visible {
+      outline: 2px solid #FDE68A;
+      outline-offset: 2px;
+    }
+
     html.gatsby body {
-      background-color: #090806;
+      background-color: #080705;
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.16), transparent 58%),
-        repeating-conic-gradient(from 0deg at 50% 120%, rgba(212, 175, 55, 0.035) 0deg 6deg, transparent 6deg 18deg),
-        linear-gradient(180deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        radial-gradient(ellipse at 50% 12%, rgba(234, 179, 8, 0.16), transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(161, 98, 7, 0.18), transparent 60%);
     }
 
-    /* Art Deco Double-Line Gold Frame & Corner Accents */
+    /* Fixed Art Deco Backdrop Architecture (only shown when html.gatsby is active) */
+    #gatsby-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html.gatsby #gatsby-backdrop {
+      display: block;
+    }
+
+    /* Ensure app views sit cleanly above the Gatsby backdrop */
+    #home-screen, #modes-screen, #game-screen {
+      position: relative;
+      z-index: 2;
+    }
+
+    #gatsby-dust-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.78;
+    }
+
+    /* Proscenium Double-Line Gold Frame */
+    .gatsby-proscenium {
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.36);
+      box-shadow:
+        inset 0 0 0 4px rgba(8, 7, 5, 0.65),
+        inset 0 0 0 5px rgba(212, 175, 55, 0.18);
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .gatsby-proscenium {
+        inset: 14px;
+      }
+    }
+
+    /* 4 Non-Distorting Corner Art Deco Filigree Plaques */
+    .deco-corner {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 640px) {
+      .deco-corner {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    .deco-corner-tl { top: -2px; left: -2px; }
+    .deco-corner-tr { top: -2px; right: -2px; transform: scaleX(-1); }
+    .deco-corner-bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+    .deco-corner-br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+
+    /* Multi-Layered Chrysler Metropolis Skyline */
+    .gatsby-skyline-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22vh;
+      min-height: 130px;
+      max-height: 220px;
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    .gatsby-skyline-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes windowTwinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.92; }
+    }
+
+    .win-twinkle-1 { animation: windowTwinkle 3.4s ease-in-out infinite; }
+    .win-twinkle-2 { animation: windowTwinkle 4.6s ease-in-out 1.1s infinite; }
+    .win-twinkle-3 { animation: windowTwinkle 5.2s ease-in-out 2.3s infinite; }
+
+    /* Logo & Title in Gatsby Mode (Original rounded font + warm gold lustre) */
     html.gatsby .brand-logo {
-      border-radius: 6px;
-      background: linear-gradient(135deg, #2A200B 0%, #7A5A17 50%, #1C1507 100%);
-      border: 2px solid #D4AF37;
-      color: #FEF3C7;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35), inset 0 0 0 2px rgba(254, 243, 199, 0.25);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #2D220A 0%, #8A6517 48%, #1D1606 100%);
+      border: 2px solid #E6C667;
+      color: #FFFBEB;
+      box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.38),
+        inset 0 0 0 2px rgba(254, 243, 199, 0.25);
     }
 
     html.gatsby .brand-title {
-      color: #FDE68A;
-      letter-spacing: 0.08em;
-      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+      color: #FEF3C7;
+      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
     }
 
+    /* Active Metallic Brass Pills (Rich Gold Sheen + High-Contrast Text) */
     html.gatsby .seg-btn.active-lang,
     html.gatsby .seg-btn.active-dur,
     html.gatsby .seg-btn.active-diff,
-    html.gatsby .seg-btn.active-team {
-      background: linear-gradient(135deg, #D4AF37, #9A7214);
-      color: #090806;
-      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+    html.gatsby .seg-btn.active-team,
+    html.gatsby .seg-btn.active-style {
+      background: linear-gradient(180deg, #FDE68A 0%, #D4AF37 52%, #9A7214 100%);
+      color: #140F03;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
+    /* Architectural Relief Panels (Settings, Mode Banner, Modals) */
     html.gatsby .mode-summary-btn,
     html.gatsby .modes-section,
     html.gatsby .modal-card {
-      border-radius: 8px;
-      border: 1.5px solid rgba(212, 175, 55, 0.52);
-      box-shadow: inset 0 0 0 3px #12100C, inset 0 0 0 4px rgba(212, 175, 55, 0.24), 0 14px 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(24, 20, 13, 0.94) 0%, rgba(14, 12, 8, 0.97) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      box-shadow:
+        inset 0 0 0 3px #0E0C08,
+        inset 0 0 0 4px rgba(212, 175, 55, 0.22),
+        0 14px 32px rgba(0, 0, 0, 0.65);
     }
 
     html.gatsby .mode-summary-icon {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(146, 64, 14, 0.22));
+      border: 1px solid rgba(230, 198, 103, 0.5);
+      border-radius: 8px;
     }
 
     html.gatsby .mode-summary-cta {
-      border-color: rgba(212, 175, 55, 0.45);
+      border-color: rgba(212, 175, 55, 0.5);
+      background: rgba(212, 175, 55, 0.12);
       color: #FDE68A;
     }
 
     html.gatsby .rule-card-btn,
     html.gatsby .cat-toggle-chip {
-      border-radius: 6px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      background: rgba(26, 22, 14, 0.85);
     }
 
     html.gatsby .rule-card-btn.active-rule-card {
-      background: rgba(212, 175, 55, 0.16);
-      border-color: #FACC15;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(120, 86, 12, 0.22));
+      border-color: #FDE047;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.24), inset 0 0 0 1px rgba(254, 240, 138, 0.3);
     }
 
     html.gatsby .cat-toggle-chip.cat-enabled {
-      background: rgba(212, 175, 55, 0.15);
-      border-color: rgba(212, 175, 55, 0.65);
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(230, 198, 103, 0.6);
     }
 
     html.gatsby .cat-toggle-chip.cat-enabled .cat-toggle-status {
-      background: #D4AF37;
-      border-color: #D4AF37;
-      color: #090806;
+      background: linear-gradient(180deg, #FDE68A, #CA8A04);
+      border-color: #FDE68A;
+      color: #140F03;
     }
 
-    /* Gatsby Play Medallion */
-    html.gatsby .play-hero-btn {
-      background: radial-gradient(circle at 35% 30%, #2B210B 0%, #17130A 62%, #0B0905 100%);
-      border: 4px solid #D4AF37;
-      color: #FDE68A;
-      box-shadow:
-        0 20px 58px -6px rgba(212, 175, 55, 0.45),
-        inset 0 0 0 4px #12100C,
-        inset 0 0 0 6px rgba(212, 175, 55, 0.45);
-    }
-
-    html.gatsby .play-hero-label {
-      color: #FEF08A;
-      letter-spacing: 0.12em;
-    }
-
-    /* Gatsby Card Styling */
-    html.gatsby .taboo-card {
-      border: 2px solid #D4AF37;
-    }
-
-    html.gatsby .card-header {
-      background: linear-gradient(135deg, #1E180B 0%, #5B4311 50%, #171208 100%) !important;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.65);
-    }
-
-    html.gatsby .target-word {
-      color: #FEF3C7;
-      letter-spacing: 0.04em;
-    }
-
-    html.gatsby .forbidden-title {
-      color: #D4AF37;
-    }
-
-    html.gatsby .forbidden-pill {
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.06));
-    }
-
-    html.gatsby .action-btn-skip-icon {
-      background: linear-gradient(180deg, #9F1239 0%, #4C0519 100%);
-      border: 2px solid #D4AF37;
-      box-shadow: 0 10px 24px -4px rgba(212, 175, 55, 0.35);
-    }
-
-    html.gatsby .action-btn-gotit-icon {
-      background: linear-gradient(180deg, #D4AF37 0%, #8A6612 100%);
-      border: 2px solid #FEF3C7;
-      color: #090806;
-      box-shadow: 0 10px 24px -4px rgba(212, 175, 55, 0.48);
-    }
-
-    /* Gatsby Skyline Silhouette Accent at Bottom of Home */
-    .gatsby-skyline {
+    /* Kinetic Art Deco Rings Around the Play Medallion (Gatsby Only) */
+    .gatsby-medallion-rings {
       display: none;
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      opacity: 0.32;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 356px;
+      height: 356px;
+      transform: translate(-50%, -50%);
       pointer-events: none;
+      z-index: 1;
     }
 
-    html.gatsby .gatsby-skyline {
+    html.gatsby .gatsby-medallion-rings {
       display: block;
     }
 
+    @keyframes spinSlowCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinSlowCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .deco-ring-outer {
+      transform-origin: 180px 180px;
+      animation: spinSlowCW 64s linear infinite;
+    }
+
+    .deco-ring-middle {
+      transform-origin: 180px 180px;
+      animation: spinSlowCCW 42s linear infinite;
+    }
+
+    .deco-ring-inner {
+      transform-origin: 180px 180px;
+      animation: spinSlowCW 90s linear infinite;
+    }
+
+    html.gatsby .play-circle-wrap.unlocking .deco-ring-outer {
+      animation: spinSlowCW 4s linear infinite;
+    }
+
+    html.gatsby .play-circle-wrap.unlocking .deco-ring-middle {
+      animation: spinSlowCCW 3s linear infinite;
+    }
+
+    /* Gatsby Play Medallion Center */
+    html.gatsby .play-hero-btn {
+      z-index: 5;
+      background: radial-gradient(circle at 38% 30%, #1F2E25 0%, #0E1A14 58%, #070C09 100%);
+      border: 4px solid #E6C667;
+      color: #FEF3C7;
+      box-shadow:
+        0 0 55px rgba(212, 175, 55, 0.35),
+        0 24px 60px -6px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 4px #0D0B07,
+        inset 0 0 0 6px rgba(230, 198, 103, 0.55);
+    }
+
+    html.gatsby .play-hero-label {
+      color: #FEF3C7;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Gatsby Game Cards (Jewel-Toned Deco Headers + Brass Trim + Legible Clues) */
+    html.gatsby .taboo-card {
+      border: 2px solid #D4AF37;
+      background: #12100B;
+    }
+
+    html.gatsby .card-header {
+      border-bottom: 2px solid rgba(230, 198, 103, 0.65);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    html.gatsby .card-header.grad-everyday { background: linear-gradient(135deg, #452707 0%, #9A5B13 50%, #2B1704 100%) !important; }
+    html.gatsby .card-header.grad-popculture { background: linear-gradient(135deg, #3B124A 0%, #7E2285 50%, #230A2E 100%) !important; }
+    html.gatsby .card-header.grad-food { background: linear-gradient(135deg, #093326 0%, #11684E 50%, #062118 100%) !important; }
+    html.gatsby .card-header.grad-travel { background: linear-gradient(135deg, #0B2545 0%, #1B4D89 50%, #071930 100%) !important; }
+    html.gatsby .card-header.grad-science { background: linear-gradient(135deg, #0D2D3E 0%, #1A5E7A 50%, #081E2B 100%) !important; }
+    html.gatsby .card-header.grad-hard { background: linear-gradient(135deg, #361327 0%, #701E49 50%, #210B17 100%) !important; }
+    html.gatsby .card-header.grad-mime { background: linear-gradient(135deg, #4A2409 0%, #9C4E12 50%, #2C1404 100%) !important; }
+    html.gatsby .card-header.grad-adult { background: linear-gradient(135deg, #4C091B 0%, #991337 50%, #2E0410 100%) !important; }
+
+    html.gatsby .target-word {
+      color: #FFFBEB;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    html.gatsby .forbidden-title {
+      color: #E6C667;
+    }
+
+    html.gatsby .forbidden-line {
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+
+    html.gatsby .forbidden-pill {
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.13), rgba(212, 175, 55, 0.05));
+      box-shadow: inset 0 0 0 2px #12100B, inset 0 0 0 2.5px rgba(212, 175, 55, 0.16);
+    }
+
+    /* Gold-Rimmed Ruby X & Emerald ✓ Medallions for Clear Playability */
+    html.gatsby .action-btn-skip-icon {
+      background: radial-gradient(circle at 35% 30%, #E11D48 0%, #881337 70%, #4C0519 100%);
+      border: 3px solid #E6C667;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -4px rgba(225, 29, 72, 0.45), inset 0 0 0 2px rgba(254, 240, 138, 0.3);
+    }
+
+    html.gatsby .action-btn-gotit-icon {
+      background: radial-gradient(circle at 35% 30%, #10B981 0%, #047857 70%, #022C22 100%);
+      border: 3px solid #E6C667;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -4px rgba(16, 185, 129, 0.45), inset 0 0 0 2px rgba(254, 240, 138, 0.3);
+    }
+
+    /* Remove old inline skyline */
+    .gatsby-skyline {
+      display: none !important;
+    }
+
     .seg-btn.active-style {
-      background: linear-gradient(135deg, #D4AF37, #9A7214);
-      color: #090806;
+      background: linear-gradient(135deg, #FDE68A, #CA8A04);
+      color: #140F03;
       box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
     }
 
@@ -2238,6 +2410,91 @@
 <body>
 
   <!-- =====================================================================
+       GATSBY ART DECO ARCHITECTURAL BACKDROP (Kinetic SVG + Champagne Dust)
+       ===================================================================== -->
+  <div id="gatsby-backdrop" aria-hidden="true">
+    <canvas id="gatsby-dust-canvas"></canvas>
+
+    <!-- Full-Viewport Proscenium Frame + 4 Non-Distorting Corner Filigrees -->
+    <div class="gatsby-proscenium">
+      <svg class="deco-corner deco-corner-tl" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="decoBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FEF3C7"/>
+            <stop offset="45%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#78560C"/>
+          </linearGradient>
+        </defs>
+        <!-- Stepped Ziggurat Corner -->
+        <path d="M2 88 V2 H88 M2 72 H14 V14 H72 V2 M14 54 H28 V28 H54 V14" stroke="url(#decoBrass)" stroke-width="2.2"/>
+        <!-- Corner Fan Sunburst -->
+        <path d="M2 2 L54 18 M2 2 L46 32 M2 2 L32 46 M2 2 L18 54" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2"/>
+        <!-- Art Deco Diamond Medallion -->
+        <polygon points="28,28 40,40 28,52 16,40" fill="#12100B" stroke="url(#decoBrass)" stroke-width="1.8"/>
+        <circle cx="28" cy="40" r="3" fill="#FEF3C7"/>
+      </svg>
+      <svg class="deco-corner deco-corner-tr" viewBox="0 0 100 100" fill="none">
+        <path d="M2 88 V2 H88 M2 72 H14 V14 H72 V2 M14 54 H28 V28 H54 V14" stroke="url(#decoBrass)" stroke-width="2.2"/>
+        <path d="M2 2 L54 18 M2 2 L46 32 M2 2 L32 46 M2 2 L18 54" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2"/>
+        <polygon points="28,28 40,40 28,52 16,40" fill="#12100B" stroke="url(#decoBrass)" stroke-width="1.8"/>
+        <circle cx="28" cy="40" r="3" fill="#FEF3C7"/>
+      </svg>
+      <svg class="deco-corner deco-corner-bl" viewBox="0 0 100 100" fill="none">
+        <path d="M2 88 V2 H88 M2 72 H14 V14 H72 V2 M14 54 H28 V28 H54 V14" stroke="url(#decoBrass)" stroke-width="2.2"/>
+        <path d="M2 2 L54 18 M2 2 L46 32 M2 2 L32 46 M2 2 L18 54" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2"/>
+        <polygon points="28,28 40,40 28,52 16,40" fill="#12100B" stroke="url(#decoBrass)" stroke-width="1.8"/>
+        <circle cx="28" cy="40" r="3" fill="#FEF3C7"/>
+      </svg>
+      <svg class="deco-corner deco-corner-br" viewBox="0 0 100 100" fill="none">
+        <path d="M2 88 V2 H88 M2 72 H14 V14 H72 V2 M14 54 H28 V28 H54 V14" stroke="url(#decoBrass)" stroke-width="2.2"/>
+        <path d="M2 2 L54 18 M2 2 L46 32 M2 2 L32 46 M2 2 L18 54" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2"/>
+        <polygon points="28,28 40,40 28,52 16,40" fill="#12100B" stroke="url(#decoBrass)" stroke-width="1.8"/>
+        <circle cx="28" cy="40" r="3" fill="#FEF3C7"/>
+      </svg>
+    </div>
+
+    <!-- 3-Layer Chrysler Metropolis Art Deco Skyline -->
+    <div class="gatsby-skyline-wrap">
+      <svg class="gatsby-skyline-svg" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" fill="none">
+        <!-- Horizon Sunburst Aura -->
+        <circle cx="600" cy="220" r="240" fill="rgba(212,175,55,0.08)"/>
+        <!-- Back Layer Silhouette Towers -->
+        <path d="M0 220 V135 H55 V95 H85 V70 L100 50 L115 70 V95 H145 V220 M190 220 V85 H255 V220 M310 220 V65 H355 V40 L375 20 L395 40 V65 H440 V220 M510 220 V90 H575 V220 M625 220 V82 H690 V220 M760 220 V60 H805 V35 L825 16 L845 35 V60 H890 V220 M950 220 V88 H1015 V220 M1055 220 V98 H1100 V65 L1120 46 L1140 65 V98 H1200 V220" fill="#151109" stroke="rgba(212,175,55,0.28)" stroke-width="1.2"/>
+
+        <!-- Mid Layer Stepped Art Deco Skyscrapers with Chevron Spires -->
+        <path d="M35 220 V120 H95 V90 H130 V220 M240 220 V102 H275 V72 L305 46 L335 72 V102 H370 V220 M450 220 V110 H520 V220 M545 220 V75 H575 V45 H590 V18 L600 4 L610 18 V45 H625 V75 H655 V220 M680 220 V112 H750 V220 M830 220 V104 H865 V74 L895 48 L925 74 V104 H960 V220 M1045 220 V124 H1160 V220" fill="#0F0C07" stroke="rgba(212,175,55,0.52)" stroke-width="1.5"/>
+
+        <!-- Architectural Chevron & Fluted Lines on Central Chrysler Tower (x=600) -->
+        <path d="M565 220 V85 M580 220 V55 M600 220 V22 M620 220 V55 M635 220 V85" stroke="rgba(212,175,55,0.35)" stroke-width="1.3"/>
+        <path d="M560 115 L600 85 L640 115 M560 140 L600 110 L640 140 M560 165 L600 135 L640 165" stroke="rgba(230,198,103,0.45)" stroke-width="1.3"/>
+
+        <!-- Fluted Side Facades -->
+        <path d="M265 220 V105 M285 220 V82 M305 220 V55 M325 220 V82 M345 220 V105" stroke="rgba(212,175,55,0.3)" stroke-width="1.2"/>
+        <path d="M855 220 V107 M875 220 V84 M895 220 V57 M915 220 V84 M935 220 V107" stroke="rgba(212,175,55,0.3)" stroke-width="1.2"/>
+
+        <!-- Twinkling Art Deco Window Lights -->
+        <g fill="#FDE68A">
+          <rect class="win-twinkle-1" x="290" y="120" width="6" height="10"/>
+          <rect class="win-twinkle-2" x="314" y="120" width="6" height="10"/>
+          <rect class="win-twinkle-3" x="290" y="145" width="6" height="10"/>
+          <rect class="win-twinkle-1" x="314" y="168" width="6" height="10"/>
+          <rect class="win-twinkle-2" x="586" y="125" width="7" height="12"/>
+          <rect class="win-twinkle-1" x="607" y="125" width="7" height="12"/>
+          <rect class="win-twinkle-3" x="586" y="152" width="7" height="12"/>
+          <rect class="win-twinkle-2" x="607" y="176" width="7" height="12"/>
+          <rect class="win-twinkle-1" x="880" y="124" width="6" height="10"/>
+          <rect class="win-twinkle-3" x="904" y="124" width="6" height="10"/>
+          <rect class="win-twinkle-2" x="880" y="150" width="6" height="10"/>
+          <rect class="win-twinkle-1" x="1080" y="145" width="6" height="10"/>
+          <rect class="win-twinkle-2" x="95" y="140" width="6" height="10"/>
+          <rect class="win-twinkle-3" x="475" y="138" width="6" height="10"/>
+          <rect class="win-twinkle-1" x="710" y="142" width="6" height="10"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        VIEW 1: HOME SCREEN (CATEGORY PICKER)
        ===================================================================== -->
   <div id="home-screen">
@@ -2305,6 +2562,30 @@
       <!-- Giant Circular Green Play Button Wrapped in U-Neck Golden Chain -->
       <div class="play-stage">
         <div id="play-circle-wrap" class="play-circle-wrap">
+          <!-- Kinetic Counter-Rotating Art Deco Rings (Gatsby Mode) -->
+          <svg class="gatsby-medallion-rings" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FEF3C7"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#78560C"/>
+              </linearGradient>
+            </defs>
+            <g class="deco-ring-outer" opacity="0.82">
+              <circle cx="180" cy="180" r="144" stroke="url(#medallionGold)" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(0 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(0 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(15 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(30 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(30 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(45 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(60 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(60 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(75 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(90 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(90 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(105 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(120 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(120 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(135 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(150 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(150 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(165 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(180 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(180 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(195 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(210 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(210 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(225 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(240 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(240 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(255 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(270 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(270 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(285 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(300 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(300 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(315 180 180)"/><line x1="180" y1="44" x2="180" y2="6" stroke="url(#medallionGold)" stroke-width="2.0" stroke-linecap="round" transform="rotate(330 180 180)"/><polygon points="180,2 183,6 180,10 177,6" fill="#FEF3C7" transform="rotate(330 180 180)"/><line x1="180" y1="44" x2="180" y2="24" stroke="url(#medallionGold)" stroke-width="1.2" stroke-linecap="round" transform="rotate(345 180 180)"/>
+            </g>
+            <g class="deco-ring-middle" opacity="0.9">
+              <circle cx="180" cy="180" r="132" stroke="#D4AF37" stroke-width="1.8"/>
+              <rect x="86" y="86" width="188" height="188" stroke="rgba(230,198,103,0.42)" stroke-width="1.3"/>
+              <rect x="86" y="86" width="188" height="188" stroke="rgba(230,198,103,0.42)" stroke-width="1.3" transform="rotate(45 180 180)"/>
+<polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(0 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(30 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(60 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(90 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(120 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(150 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(180 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(210 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(240 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(270 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(300 180 180)"/><polygon points="180,40 186,48 180,56 174,48" fill="#12100B" stroke="#E6C667" stroke-width="1.4" transform="rotate(330 180 180)"/>
+            </g>
+            <g class="deco-ring-inner" opacity="0.88">
+              <circle cx="180" cy="180" r="120" stroke="url(#medallionGold)" stroke-width="1.5"/>
+<circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(0.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(22.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(45.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(67.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(90.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(112.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(135.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(157.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(180.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(202.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(225.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(247.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(270.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(292.5 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(315.0 180 180)"/><circle cx="180" cy="54" r="2.1" fill="#FDE68A" transform="rotate(337.5 180 180)"/>
+            </g>
+          </svg>
           <button id="home-play-btn" type="button" class="play-hero-btn" aria-label="Play">
             <span id="home-play-label" class="play-hero-label">Play</span>
           </button>
@@ -5316,6 +5597,7 @@
         document.documentElement.classList.remove("dark");
       }
       document.documentElement.classList.toggle("gatsby", state.styleMode === "gatsby");
+      syncGatsbyDustLoop();
       document.querySelectorAll(".theme-icon-display").forEach((el) => {
         el.textContent = state.darkMode ? "☀️" : "🌙";
       });
@@ -5673,6 +5955,67 @@
      * 12. INITIALIZATION
      * =========================================================================
      */
+    let dustRafId = null;
+    function syncGatsbyDustLoop() {
+      const canvas = document.getElementById("gatsby-dust-canvas");
+      if (!canvas) return;
+      const isGatsby = state.styleMode === "gatsby";
+      if (!isGatsby) {
+        if (dustRafId) {
+          cancelAnimationFrame(dustRafId);
+          dustRafId = null;
+        }
+        return;
+      }
+      if (dustRafId) return;
+
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const motes = Array.from({ length: 36 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.2,
+        vy: -(0.22 + Math.random() * 0.45),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: 0.2 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function step() {
+        if (state.styleMode !== "gatsby") {
+          dustRafId = null;
+          return;
+        }
+        if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(m.phase) * 0.14;
+          m.phase += 0.02;
+          if (m.y < -8) {
+            m.y = h + 8;
+            m.x = Math.random() * w;
+          }
+          if (m.x < -8) m.x = w + 8;
+          if (m.x > w + 8) m.x = -8;
+          const flicker = 0.72 + 0.28 * Math.sin(m.phase * 1.5);
+          ctx.globalAlpha = m.alpha * flicker;
+          ctx.fillStyle = "#FDE68A";
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        dustRafId = requestAnimationFrame(step);
+      }
+      dustRafId = requestAnimationFrame(step);
+    }
+
     function initApp() {
       applyTheme();
       updateSoundIcons();
