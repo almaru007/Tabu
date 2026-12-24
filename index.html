@@ -507,6 +507,179 @@
     }
 
     /* =====================================================================
+       1C. FESTIVE CHRISTMAS THEME (html.xmas - Ported from Music Bingo)
+       ===================================================================== */
+    html.xmas {
+      --bg-page: #071b12;
+      --bg-radial-1: rgba(220, 38, 38, 0.16);
+      --bg-radial-2: rgba(251, 191, 36, 0.14);
+      --surface-card: rgba(13, 38, 27, 0.88);
+      --surface-stack: rgba(8, 26, 18, 0.92);
+      --surface-pill: rgba(20, 56, 39, 0.90);
+      --surface-control: rgba(13, 38, 27, 0.86);
+      --surface-hover: rgba(24, 68, 47, 0.92);
+      --border-subtle: rgba(251, 191, 36, 0.34);
+      --border-strong: rgba(251, 191, 36, 0.72);
+      --text-primary: #FDFBF7;
+      --text-secondary: #CDE4D5;
+      --text-muted: #8AB59B;
+      --shadow-card: 0 22px 48px -10px rgba(0, 0, 0, 0.75), 0 0 0 1.5px rgba(251, 191, 36, 0.45);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    html.xmas body {
+      background-color: #071b12;
+      background-image: none;
+    }
+
+    #xmas-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html.xmas #xmas-backdrop {
+      display: block;
+    }
+
+    #xmas-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    html.xmas .mode-summary-btn,
+    html.xmas .modes-section,
+    html.xmas .modal-card,
+    html.xmas .taboo-card,
+    html.xmas .segmented-pill,
+    html.xmas .icon-btn,
+    html.xmas .back-btn,
+    html.xmas .score-pill {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    html.xmas .brand-logo {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 60%, #15803D 100%);
+      border: 2px solid #FBBF24;
+      box-shadow: 0 10px 26px -6px rgba(220, 38, 38, 0.55);
+    }
+
+    html.xmas .brand-title {
+      color: #FDFBF7;
+      text-shadow: 0 2px 14px rgba(251, 191, 36, 0.35);
+    }
+
+    html.xmas .seg-btn.active-lang,
+    html.xmas .seg-btn.active-dur,
+    html.xmas .seg-btn.active-diff,
+    html.xmas .seg-btn.active-team,
+    html.xmas .seg-btn.active-style {
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45);
+    }
+
+    html.xmas .rule-card-btn.active-rule-card {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: #FBBF24;
+    }
+
+    html.xmas .cat-toggle-chip.cat-enabled {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: rgba(251, 191, 36, 0.58);
+    }
+
+    html.xmas .cat-toggle-chip.cat-enabled .cat-toggle-status {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+
+    /* Festive Red & Gold Play Medallion in Christmas Mode */
+    html.xmas .play-hero-btn {
+      background: radial-gradient(circle at 35% 28%, #EF4444 0%, #DC2626 48%, #7F1D1D 100%);
+      border: 4px solid #FBBF24;
+      box-shadow:
+        0 20px 55px -6px rgba(220, 38, 38, 0.65),
+        inset 0 6px 14px rgba(255, 255, 255, 0.32),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .xmas-play-garland {
+      display: none;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 10px;
+      align-items: center;
+      pointer-events: none;
+      z-index: 25;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    html.xmas .xmas-play-garland {
+      display: flex;
+    }
+
+    html.xmas .taboo-card {
+      border: 2px solid rgba(251, 191, 36, 0.65);
+    }
+
+    html.xmas .card-header {
+      border-bottom: 2px solid rgba(251, 191, 36, 0.5);
+    }
+
+    html.xmas .forbidden-pill {
+      border-color: rgba(251, 191, 36, 0.32);
+    }
+
+    .grad-xmas { background: linear-gradient(135deg, #DC2626 0%, #991B1B 50%, #15803D 100%); }
+    html.gatsby .card-header.grad-xmas { background: linear-gradient(135deg, #4A0E0E 0%, #8C1D1D 50%, #0D3B24 100%) !important; }
+
+    /* Rewind Button on Top-Left of Card */
+    .card-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-rewind-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card-rewind-btn:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.5);
+      transform: scale(1.08);
+    }
+
+    .card-rewind-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .card-rewind-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* =====================================================================
        2. GLOBAL RESET & BASE LAYOUT
        ===================================================================== */
     *, *::before, *::after {
@@ -1401,15 +1574,36 @@
 
     .modes-done-btn {
       width: 100%;
-      padding: 15px 18px;
+      padding: 14px 20px;
       border-radius: 16px;
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 1.15rem;
       color: #FFFFFF;
-      background: linear-gradient(135deg, #F43F5E, #9333EA);
-      box-shadow: 0 12px 24px -6px rgba(244, 63, 94, 0.45);
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .modes-done-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #059669;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modes-done-icon svg {
+      display: block;
+      transform: translateX(1.5px);
     }
 
     .modes-done-btn:active {
@@ -1821,9 +2015,9 @@
       transform: rotate(10deg);
     }
 
-    /* Card Header Banner */
+    /* Card Header Banner (More space & priority for Target Word) */
     .card-header {
-      padding: 14px 16px 16px;
+      padding: 16px 16px 24px;
       text-align: center;
       color: #FFFFFF;
       flex-shrink: 0;
@@ -1832,7 +2026,7 @@
 
     @media (min-width: 640px) {
       .card-header {
-        padding: 18px 22px 20px;
+        padding: 20px 22px 28px;
       }
     }
 
@@ -1889,7 +2083,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 2.8rem;
+      min-height: 4.1rem;
+      padding: 4px 0;
     }
 
     .target-word {
@@ -1959,13 +2154,15 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
-      gap: 7px;
+      justify-content: stretch;
+      gap: 8px;
     }
 
     .forbidden-pill {
       width: 100%;
-      padding: 9px 12px;
+      flex: 1;
+      min-height: 0;
+      padding: 6px 14px;
       border-radius: var(--radius-pill);
       background: var(--surface-pill);
       border: 1px solid var(--border-subtle);
@@ -1977,14 +2174,14 @@
 
     @media (min-width: 640px) {
       .forbidden-pill {
-        padding: 11px 16px;
+        padding: 8px 18px;
       }
     }
 
     .forbidden-word-text {
       display: inline-block;
-      font-weight: 700;
-      font-size: 21px;
+      font-weight: 800;
+      font-size: 24px;
       color: var(--text-primary);
       letter-spacing: 0.01em;
       text-align: center;
@@ -2526,6 +2723,13 @@
 <body>
 
   <!-- =====================================================================
+       FESTIVE CHRISTMAS CANVAS BACKDROP (Ported from Music Bingo)
+       ===================================================================== -->
+  <div id="xmas-backdrop" aria-hidden="true">
+    <canvas id="xmas-canvas"></canvas>
+  </div>
+
+  <!-- =====================================================================
        GATSBY ART DECO ARCHITECTURAL BACKDROP (Kinetic SVG + Champagne Dust)
        ===================================================================== -->
   <div id="gatsby-backdrop" aria-hidden="true">
@@ -2822,118 +3026,46 @@
             <span id="home-play-label" class="play-hero-label">Play</span>
           </button>
 
-          <!-- Fine U-Neck Golden Chain & Great Gatsby Art Deco Padlock -->
+          <!-- Festive Garland from Music Bingo (visible in Christmas Mode) -->
+          <div class="xmas-play-garland" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34">
+              <ellipse cx="22" cy="30" rx="14" ry="8" transform="rotate(-32 22 30)" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+              <ellipse cx="42" cy="30" rx="14" ry="8" transform="rotate(32 42 30)" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+              <circle cx="32" cy="36" r="4.2" fill="#dc2626"/><circle cx="26" cy="41" r="4.2" fill="#ef4444"/><circle cx="38" cy="41" r="4.2" fill="#b91c1c"/>
+            </svg>
+            <svg viewBox="0 0 100 100" width="46" height="46">
+              <path d="M22 40 C24 14, 58 8, 78 24 C84 29, 86 35, 82 40 Z" fill="#c8102e" stroke="#7f1d1d" stroke-width="2"/>
+              <path d="M74 22 Q88 26 87 38" fill="none" stroke="#c8102e" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="88" cy="40" r="7" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+              <circle cx="50" cy="48" r="21" fill="#fde2c4" stroke="#e5b899" stroke-width="1.5"/>
+              <rect x="20" y="33" width="60" height="11" rx="5.5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+              <path d="M38 46 Q41 42 44 46" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M56 46 Q59 42 62 46" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="35" cy="52" r="4.2" fill="#f87171" opacity="0.65"/><circle cx="65" cy="52" r="4.2" fill="#f87171" opacity="0.65"/>
+              <path d="M25 52 C23 76, 36 92, 50 92 C64 92, 77 76, 75 52 C70 57, 62 58, 50 58 C38 58, 30 57, 25 52 Z" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+              <circle cx="50" cy="51" r="4" fill="#ef4444"/>
+              <path d="M43 60 Q50 70 57 60 Z" fill="#991b1b"/>
+            </svg>
+            <svg viewBox="0 0 64 64" width="34" height="34">
+              <g transform="rotate(-14 24 34)"><path d="M12 42 C14 24, 34 24, 36 42 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/><rect x="10" y="40" width="28" height="5" rx="2.5" fill="#fbbf24"/></g>
+              <g transform="rotate(14 40 34)"><path d="M28 42 C30 24, 50 24, 52 42 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><rect x="26" y="40" width="28" height="5" rx="2.5" fill="#f59e0b"/></g>
+              <ellipse cx="25" cy="19" rx="7" ry="4" transform="rotate(-20 25 19)" fill="#dc2626"/><ellipse cx="39" cy="19" rx="7" ry="4" transform="rotate(20 39 19)" fill="#dc2626"/>
+            </svg>
+          </div>
+
+          <!-- Padlock Only (No Chains) -->
           <div class="chains-overlay" aria-hidden="true">
-            <svg class="chain-svg" viewBox="0 0 280 280">
+            <svg style="position:absolute;width:0;height:0;" aria-hidden="true">
               <defs>
                 <linearGradient id="gatsbyGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF3C7"/>
-                  <stop offset="30%" stop-color="#D4AF37"/>
-                  <stop offset="70%" stop-color="#8A6612"/>
-                  <stop offset="100%" stop-color="#FDE68A"/>
-                </linearGradient>
-                <linearGradient id="gatsbyPin" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#5C4008"/>
-                  <stop offset="50%" stop-color="#FDE68A"/>
-                  <stop offset="100%" stop-color="#78560C"/>
+                  <stop offset="0%" stop-color="#FEF3C7"/><stop offset="30%" stop-color="#D4AF37"/><stop offset="70%" stop-color="#8A6612"/><stop offset="100%" stop-color="#FDE68A"/>
                 </linearGradient>
                 <linearGradient id="brassBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E6C667"/>
-                  <stop offset="35%" stop-color="#B8922E"/>
-                  <stop offset="75%" stop-color="#715310"/>
-                  <stop offset="100%" stop-color="#C9A23F"/>
-                </linearGradient>
-                <linearGradient id="brassBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FEF08A"/>
-                  <stop offset="50%" stop-color="#A17C1E"/>
-                  <stop offset="100%" stop-color="#4A3506"/>
+                  <stop offset="0%" stop-color="#E6C667"/><stop offset="35%" stop-color="#B8922E"/><stop offset="75%" stop-color="#715310"/><stop offset="100%" stop-color="#C9A23F"/>
                 </linearGradient>
               </defs>
-
-              <!-- Fine Left U-Chain -->
-              <g class="chain-link" style="--d:170ms; --sx:-16.0px; --ex:-40.0px; --sr:-22.0deg; --er:-58.0deg">
-                <rect x="7.0" y="44.0" width="14" height="8" rx="4" transform="rotate(42.0 14.0 48.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:155ms; --sx:-14.8px; --ex:-37.2px; --sr:-20.5deg; --er:-54.0deg">
-                <rect x="17.7" y="51.7" width="11" height="4" rx="2" transform="rotate(39.2 23.2 53.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:141ms; --sx:-13.7px; --ex:-34.3px; --sr:-19.0deg; --er:-50.0deg">
-                <rect x="25.3" y="55.4" width="14" height="8" rx="4" transform="rotate(36.3 32.3 59.4)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:127ms; --sx:-12.5px; --ex:-31.5px; --sr:-17.5deg; --er:-46.0deg">
-                <rect x="36.0" y="62.8" width="11" height="4" rx="2" transform="rotate(33.5 41.5 64.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:113ms; --sx:-11.3px; --ex:-28.7px; --sr:-16.0deg; --er:-42.0deg">
-                <rect x="43.7" y="66.0" width="14" height="8" rx="4" transform="rotate(30.7 50.7 70.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:99ms; --sx:-10.2px; --ex:-25.8px; --sr:-14.5deg; --er:-38.0deg">
-                <rect x="54.3" y="72.8" width="11" height="4" rx="2" transform="rotate(27.8 59.8 74.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:85ms; --sx:-9.0px; --ex:-23.0px; --sr:-13.0deg; --er:-34.0deg">
-                <rect x="62.0" y="75.1" width="14" height="8" rx="4" transform="rotate(25.0 69.0 79.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:70ms; --sx:-7.8px; --ex:-20.2px; --sr:-11.5deg; --er:-30.0deg">
-                <rect x="72.7" y="80.9" width="11" height="4" rx="2" transform="rotate(22.2 78.2 82.9)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:56ms; --sx:-6.7px; --ex:-17.3px; --sr:-10.0deg; --er:-26.0deg">
-                <rect x="80.3" y="82.1" width="14" height="8" rx="4" transform="rotate(19.3 87.3 86.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:42ms; --sx:-5.5px; --ex:-14.5px; --sr:-8.5deg; --er:-22.0deg">
-                <rect x="91.0" y="86.7" width="11" height="4" rx="2" transform="rotate(16.5 96.5 88.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:28ms; --sx:-4.3px; --ex:-11.7px; --sr:-7.0deg; --er:-18.0deg">
-                <rect x="98.7" y="86.5" width="14" height="8" rx="4" transform="rotate(13.7 105.7 90.5)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:14ms; --sx:-3.2px; --ex:-8.8px; --sr:-5.5deg; --er:-14.0deg">
-                <rect x="109.3" y="89.6" width="11" height="4" rx="2" transform="rotate(10.8 114.8 91.6)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:0ms; --sx:-2.0px; --ex:-6.0px; --sr:-4.0deg; --er:-10.0deg">
-                <rect x="117.0" y="88.0" width="14" height="8" rx="4" transform="rotate(8.0 124.0 92.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-
-              <!-- Fine Right U-Chain -->
-              <g class="chain-link" style="--d:170ms; --sx:16.0px; --ex:40.0px; --sr:22.0deg; --er:58.0deg">
-                <rect x="259.0" y="44.0" width="14" height="8" rx="4" transform="rotate(-42.0 266.0 48.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:155ms; --sx:14.8px; --ex:37.2px; --sr:20.5deg; --er:54.0deg">
-                <rect x="251.3" y="51.7" width="11" height="4" rx="2" transform="rotate(-39.2 256.8 53.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:141ms; --sx:13.7px; --ex:34.3px; --sr:19.0deg; --er:50.0deg">
-                <rect x="240.7" y="55.4" width="14" height="8" rx="4" transform="rotate(-36.3 247.7 59.4)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:127ms; --sx:12.5px; --ex:31.5px; --sr:17.5deg; --er:46.0deg">
-                <rect x="233.0" y="62.8" width="11" height="4" rx="2" transform="rotate(-33.5 238.5 64.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:113ms; --sx:11.3px; --ex:28.7px; --sr:16.0deg; --er:42.0deg">
-                <rect x="222.3" y="66.0" width="14" height="8" rx="4" transform="rotate(-30.7 229.3 70.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:99ms; --sx:10.2px; --ex:25.8px; --sr:14.5deg; --er:38.0deg">
-                <rect x="214.7" y="72.8" width="11" height="4" rx="2" transform="rotate(-27.8 220.2 74.8)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:85ms; --sx:9.0px; --ex:23.0px; --sr:13.0deg; --er:34.0deg">
-                <rect x="204.0" y="75.1" width="14" height="8" rx="4" transform="rotate(-25.0 211.0 79.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:70ms; --sx:7.8px; --ex:20.2px; --sr:11.5deg; --er:30.0deg">
-                <rect x="196.3" y="80.9" width="11" height="4" rx="2" transform="rotate(-22.2 201.8 82.9)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:56ms; --sx:6.7px; --ex:17.3px; --sr:10.0deg; --er:26.0deg">
-                <rect x="185.7" y="82.1" width="14" height="8" rx="4" transform="rotate(-19.3 192.7 86.1)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:42ms; --sx:5.5px; --ex:14.5px; --sr:8.5deg; --er:22.0deg">
-                <rect x="178.0" y="86.7" width="11" height="4" rx="2" transform="rotate(-16.5 183.5 88.7)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:28ms; --sx:4.3px; --ex:11.7px; --sr:7.0deg; --er:18.0deg">
-                <rect x="167.3" y="86.5" width="14" height="8" rx="4" transform="rotate(-13.7 174.3 90.5)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
-              <g class="chain-link" style="--d:14ms; --sx:3.2px; --ex:8.8px; --sr:5.5deg; --er:14.0deg">
-                <rect x="159.7" y="89.6" width="11" height="4" rx="2" transform="rotate(-10.8 165.2 91.6)" fill="url(#gatsbyPin)" stroke="#422006" stroke-width="0.7"/>
-              </g>
-              <g class="chain-link" style="--d:0ms; --sx:2.0px; --ex:6.0px; --sr:4.0deg; --er:10.0deg">
-                <rect x="149.0" y="88.0" width="14" height="8" rx="4" transform="rotate(-8.0 156.0 92.0)" fill="none" stroke="url(#gatsbyGold)" stroke-width="2.8"/>
-              </g>
             </svg>
-
-            <!-- Great Gatsby / Jazz Age Art Deco Brass Padlock -->
+<!-- Great Gatsby / Jazz Age Art Deco Brass Padlock -->
             <svg class="golden-padlock" viewBox="0 0 80 96">
               <!-- Brushed Brass Shackle -->
               <path class="padlock-shackle" d="M24 41 V24 A16 16 0 0 1 56 24 V41" fill="none" stroke="url(#gatsbyGold)" stroke-width="8" stroke-linecap="round"/>
@@ -2997,6 +3129,7 @@
         <div class="segmented-pill" role="group" aria-label="Visual Style">
           <button type="button" data-style="modern" class="seg-btn style-pill active-style">✨ Modern</button>
           <button type="button" data-style="gatsby" class="seg-btn style-pill">🎩 Great Gatsby</button>
+          <button type="button" data-style="xmas" class="seg-btn style-pill">🎄 Christmas</button>
         </div>
       </div>
     </section>
@@ -3064,9 +3197,13 @@
       <div id="cat-toggles-grid" class="cat-toggles-grid"></div>
     </section>
 
-    <button id="modes-done-btn" type="button" class="modes-done-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#10B981,#059669);box-shadow:0 12px 24px -6px rgba(16,185,129,0.45);">
-      <span class="play-hero-icon" style="width: 38px; height: 38px;" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><path d="M8 5v14l11-7z" /></svg></span>
-      <span id="modes-play-label" class="play-hero-label" style="font-size: 1.25rem;">Spill</span>
+    <button id="modes-done-btn" type="button" class="modes-done-btn">
+      <span class="modes-done-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+      <span id="modes-play-label">Spill</span>
     </button>
   </div>
 
@@ -3077,12 +3214,13 @@
     <!-- Compact Single-Row Top Bar -->
     <header class="game-header">
       <div class="game-topbar">
-        <!-- Back to Categories -->
-        <button id="back-to-home-btn" type="button" class="back-btn" aria-label="Back to Categories">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        <!-- Back to Home -->
+        <button id="back-to-home-btn" type="button" class="back-btn" aria-label="Back to Home">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
           </svg>
-          <span id="game-back-label">Categories</span>
+          <span id="game-back-label">Home</span>
         </button>
 
         <!-- Unclipped Timer / Infinity Pill -->
@@ -3167,13 +3305,19 @@
           <!-- Card Header -->
           <div id="card-header" class="card-header grad-everyday">
             <div class="card-meta-row">
-              <span class="card-cat-badge">
-                <span id="card-category-icon">✨</span>
-                <span id="card-category-name" class="card-cat-name">Everyday</span>
+              <span class="card-meta-left">
+                <button id="btn-rewind" type="button" class="card-rewind-btn" title="Previous Card" aria-label="Previous Card" disabled>
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+                  </svg>
+                </button>
+                <span class="card-cat-badge">
+                  <span id="card-category-icon">✨</span>
+                  <span id="card-category-name" class="card-cat-name">Everyday</span>
+                </span>
               </span>
               <span class="card-meta-right">
                 <span id="card-diff-badge" class="diff-badge diff-easy">EASY</span>
-                <span id="deck-progress-label" class="card-counter-badge">1 / 25</span>
               </span>
             </div>
             <div id="target-word-box" class="target-word-box">
@@ -3336,7 +3480,10 @@
         heroDesc: "Describe the bold word without saying any of the 5 forbidden clues.",
         footerHint: "Tap any category to shuffle & start immediately",
         playAllBadge: (count) => `Play All ${count} Cards →`,
-        categoriesBtn: "Categories",
+        categoriesBtn: "Home",
+        styleXmas: "🎄 Christmas",
+        rewindLabel: "Previous Card",
+        noPrevCardToast: "No previous card yet",
         scoreLabel: "Score",
         skipBtn: "Skip",
         gotItBtn: "Got It",
@@ -3404,7 +3551,10 @@
         heroDesc: "Forklar det uthevede ordet uten å si noen av de 5 forbudte ordene.",
         footerHint: "Trykk på en kategori for å stokke og starte med en gang",
         playAllBadge: (count) => `Spill alle ${count} kort →`,
-        categoriesBtn: "Kategorier",
+        categoriesBtn: "Hjem",
+        styleXmas: "🎄 Jul",
+        rewindLabel: "Forrige kort",
+        noPrevCardToast: "Ingen forrige kort ennå",
         scoreLabel: "Poeng",
         skipBtn: "Hopp over",
         gotItBtn: "Riktig",
@@ -3580,6 +3730,17 @@
         gradClass: "grad-slogans",
         accentClass: "accent-popculture",
         enOnly: true
+      },
+      {
+        id: "xmas",
+        name: { en: "Christmas", no: "Jul" },
+        subtitle: {
+          en: "Festive holiday traditions, songs & winter magic",
+          no: "Juletradisjoner, sanger, mat og vintermagi"
+        },
+        icon: "🎄",
+        gradClass: "grad-xmas",
+        accentClass: "accent-food"
       },
       {
         id: "adult",
@@ -4167,7 +4328,59 @@
         { category: "slogans", difficulty: "hard", word: "Expect More. Pay Less.", taboo: ["Target", "Store", "Bullseye", "Red", "Shop"] },
         { category: "slogans", difficulty: "hard", word: "Vorsprung durch Technik", taboo: ["Audi", "Car", "German", "Four Rings", "Luxury"] },
         { category: "slogans", difficulty: "hard", word: "Belong Anywhere", taboo: ["Airbnb", "Rent", "House", "Travel", "Stay"] },
-        { category: "slogans", difficulty: "hard", word: "Imagination at Work", taboo: ["General Electric", "GE", "Appliances", "Jet", "Energy"] }
+        { category: "slogans", difficulty: "hard", word: "Imagination at Work", taboo: ["General Electric", "GE", "Appliances", "Jet", "Energy"] },
+
+        // CHRISTMAS (50 Cards)
+        { category: "xmas", difficulty: "easy", word: "Santa Claus", taboo: ["North Pole", "Beard", "Red", "Gifts", "Sleigh"] },
+        { category: "xmas", difficulty: "easy", word: "Rudolph", taboo: ["Reindeer", "Red Nose", "Sleigh", "Santa", "Fly"] },
+        { category: "xmas", difficulty: "easy", word: "Christmas Tree", taboo: ["Pine", "Ornaments", "Star", "Presents", "Lights"] },
+        { category: "xmas", difficulty: "easy", word: "Snowman", taboo: ["Carrot", "Frosty", "Cold", "Winter", "Scarf"] },
+        { category: "xmas", difficulty: "easy", word: "Gingerbread House", taboo: ["Candy", "Cookie", "Icing", "Bake", "Roof"] },
+        { category: "xmas", difficulty: "easy", word: "Candy Cane", taboo: ["Stripes", "Peppermint", "Red", "Sweet", "Hook"] },
+        { category: "xmas", difficulty: "easy", word: "Mistletoe", taboo: ["Kiss", "Hang", "Doorway", "Leaves", "Tradition"] },
+        { category: "xmas", difficulty: "easy", word: "Stocking", taboo: ["Fireplace", "Hang", "Stuff", "Coal", "Sock"] },
+        { category: "xmas", difficulty: "easy", word: "Jingle Bells", taboo: ["Song", "Sleigh", "Ring", "Horse", "Snow"] },
+        { category: "xmas", difficulty: "easy", word: "Chimney", taboo: ["Santa", "Roof", "Fireplace", "Bricks", "Slide"] },
+        { category: "xmas", difficulty: "easy", word: "Elf", taboo: ["Workshop", "Toy", "Pointy Ears", "North Pole", "Helper"] },
+        { category: "xmas", difficulty: "easy", word: "Reindeer", taboo: ["Antlers", "Sleigh", "Fly", "Caribou", "Santa"] },
+        { category: "xmas", difficulty: "easy", word: "Wrapping Paper", taboo: ["Gift", "Tape", "Bow", "Scissors", "Tear"] },
+        { category: "xmas", difficulty: "easy", word: "Snowflake", taboo: ["Winter", "Ice", "Unique", "White", "Fall"] },
+        { category: "xmas", difficulty: "easy", word: "Christmas Eve", taboo: ["December 24", "Night", "Before", "Presents", "Wait"] },
+        { category: "xmas", difficulty: "easy", word: "Hot Chocolate", taboo: ["Marshmallows", "Warm", "Mug", "Cocoa", "Winter"] },
+        { category: "xmas", difficulty: "easy", word: "The Grinch", taboo: ["Green", "Steal", "Whoville", "Mean", "Heart"] },
+        { category: "xmas", difficulty: "medium", word: "Eggnog", taboo: ["Drink", "Nutmeg", "Milk", "Cream", "Spiced"] },
+        { category: "xmas", difficulty: "medium", word: "Advent Calendar", taboo: ["Countdown", "December", "Doors", "Chocolate", "24"] },
+        { category: "xmas", difficulty: "medium", word: "Nutcracker", taboo: ["Ballet", "Soldier", "Wood", "Walnut", "Mouse King"] },
+        { category: "xmas", difficulty: "medium", word: "Caroling", taboo: ["Sing", "Door", "Neighbors", "Songs", "Winter"] },
+        { category: "xmas", difficulty: "medium", word: "North Pole", taboo: ["Arctic", "Workshop", "Santa", "Snow", "Elves"] },
+        { category: "xmas", difficulty: "medium", word: "Ugly Sweater", taboo: ["Party", "Knit", "Reindeer", "Lights", "Tacky"] },
+        { category: "xmas", difficulty: "medium", word: "Secret Santa", taboo: ["Gift", "Exchange", "Random", "Office", "Anonymous"] },
+        { category: "xmas", difficulty: "medium", word: "Silent Night", taboo: ["Hymn", "Song", "Peace", "Candle", "Holy"] },
+        { category: "xmas", difficulty: "medium", word: "Wreath", taboo: ["Door", "Circle", "Evergreen", "Bow", "Hang"] },
+        { category: "xmas", difficulty: "medium", word: "Tinsel", taboo: ["Shiny", "Tree", "Silver", "Decorate", "Strands"] },
+        { category: "xmas", difficulty: "medium", word: "Sleigh Ride", taboo: ["Snow", "Horses", "Bells", "Winter", "Blanket"] },
+        { category: "xmas", difficulty: "medium", word: "Fruitcake", taboo: ["Dessert", "Nuts", "Candied", "Dense", "Regift"] },
+        { category: "xmas", difficulty: "medium", word: "White Christmas", taboo: ["Snow", "Bing Crosby", "Dream", "Song", "December"] },
+        { category: "xmas", difficulty: "medium", word: "Holiday Spirit", taboo: ["Cheer", "Joy", "Giving", "Festive", "Festivities"] },
+        { category: "xmas", difficulty: "medium", word: "Chestnuts", taboo: ["Roast", "Open Fire", "Nut", "Warm", "Song"] },
+        { category: "xmas", difficulty: "medium", word: "Ornament", taboo: ["Tree", "Ball", "Glass", "Hang", "Hook"] },
+        { category: "xmas", difficulty: "medium", word: "Mulled Wine", taboo: ["Hot", "Spices", "Cinnamon", "Red", "Cloves"] },
+        { category: "xmas", difficulty: "hard", word: "Scrooge", taboo: ["Miser", "Ghosts", "Dickens", "Bah Humbug", "Greedy"] },
+        { category: "xmas", difficulty: "hard", word: "Frankincense", taboo: ["Wise Men", "Gold", "Myrrh", "Gift", "Incense"] },
+        { category: "xmas", difficulty: "hard", word: "Yule Log", taboo: ["Fire", "Cake", "Tradition", "Burn", "Wood"] },
+        { category: "xmas", difficulty: "hard", word: "Boxing Day", taboo: ["December 26", "British", "Shopping", "After", "Holiday"] },
+        { category: "xmas", difficulty: "hard", word: "Krampus", taboo: ["Monster", "Horns", "Naughty", "Austria", "Punish"] },
+        { category: "xmas", difficulty: "hard", word: "Poinsettia", taboo: ["Red", "Plant", "Flower", "Leaves", "Pot"] },
+        { category: "xmas", difficulty: "hard", word: "Sugar Plum", taboo: ["Fairy", "Nutcracker", "Candy", "Dance", "Vision"] },
+        { category: "xmas", difficulty: "hard", word: "Winter Solstice", taboo: ["Shortest Day", "December 21", "Sun", "Dark", "Season"] },
+        { category: "xmas", difficulty: "hard", word: "Wassailing", taboo: ["Drink", "Cider", "Sing", "Orchard", "Toast"] },
+        { category: "xmas", difficulty: "hard", word: "Myrrh", taboo: ["Wise Men", "Resin", "Gold", "Frankincense", "Bethlehem"] },
+        { category: "xmas", difficulty: "hard", word: "Figgy Pudding", taboo: ["Song", "Dessert", "Bring Us", "Steamed", "British"] },
+        { category: "xmas", difficulty: "hard", word: "Three Wise Men", taboo: ["Gold", "Frankincense", "Myrrh", "Bethlehem", "Star"] },
+        { category: "xmas", difficulty: "hard", word: "Nativity Scene", taboo: ["Manger", "Baby Jesus", "Mary", "Joseph", "Stable"] },
+        { category: "xmas", difficulty: "hard", word: "Elf on the Shelf", taboo: ["Toy", "Hide", "Watch", "Move", "Kids"] },
+        { category: "xmas", difficulty: "hard", word: "A Christmas Carol", taboo: ["Charles Dickens", "Scrooge", "Three Ghosts", "Tiny Tim", "Book"] },
+        { category: "xmas", difficulty: "hard", word: "Ice Sculpture", taboo: ["Carve", "Frozen", "Statue", "Cold", "Melt"] }
       ],
       no: [
         // 1. HVERDAG & TING (42 Kort)
@@ -4888,7 +5101,59 @@
         { category: "phrases", difficulty: "hard", word: "Skinn bedrar", taboo: ["Utseende", "Falsk", "Lure", "Overflate", "Ekte"] },
         { category: "phrases", difficulty: "hard", word: "Liten tue kan velte stort lass", taboo: ["Detalj", "Traktor", "Ødelegge", "Gress", "Uventet"] },
         { category: "phrases", difficulty: "hard", word: "En svale gjør ingen sommer", taboo: ["Fugl", "Vår", "Varm", "Tegn", "Én"] },
-        { category: "phrases", difficulty: "hard", word: "Å gå over lik", taboo: ["Skruppelløs", "Død", "Mål", "Alt", "Ofre"] }
+        { category: "phrases", difficulty: "hard", word: "Å gå over lik", taboo: ["Skruppelløs", "Død", "Mål", "Alt", "Ofre"] },
+
+        // JUL (50 Kort)
+        { category: "xmas", difficulty: "easy", word: "Julenissen", taboo: ["Skjegg", "Rød", "Gaver", "Nordpolen", "Sledefart"] },
+        { category: "xmas", difficulty: "easy", word: "Rudolf", taboo: ["Reinsdyr", "Rød nese", "Slede", "Nisse", "Fly"] },
+        { category: "xmas", difficulty: "easy", word: "Juletre", taboo: ["Gran", "Pynt", "Stjerne", "Gaver", "Lys"] },
+        { category: "xmas", difficulty: "easy", word: "Snømann", taboo: ["Gulrot", "Kald", "Vinter", "Skjerf", "Kuler"] },
+        { category: "xmas", difficulty: "easy", word: "Pepperkakehus", taboo: ["Godteri", "Melis", "Bake", "Knuse", "Tak"] },
+        { category: "xmas", difficulty: "easy", word: "Julegave", taboo: ["Papir", "Bånd", "Pakke", "Åpne", "Ønske"] },
+        { category: "xmas", difficulty: "easy", word: "Misteltein", taboo: ["Kysse", "Henge", "Dør", "Blader", "Tradisjon"] },
+        { category: "xmas", difficulty: "easy", word: "Julesokk", taboo: ["Peis", "Henge", "Godteri", "Morgen", "Strømpe"] },
+        { category: "xmas", difficulty: "easy", word: "Bjelleklang", taboo: ["Sang", "Slede", "Ringe", "Hest", "Snø"] },
+        { category: "xmas", difficulty: "easy", word: "Skorstein", taboo: ["Nissen", "Tak", "Peis", "Pipe", "Sot"] },
+        { category: "xmas", difficulty: "easy", word: "Smånisse", taboo: ["Verksted", "Leker", "Spisse ører", "Hjelper", "Rød lue"] },
+        { category: "xmas", difficulty: "easy", word: "Reinsdyr", taboo: ["Gevir", "Slede", "Fly", "Nordpolen", "Nissen"] },
+        { category: "xmas", difficulty: "easy", word: "Gavepapir", taboo: ["Pakke inn", "Teip", "Sløyfe", "Saks", "Rive"] },
+        { category: "xmas", difficulty: "easy", word: "Snøfnugg", taboo: ["Vinter", "Is", "Unik", "Hvit", "Falle"] },
+        { category: "xmas", difficulty: "easy", word: "Julaften", taboo: ["24. desember", "Kveld", "Middag", "Gaver", "Tre"] },
+        { category: "xmas", difficulty: "easy", word: "Klementin", taboo: ["Oransje", "Skrelle", "Frukt", "Desember", "Nellik"] },
+        { category: "xmas", difficulty: "easy", word: "Julekalender", taboo: ["Nedtelling", "Desember", "Luker", "Sjokolade", "24"] },
+        { category: "xmas", difficulty: "medium", word: "Riskrem", taboo: ["Dessert", "Rød saus", "Mandel", "Grøt", "Krem"] },
+        { category: "xmas", difficulty: "medium", word: "Mandel i grøten", taboo: ["Marsipangris", "Premie", "Gjemme", "Spise", "Flaks"] },
+        { category: "xmas", difficulty: "medium", word: "Julekort", taboo: ["Bilde", "Post", "Hilsen", "God jul", "Frimerke"] },
+        { category: "xmas", difficulty: "medium", word: "Julebord", taboo: ["Jobb", "Fest", "Desember", "Kolleger", "Mat"] },
+        { category: "xmas", difficulty: "medium", word: "Adventsstake", taboo: ["Fire lys", "Søndag", "Lilla", "Tenne", "Vindu"] },
+        { category: "xmas", difficulty: "medium", word: "Julestjerne", taboo: ["Blomst", "Rød", "Vindu", "Plante", "Topp"] },
+        { category: "xmas", difficulty: "medium", word: "Svibel", taboo: ["Løk", "Blomst", "Lukt", "Glass", "Advent"] },
+        { category: "xmas", difficulty: "medium", word: "Julekule", taboo: ["Tre", "Glass", "Rund", "Glitter", "Henge"] },
+        { category: "xmas", difficulty: "medium", word: "Glittergirlander", taboo: ["Sølv", "Tre", "Pynt", "Vikle", "Blank"] },
+        { category: "xmas", difficulty: "medium", word: "Nissestreker", taboo: ["Rampenisse", "Lure", "Natt", "Barn", "Tullete"] },
+        { category: "xmas", difficulty: "medium", word: "Pakkelek", taboo: ["Terning", "Seks", "Stjele", "Gave", "Tid"] },
+        { category: "xmas", difficulty: "medium", word: "Julekake", taboo: ["Rosiner", "Sukat", "Brunost", "Brød", "Kardemomme"] },
+        { category: "xmas", difficulty: "medium", word: "Syv slag", taboo: ["Småkaker", "Bake", "Tradisjon", "Krumkake", "Jul"] },
+        { category: "xmas", difficulty: "medium", word: "Krumkake", taboo: ["Jern", "Rulle", "Sprø", "Krem", "Kake"] },
+        { category: "xmas", difficulty: "medium", word: "Sandkake", taboo: ["Form", "Mandel", "Småkake", "Bake", "Sprø"] },
+        { category: "xmas", difficulty: "medium", word: "Goro", taboo: ["Kake", "Mønster", "Jern", "Kardemomme", "Firkant"] },
+        { category: "xmas", difficulty: "medium", word: "Fattigmann", taboo: ["Frityr", "Deig", "Knyte", "Småkake", "Kardemomme"] },
+        { category: "xmas", difficulty: "hard", word: "Juleevangeliet", taboo: ["Lukas", "Keiser Augustus", "Betlehem", "Krybbe", "Lese"] },
+        { category: "xmas", difficulty: "hard", word: "Lucia-tog", taboo: ["13. desember", "Hvit", "Lys", "Lussekatt", "Synge"] },
+        { category: "xmas", difficulty: "hard", word: "Lussekatt", taboo: ["Safran", "Gul", "Rosiner", "13. desember", "Bolle"] },
+        { category: "xmas", difficulty: "hard", word: "Fjøsnisse", taboo: ["Låve", "Grøt", "Smørøye", "Gård", "Sint"] },
+        { category: "xmas", difficulty: "hard", word: "Tre nøtter til Askepott", taboo: ["Julaften", "TV", "Hest", "Kjole", "Knut Risan"] },
+        { category: "xmas", difficulty: "hard", word: "Grevinnen og hovmesteren", taboo: ["Lille julaften", "Same procedure", "Skål", "Miss Sophie", "Snuble"] },
+        { category: "xmas", difficulty: "hard", word: "Romjul", taboo: ["Dager", "Mellom", "Nyttår", "Slappe av", "Besøk"] },
+        { category: "xmas", difficulty: "hard", word: "Nyttårsforsett", taboo: ["Januar", "Løfte", "Trening", "Slutte", "Start"] },
+        { category: "xmas", difficulty: "hard", word: "Julebukk", taboo: ["Synge", "Kostyme", "Dør", "Godteri", "Romjul"] },
+        { category: "xmas", difficulty: "hard", word: "Vintersolverv", taboo: ["Korteste dag", "21. desember", "Sol", "Mørkt", "Årstid"] },
+        { category: "xmas", difficulty: "hard", word: "Kålrotstappe", taboo: ["Pinnekjøtt", "Mos", "Gul", "Tilbehør", "Grønnsak"] },
+        { category: "xmas", difficulty: "hard", word: "Surkål", taboo: ["Ribbe", "Karve", "Eddik", "Tilbehør", "Kål"] },
+        { category: "xmas", difficulty: "hard", word: "Medisterpølse", taboo: ["Jul", "Svinekjøtt", "Ribbe", "Steke", "Tarm"] },
+        { category: "xmas", difficulty: "hard", word: "Ribbefett", taboo: ["Stekesjy", "Lefse", "Saus", "Ribbe", "Fett"] },
+        { category: "xmas", difficulty: "hard", word: "Hvit jul", taboo: ["Snø", "Desember", "Vær", "Bakke", "Drøm"] },
+        { category: "xmas", difficulty: "hard", word: "Pepperkakebyen", taboo: ["Bergen", "Verdens største", "Hus", "Utstilling", "Desember"] }
       ]
     };
 
@@ -5058,7 +5323,8 @@
 
     function getSavedStyle() {
       try {
-        return localStorage.getItem("taboo_style") === "gatsby" ? "gatsby" : "modern";
+        const s = localStorage.getItem("taboo_style");
+        return ["modern", "gatsby", "xmas"].includes(s) ? s : "modern";
       } catch (err) {
         return "modern";
       }
@@ -5086,6 +5352,7 @@
       selectedCategory: "all",
       deck: [],
       currentIndex: 0,
+      history: [],
       correctCount: 0,
       skippedCount: 0,
       roundDuration: initialDuration,
@@ -5114,7 +5381,6 @@
     const elCardHeader = document.getElementById("card-header");
     const elCardCategoryIcon = document.getElementById("card-category-icon");
     const elCardCategoryName = document.getElementById("card-category-name");
-    const elDeckProgress = document.getElementById("deck-progress-label");
     const elTargetWordBox = document.getElementById("target-word-box");
     const elTargetWord = document.getElementById("target-word");
     const elForbiddenList = document.getElementById("forbidden-list");
@@ -5192,9 +5458,9 @@
       const availableWidth = containerEl.clientWidth - 6;
       if (availableWidth <= 10) return;
 
-      // Try single-line down to 20px first
+      // Try single-line down to 24px first (prioritize large Taboo word)
       el.style.whiteSpace = "nowrap";
-      let low = 20;
+      let low = 24;
       let high = maxPx;
       let best = 0;
       while (low <= high) {
@@ -5207,20 +5473,20 @@
           high = mid - 1;
         }
       }
-      if (best >= 20) {
+      if (best >= 24) {
         el.style.fontSize = `${best}px`;
         return;
       }
 
-      // For multi-word phrases & slogans, allow clean 2-line balanced wrap
+      // For multi-word phrases & slogans, allow clean 2-line balanced wrap at large legible size
       el.style.whiteSpace = "normal";
-      low = 14;
-      high = isFinite(maxPx) ? Math.min(maxPx, 26) : 26;
-      best = 14;
+      low = 16;
+      high = isFinite(maxPx) ? Math.min(maxPx, 32) : 32;
+      best = 16;
       while (low <= high) {
         const mid = Math.floor((low + high) / 2);
         el.style.fontSize = `${mid}px`;
-        if (el.scrollWidth <= availableWidth && el.scrollHeight <= 82) {
+        if (el.scrollWidth <= availableWidth && el.scrollHeight <= 96) {
           best = mid;
           low = mid + 1;
         } else {
@@ -5233,13 +5499,13 @@
     function fitAllCardTexts() {
       if (state.screen !== "game") return;
       const isDesktop = window.innerWidth >= 640;
-      fitTitleText(elTargetWord, elTargetWordBox, isDesktop ? 40 : 34);
+      fitTitleText(elTargetWord, elTargetWordBox, isDesktop ? 52 : 44);
 
-      const clueMax = isDesktop ? 24 : 21;
+      const clueMax = isDesktop ? 28 : 25;
       elForbiddenList.querySelectorAll(".forbidden-pill").forEach((pill) => {
         const span = pill.querySelector(".forbidden-word-text");
         if (span) {
-          fitSingleLineText(span, pill, clueMax, 13);
+          fitSingleLineText(span, pill, clueMax, 14);
         }
       });
     }
@@ -5299,9 +5565,14 @@
       if (styleLbl) styleLbl.textContent = strings.styleLabel;
       document.querySelectorAll(".style-pill").forEach((btn) => {
         const s = btn.dataset.style;
-        btn.textContent = s === "gatsby" ? strings.styleGatsby : strings.styleModern;
+        btn.textContent = s === "gatsby" ? strings.styleGatsby : s === "xmas" ? strings.styleXmas : strings.styleModern;
         btn.classList.toggle("active-style", s === state.styleMode);
       });
+      const rewindBtn = document.getElementById("btn-rewind");
+      if (rewindBtn) {
+        rewindBtn.title = strings.rewindLabel;
+        rewindBtn.setAttribute("aria-label", strings.rewindLabel);
+      }
       document.getElementById("modes-back-label").textContent = strings.modesBack;
       document.getElementById("setup-dur-label").textContent = strings.durLabel;
       const catsLabelEl = document.getElementById("setup-cats-label");
@@ -5377,6 +5648,12 @@
      */
     const elModesScreen = document.getElementById("modes-screen");
 
+    function scrollToTop() {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
     function resetPlayChains() {
       const wrap = document.getElementById("play-circle-wrap");
       if (wrap) {
@@ -5393,6 +5670,7 @@
       elGameScreen.classList.add("hidden");
       if (elModesScreen) elModesScreen.classList.add("hidden");
       elHomeScreen.classList.remove("hidden", "doors-fading");
+      scrollToTop();
       syncGatsbyStageLayers();
       syncBgMusic();
     }
@@ -5403,6 +5681,7 @@
       if (elModesScreen) elModesScreen.classList.add("hidden");
       elGameScreen.classList.add("hidden");
       if (elModesScreen) elModesScreen.classList.remove("hidden");
+      scrollToTop();
       syncGatsbyStageLayers();
       syncBgMusic();
     }
@@ -5422,6 +5701,7 @@
 
       elHomeScreen.classList.add("hidden");
       elGameScreen.classList.remove("hidden");
+      scrollToTop();
       syncGatsbyStageLayers();
       syncBgMusic();
 
@@ -5511,6 +5791,7 @@
 
       state.deck = shuffleArray(filtered);
       state.currentIndex = 0;
+      state.history = [];
 
       if (showReshuffleToast) {
         triggerToast(t().deckReshuffled);
@@ -5603,7 +5884,6 @@
       elCardHeader.className = `card-header ${catMeta.gradClass}`;
       elCardCategoryIcon.textContent = catMeta.icon;
       elCardCategoryName.textContent = catName;
-      elDeckProgress.textContent = `${state.currentIndex + 1} / ${state.deck.length}`;
       elTargetWord.textContent = card.word;
 
       const diffBadge = document.getElementById("card-diff-badge");
@@ -5684,6 +5964,11 @@
         });
       }
 
+      const rewindBtn = document.getElementById("btn-rewind");
+      if (rewindBtn) {
+        rewindBtn.disabled = state.history.length === 0;
+      }
+
       fitAllCardTexts();
 
       resetCardTransform();
@@ -5732,7 +6017,26 @@
     function resetRoundStats() {
       state.correctCount = 0;
       state.skippedCount = 0;
+      state.history = [];
       updateScoreUI(0);
+    }
+
+    function rewindCard() {
+      if (state.isAnimating || state.screen !== "game") return;
+      if (state.history.length === 0) {
+        triggerToast(t().noPrevCardToast);
+        return;
+      }
+      const prev = state.history.pop();
+      if (prev.action === "got-it" && state.correctCount > 0) {
+        state.correctCount -= 1;
+      } else if (prev.action === "skip" && state.skippedCount > 0) {
+        state.skippedCount -= 1;
+      }
+      state.currentIndex = prev.index;
+      sfx.playClick();
+      updateScoreUI(0);
+      renderCard("enter");
     }
 
     function advanceCard(action) {
@@ -5742,6 +6046,8 @@
       resetCardTransform();
       elTabooCard.classList.remove("anim-enter", "anim-fly-left", "anim-fly-right");
       void elTabooCard.offsetWidth;
+
+      state.history.push({ index: state.currentIndex, action });
 
       if (action === "got-it") {
         state.correctCount += 1;
@@ -6050,7 +6356,9 @@
         document.documentElement.classList.remove("dark");
       }
       document.documentElement.classList.toggle("gatsby", state.styleMode === "gatsby");
+      document.documentElement.classList.toggle("xmas", state.styleMode === "xmas");
       syncGatsbyDustLoop();
+      syncXmasBackdropLoop();
       syncGatsbyStageLayers();
       document.querySelectorAll(".theme-icon-display").forEach((el) => {
         el.textContent = state.darkMode ? "☀️" : "🌙";
@@ -6168,7 +6476,7 @@
     document.querySelectorAll(".style-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         sfx.init();
-        state.styleMode = btn.dataset.style === "gatsby" ? "gatsby" : "modern";
+        state.styleMode = ["modern", "gatsby", "xmas"].includes(btn.dataset.style) ? btn.dataset.style : "modern";
         try {
           localStorage.setItem("taboo_style", state.styleMode);
         } catch (err) {
@@ -6309,6 +6617,7 @@
     });
 
     // Flanking Skip & Got It Rails
+    document.getElementById("btn-rewind").addEventListener("click", rewindCard);
     document.getElementById("btn-skip").addEventListener("click", () => advanceCard("skip"));
     document.getElementById("btn-got-it").addEventListener("click", () => advanceCard("got-it"));
 
@@ -6556,6 +6865,285 @@
         dustRafId = requestAnimationFrame(step);
       }
       dustRafId = requestAnimationFrame(step);
+    }
+
+    let xmasRafId = null;
+    function syncXmasBackdropLoop() {
+      const canvas = document.getElementById("xmas-canvas");
+      if (!canvas) return;
+      if (state.styleMode !== "xmas") {
+        if (xmasRafId) {
+          cancelAnimationFrame(xmasRafId);
+          xmasRafId = null;
+        }
+        return;
+      }
+      if (xmasRafId) return;
+
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const kinds = ["stocking", "bell", "mistletoe"];
+      const items = Array.from({ length: 16 }, (_, i) => ({
+        kind: kinds[i % kinds.length],
+        x: Math.random(),
+        y: Math.random(),
+        size: 18 + Math.random() * 14,
+        angle: (Math.random() - 0.5) * 0.4,
+        rotSpeed: (Math.random() - 0.5) * 0.006,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: 0.00015 + Math.random() * 0.00025,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const snow = Array.from({ length: 55 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.2 + Math.random() * 2.4,
+        speedY: 0.0004 + Math.random() * 0.0008,
+        drift: (Math.random() - 0.5) * 0.0003,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.3 + Math.random() * 0.5
+      }));
+
+      const sparkles = [];
+      let sleighX = -220;
+      let t = 0;
+
+      const drawStocking = (s) => {
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.28, -s * 0.45, s * 0.46, s * 0.72, s * 0.14);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.28, s * 0.08, s * 0.72, s * 0.34, s * 0.17);
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(s * 0.32, s * 0.25, s * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fdfbf7";
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.33, -s * 0.54, s * 0.56, s * 0.2, s * 0.09);
+        ctx.fill();
+      };
+
+      const drawBell = (s) => {
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.42, s * 0.28);
+        ctx.quadraticCurveTo(-s * 0.35, -s * 0.32, 0, -s * 0.4);
+        ctx.quadraticCurveTo(s * 0.35, -s * 0.32, s * 0.42, s * 0.28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.roundRect(-s * 0.48, s * 0.22, s * 0.96, s * 0.12, s * 0.06);
+        ctx.fill();
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath();
+        ctx.arc(0, s * 0.38, s * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.16, -s * 0.44, s * 0.16, s * 0.09, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(s * 0.16, -s * 0.44, s * 0.16, s * 0.09, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      const drawMistletoe = (s) => {
+        ctx.fillStyle = "#16a34a";
+        ctx.save();
+        ctx.rotate(-0.45);
+        ctx.beginPath();
+        ctx.ellipse(-s * 0.22, 0, s * 0.34, s * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.rotate(0.45);
+        ctx.beginPath();
+        ctx.ellipse(s * 0.22, 0, s * 0.34, s * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#ef4444";
+        for (const [bx, by] of [[0, s * 0.08], [-s * 0.11, s * 0.2], [s * 0.11, s * 0.2]]) {
+          ctx.beginPath();
+          ctx.arc(bx, by, s * 0.09, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      const drawSantaAndRudolph = (x, y, time) => {
+        ctx.save();
+        ctx.translate(x, y + Math.sin(time * 2.5) * 4);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(10, -6);
+        ctx.quadraticCurveTo(42, 4, 72, -8);
+        ctx.stroke();
+
+        // Rudolph
+        ctx.save();
+        ctx.translate(82, -4);
+        const legSwing = Math.sin(time * 8) * 6;
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-10, 6);
+        ctx.lineTo(-14 - legSwing, 18);
+        ctx.moveTo(10, 6);
+        ctx.lineTo(14 + legSwing, 18);
+        ctx.stroke();
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 18, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(15, -10, 8, 6, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(13, -15);
+        ctx.lineTo(10, -26);
+        ctx.moveTo(10, -21);
+        ctx.lineTo(15, -24);
+        ctx.moveTo(17, -15);
+        ctx.lineTo(20, -25);
+        ctx.stroke();
+        const nosePulse = 0.75 + Math.sin(time * 6) * 0.25;
+        ctx.shadowColor = "#ef4444";
+        ctx.shadowBlur = 14 * nosePulse;
+        ctx.fillStyle = "#ff2e2e";
+        ctx.beginPath();
+        ctx.arc(23, -11, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Santa & Sleigh
+        ctx.save();
+        ctx.translate(-14, 0);
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(-30, 16);
+        ctx.lineTo(26, 16);
+        ctx.quadraticCurveTo(36, 15, 34, 7);
+        ctx.stroke();
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(-4, -8, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(-2, -19, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-1, -16, 5.5, 0, Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.moveTo(-8, -22);
+        ctx.lineTo(-2, -31);
+        ctx.lineTo(4, -22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-2, -31, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#b91c1c";
+        ctx.beginPath();
+        ctx.moveTo(-26, -6);
+        ctx.quadraticCurveTo(-24, 14, 0, 14);
+        ctx.lineTo(24, 14);
+        ctx.quadraticCurveTo(30, 4, 24, -4);
+        ctx.lineTo(8, -4);
+        ctx.quadraticCurveTo(2, 4, -8, 2);
+        ctx.lineTo(-20, -6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+      };
+
+      function step() {
+        if (state.styleMode !== "xmas") {
+          xmasRafId = null;
+          return;
+        }
+        if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        t += 0.016;
+        const sky = ctx.createRadialGradient(width * 0.5, height * 0.35, 0, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        sky.addColorStop(0, "#123c29");
+        sky.addColorStop(0.55, "#0a2619");
+        sky.addColorStop(1, "#05140d");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        for (const f of snow) {
+          f.y = (f.y + f.speedY) % 1;
+          f.x = (f.x + f.drift + Math.sin(t + f.phase) * 0.00015 + 1) % 1;
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x * width, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const item of items) {
+          item.x = (item.x + item.vx + 1) % 1;
+          item.y = (item.y + item.vy) % 1;
+          item.angle += item.rotSpeed;
+          const px = item.x * width + Math.sin(t * 0.9 + item.phase) * 10;
+          const py = item.y * height;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(item.angle);
+          ctx.globalAlpha = 0.82;
+          if (item.kind === "stocking") drawStocking(item.size);
+          else if (item.kind === "bell") drawBell(item.size);
+          else drawMistletoe(item.size);
+          ctx.restore();
+        }
+
+        sleighX += 1.45;
+        if (sleighX > width + 180) sleighX = -180;
+        const sleighY = height * 0.2 + Math.sin(sleighX * 0.004) * (height * 0.06);
+        if (Math.random() < 0.65) {
+          sparkles.push({
+            x: sleighX - 36 + (Math.random() - 0.5) * 12,
+            y: sleighY + 6 + (Math.random() - 0.5) * 12,
+            life: 1,
+            size: 1.5 + Math.random() * 2
+          });
+        }
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.life -= 0.02;
+          if (sp.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(251, 191, 36, ${sp.life * 0.8})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawSantaAndRudolph(sleighX, sleighY, t);
+        xmasRafId = requestAnimationFrame(step);
+      }
+      xmasRafId = requestAnimationFrame(step);
     }
 
     function initApp() {
